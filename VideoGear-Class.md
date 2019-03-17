@@ -5,7 +5,7 @@ This a common class to access any of the videgear classes([PiGear](https://githu
 
 You can import this class as follows:
 ```
-from vidgear.gears import VidGear
+from vidgear.gears import VideoGear
 ```
 
 ## Usage:
