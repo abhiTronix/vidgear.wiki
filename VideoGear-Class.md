@@ -1,0 +1,53 @@
+### VideoGear
+This a common class to access any of the videgear classes([PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)) separated by `enablePiCamera` flag. This Class accepts different attributes and parameters based on class being accessed currently.
+
+## Importing:
+
+You can import this class as follows:
+```
+from vidgear.gears import VidGear
+```
+
+## Usage:
+VidGear Class supports different attributes and parameters based on class being accessed currently. Those parameters for PiGear Class is disscussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). An addition attribute `enablePiCamera` flag seperates access to both classes and therefore only one of them can be accessed at a time. Attributes and parameters are based on class being accessed currently. The complete example(with `enablePiCamera` flag enabled) is as follows:
+```
+# import libraries
+from vidgear.gears import VideoGear
+import cv2
+
+options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
+
+stream = VideoGear(enablePiCamera = True, resolution=(320, 240), framerate=60, time_delay=2, **options).start() # define various attributes and start the stream
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		if True break the infinite loop
+		break
+	
+	# do something with frame here
+	
+	cv2.imshow("Output Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream.
+```
+
+## Attributes and Parameters:
+
+* **enablePiCamera**: set this flag to access [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) Class repectively. This means _**if this flag is `True`, `PiGear` Class will be accessed and if `False`, the `CamGear` Class will be acessed**_. Its default value is `False`.
