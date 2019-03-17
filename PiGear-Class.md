@@ -1,0 +1,64 @@
+## PiGear
+This class exclusively targets the Raspberry Pi Camera Modules such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module), to obtain high FPS video by utilizing [OpenCV](https://github.com/opencv/opencv) and [Picamera](https://github.com/waveform80/picamera) libraries with a bit of multithreading. Make sure to [***enable Raspberry Pi hardware specific settings***](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this library.
+
+## Importing:
+
+You can import this class as follows:
+```
+from vidgear.gears import PiGear
+```
+
+## Usage:
+PiGear Class supports various tweak parameters and attributes available within Picamera's [picamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera) class. These can be applied to stream when it's being initiated. The complete example is as follows:
+```
+# import libraries
+from vidgear.gears import PiGear
+import cv2
+
+options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
+
+stream = PiGear(resolution=(320, 240), framerate=60, time_delay=2, **options).start() # define various attributes and start the stream
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		if True break the infinite loop
+		break
+	
+	# do something with frame here
+	
+	cv2.imshow("Output Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream.
+```
+
+## Attributes and Parameters:
+* **resolution**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
+
+* **framerate**: sets the framerate.  Its default value is `25`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.framerate).
+
+* **logging**: set this flag to `enable/disable` Error Logging. Its default value is `False`.
+
+* **time_delay**: set the time delay(in milliseconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
+
+* ****options**: sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibity to manuplate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
+   ```
+   options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
+   ```
+All supported parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)
