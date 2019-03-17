@@ -9,7 +9,7 @@ from vidgear.gears import PiGear
 ```
 
 ## Usage:
-PiGear Class supports various tweak parameters and attributes available within Picamera's [picamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera) class. These can be applied to stream when it's being initiated. The complete example is as follows:
+PiGear Class supports various tweak [parameters and attributes](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) available within Picamera's [picamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera) class. These can be applied to stream when it's being initiated. The complete example is as follows:
 ```
 # import libraries
 from vidgear.gears import PiGear
