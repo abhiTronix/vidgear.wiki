@@ -1,5 +1,5 @@
 ## CamGear
-This class targets common PC Webcams, Different Video Files and Network Video Streams for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
+This class targets any common PC Webcams, Various Video Files and Network Video Streams for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
 
 ## Importing:
 
