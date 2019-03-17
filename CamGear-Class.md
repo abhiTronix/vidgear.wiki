@@ -1,5 +1,5 @@
 ## CamGear
-This class targets any common PC USB Webcams(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files and Network Video Streams for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
+This class targets any common IP & USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files and Network Video Streams for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
 
 ## Importing:
 
