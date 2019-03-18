@@ -53,7 +53,7 @@ stream.stop()
 
 * **framerate**: sets the framerate.  Its default value is `25`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.framerate).
 
-* **logging**: set this flag to `enable/disable` Error Logging. Its default value is `False`.
+* **logging**: set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
 * **time_delay**: set the time delay(in milliseconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
