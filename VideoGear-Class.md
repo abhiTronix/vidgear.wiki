@@ -9,7 +9,7 @@ from vidgear.gears import VideoGear
 ```
 
 ## Usage:
-VideoGear Class supports different attributes and parameters based on the class being accessed currently. Those parameters for PiGear Class is discussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). An addition attribute `enablePiCamera` flag separates access to both classes and therefore only one of them can be accessed at a time. _**Additional Attributes and parameters of this class are based on the class being accessed currently**_. The complete example(with `enablePiCamera` flag enabled) is as follows:
+VideoGear Class contains `enablePiCamera` flag separates access to both classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of this class are based on the class being accessed currently**_. Those parameters for PiGear Class is discussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
 ```
 # import libraries
 from vidgear.gears import VideoGear
