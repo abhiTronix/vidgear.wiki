@@ -1,5 +1,5 @@
 ## CamGear
-This class targets any common IP & USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Network Video Streams for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
+This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Network Video Streams(Including [Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html))_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
 
 ## Importing:
 
@@ -48,17 +48,36 @@ stream.stop()
 
 ## Attributes:
 * **source**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Inputs are:
-   * **Index(*integer*):** Index of the video device. For e.g `0` or `1` as follows:
+   * **Index(*integer*):** Valid index of the video device. For e.g `0` or `1` as follows:
    ```
    stream = CamGear(source=0).start()
    ```
-   * **File_path(*string*):** Path of the video file. For e.g `"/home/foo.mp4"` as follows:
+   * **File_path(*string*):** Valid path of the video file. For e.g `"/home/foo.mp4"` as follows:
    ```
    stream = CamGear(source='/home/foo.mp4').start()
    ```
-   * **Network_Stream_Address(*string*):** Network stream address. For e.g `"rtsp://192.168.240.1:5544/ph"`  as follows:
+   * **Network_Stream_Address(*string*):** Incoming Stream Valid Network address. For e.g `'rtsp://192.168.31.163:554/'`as follows:
+
    ```
-   stream = CamGear(source='rtsp://192.168.240.1:5544/ph').start()
+   stream = CamGear(source='rtsp://192.168.31.163:554/').start()
    ```
 
+   *  **GStreamer Support:** CamGear Class also supports Gstreamer Pipeline. Note ***that needs your opencv to have been built with gstreamer support***, you can check this as follows:
 
+     
+      `print(cv2.getBuildInformation())` and check output if contains something similiar as follows:
+
+       ```
+      Video I/O:
+      ...
+          GStreamer:                   
+            base:                      YES (ver 1.8.3)
+            video:                     YES (ver 1.8.3)
+            app:                       YES (ver 1.8.3)
+      ...
+      ```
+
+      Be sure videoconvert outputs into BGR8 format(recommended). For example as follows:
+       ```
+       stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
+       ```
