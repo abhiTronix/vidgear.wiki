@@ -62,10 +62,10 @@ stream.stop()
    stream = CamGear(source='rtsp://192.168.31.163:554/').start()
    ```
 
-   *  **GStreamer Support:** CamGear Class also supports Gstreamer Pipeline. Note ***that needs your opencv to have been built with gstreamer support***, you can check this as follows:
+   *  **GStreamer Support:** CamGear Class also supports GStreamer Pipeline. Note ***that needs your OpenCV to have been built with GStreamer support***, you can check this as follows:
 
      
-      `print(cv2.getBuildInformation())` and check output if contains something similiar as follows:
+      `print(cv2.getBuildInformation())` and check output if contains something similar as follows:
 
        ```
       Video I/O:
@@ -77,7 +77,7 @@ stream.stop()
       ...
       ```
 
-      Be sure videoconvert outputs into BGR8 format(recommended). For example as follows:
+      Also finally, be sure videoconvert outputs into BGR format. For example as follows:
        ```
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
