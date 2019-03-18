@@ -1,5 +1,5 @@
 ### VideoGear
-This a common class to access any of the `vidgear` classes([PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)) separated by `enablePiCamera` flag. This Class accepts different attributes and parameters based on the class that is being accessed currently.
+This a common class to access any of the `vidgear` primary classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by `enablePiCamera` flag. This Class accepts different attributes and parameters based on the class that is being accessed currently.
 
 ## Importing:
 
