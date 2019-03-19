@@ -5,4 +5,4 @@
 
 ### and a common class to access any of the above class separated by `enablePiCamera` flag:
 
-- [**VideoGear: Common Class to access any of the above libraries**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class)
+- [**VideoGear: Common Class**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class)
