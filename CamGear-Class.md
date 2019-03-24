@@ -4,13 +4,13 @@ This class targets _any common IP or USB Cameras(including [Raspberry Pi Compati
 ## Importing:
 
 You can import this class as follows:
-```
+```bash
 from vidgear.gears import CamGear
 ```
 
 ## Usage:
 You can simply specify the source of the video to be used with [**source**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) attribute. The complete example is as follows:
-```
+```python
 # import libraries
 from vidgear.gears import CamGear
 import cv2
@@ -49,16 +49,16 @@ stream.stop()
 ## Attributes:
 * **source**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Inputs are:
    * **Index(*integer*):** Valid index of the video device. For e.g `0` or `1` as follows:
-   ```
+   ```python
    stream = CamGear(source=0).start()
    ```
    * **File_path(*string*):** Valid path of the video file. For e.g `"/home/foo.mp4"` as follows:
-   ```
+   ```python
    stream = CamGear(source='/home/foo.mp4').start()
    ```
    * **Network_Stream_Address(*string*):** Incoming Stream Valid Network address. For e.g `'rtsp://192.168.31.163:554/'`as follows:
 
-   ```
+   ```python
    stream = CamGear(source='rtsp://192.168.31.163:554/').start()
    ```
 
@@ -67,7 +67,7 @@ stream.stop()
      
       `print(cv2.getBuildInformation())` and check output if contains something similar as follows:
 
-       ```
+       ```bash
       Video I/O:
       ...
           GStreamer:                   
@@ -78,6 +78,6 @@ stream.stop()
       ```
 
       Also finally, be sure videoconvert outputs into BGR format. For example as follows:
-       ```
+       ```python
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
