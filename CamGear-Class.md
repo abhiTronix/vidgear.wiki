@@ -4,7 +4,7 @@ This class targets _any common IP or USB Cameras(including [Raspberry Pi Compati
 ## Importing:
 
 You can import this class as follows:
-```bash
+```python
 from vidgear.gears import CamGear
 ```
 
