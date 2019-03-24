@@ -4,13 +4,13 @@ This a common class to access any of the `vidgear` primary classes(i.e. [PiGear]
 ## Importing:
 
 You can import this class as follows:
-```
+```python
 from vidgear.gears import VideoGear
 ```
 
 ## Usage:
 VideoGear Class contains [`enablePiCamera`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters) flag that separates access to both classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of this class are based on the class being accessed currently**_. Those parameters for PiGear Class is discussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
-```
+```python
 # import libraries
 from vidgear.gears import VideoGear
 import cv2
