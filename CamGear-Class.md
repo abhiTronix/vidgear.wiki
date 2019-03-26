@@ -58,18 +58,17 @@ stream.stop()
 ## Parameters and Attributes:
 * **source**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Inputs are:
    * **Index(*integer*):** Valid index of the video device. For e.g `0` or `1` as follows:
-   ```python
-   stream = CamGear(source=0).start()
-   ```
+     ```python
+     stream = CamGear(source=0).start()
+     ```
    * **File_path(*string*):** Valid path of the video file. For e.g `"/home/foo.mp4"` as follows:
-   ```python
-   stream = CamGear(source='/home/foo.mp4').start()
-   ```
+     ```python
+     stream = CamGear(source='/home/foo.mp4').start()
+     ```
    * **Network_Stream_Address(*string*):** Incoming Stream Valid Network address. For e.g `'rtsp://192.168.31.163:554/'`as follows:
-
-   ```python
-   stream = CamGear(source='rtsp://192.168.31.163:554/').start()
-   ```
+    ```python
+    stream = CamGear(source='rtsp://192.168.31.163:554/').start()
+    ```
 
    *  **GStreamer Support:** CamGear Class also supports GStreamer Pipeline. Note ***that needs your OpenCV to have been built with GStreamer support***, you can check this as follows:
 
@@ -77,13 +76,13 @@ stream.stop()
       `print(cv2.getBuildInformation())` and check output if contains something similar as follows:
 
        ```bash
-      Video I/O:
-      ...
-          GStreamer:                   
-            base:                      YES (ver 1.8.3)
-            video:                     YES (ver 1.8.3)
-            app:                       YES (ver 1.8.3)
-      ...
+     	 Video I/O:
+	      ...
+	          GStreamer:                   
+	            base:                      YES (ver 1.8.3)
+	            video:                     YES (ver 1.8.3)
+	            app:                       YES (ver 1.8.3)
+	      ...
       ```
 
       Also finally, be sure videoconvert outputs into BGR format. For example as follows:
