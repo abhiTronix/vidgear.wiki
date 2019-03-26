@@ -27,7 +27,7 @@ while True:
 
 	# check if frame is None
 	if frame is None:
-		if True break the infinite loop
+		#if True break the infinite loop
 		break
 	
 	# do something with frame here
@@ -38,7 +38,7 @@ while True:
 	key = cv2.waitKey(1) & 0xFF
 	# check for 'q' key-press
 	if key == ord("q"):
-		if 'q' key-pressed break out
+		#if 'q' key-pressed break out
 		break
 
 cv2.destroyAllWindows()
