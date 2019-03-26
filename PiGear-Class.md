@@ -1,4 +1,4 @@
-## PiGear
+# PiGear
 This class exclusively targets the Raspberry Pi Camera Modules such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module), to obtain high FPS video by utilizing [OpenCV](https://github.com/opencv/opencv) and [Picamera](https://github.com/waveform80/picamera) libraries with a bit of multithreading. Make sure to [***enable Raspberry Pi hardware specific settings***](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this library.
 
 ## Importing:
