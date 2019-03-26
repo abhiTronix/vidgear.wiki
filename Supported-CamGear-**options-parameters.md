@@ -12,9 +12,9 @@ The CamGear's parameter `**option` sets all properties supported by [OpenCV's Vi
 | CAP_PROP_FRAME_WIDTH 	| Width of the frames in the video stream. 	|
 | CAP_PROP_FRAME_HEIGHT 	| Height of the frames in the video stream. 	|
 | CAP_PROP_FPS 	| Frame rate. 	|
-| CAP_PROP_FOURCC 	| 4-character code of codec. see VideoWriter::fourcc . 	|
+| CAP_PROP_FOURCC 	| 4-character code of codec. see [VideoWriter::fourcc](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#afec93f94dc6c0b3e28f4dd153bc5a7f0). 	|
 | CAP_PROP_FRAME_COUNT 	| Number of frames in the video file. 	|
-| CAP_PROP_FORMAT 	| Format of the Mat objects returned by VideoCapture::retrieve(). 	|
+| CAP_PROP_FORMAT 	| Format of the Mat objects returned by [VideoCapture::retrieve()](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a9ac7f4b1cdfe624663478568486e6712). 	|
 | CAP_PROP_MODE 	| Backend-specific value indicating the current capture mode. 	|
 | CAP_PROP_BRIGHTNESS 	| Brightness of the image (only for those cameras that support). 	|
 | CAP_PROP_CONTRAST 	| Contrast of the image (only for cameras). 	|
