@@ -24,7 +24,7 @@ import cv2
 
 options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} # define tweak parameters
 
-stream = CamGear(source=0, time_delay=2, logging=True).start() # To open video stream on first index(i.e. 0) device
+stream = CamGear(source=0, time_delay=2, logging=True, **options).start() # To open video stream on first index(i.e. 0) device
 
 # infinite loop
 while True:
