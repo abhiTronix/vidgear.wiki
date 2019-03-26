@@ -1,4 +1,4 @@
-## CamGear
+# CamGear
 This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Network Video Streams(Including [Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html))_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. 
 
 ## Importing:
