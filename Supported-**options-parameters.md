@@ -1,0 +1,61 @@
+## Supported `**options` parameters 
+
+The `**option` sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream. These attribute provides the flexibity to manuplate input webcam video stream directly. Supported `**options` Parameters to CamGear Class as follows:
+
+
+
+|Parameter|Value|
+|--------------------------------------	|--------------------------------------------------------------------------------------------------------------------	|
+| CAP_PROP_POS_MSEC 	| Current position of the video file in milliseconds. 	|
+| CAP_PROP_POS_FRAMES 	| 0-based index of the frame to be decoded/captured next. 	|
+| CAP_PROP_POS_AVI_RATIO 	| Relative position of the video file: 0=start of the film, 1=end of the film. 	|
+| CAP_PROP_FRAME_WIDTH 	| Width of the frames in the video stream. 	|
+| CAP_PROP_FRAME_HEIGHT 	| Height of the frames in the video stream. 	|
+| CAP_PROP_FPS 	| Frame rate. 	|
+| CAP_PROP_FOURCC 	| 4-character code of codec. see VideoWriter::fourcc . 	|
+| CAP_PROP_FRAME_COUNT 	| Number of frames in the video file. 	|
+| CAP_PROP_FORMAT 	| Format of the Mat objects returned by VideoCapture::retrieve(). 	|
+| CAP_PROP_MODE 	| Backend-specific value indicating the current capture mode. 	|
+| CAP_PROP_BRIGHTNESS 	| Brightness of the image (only for those cameras that support). 	|
+| CAP_PROP_CONTRAST 	| Contrast of the image (only for cameras). 	|
+| CAP_PROP_SATURATION 	| Saturation of the image (only for cameras). 	|
+| CAP_PROP_HUE 	| Hue of the image (only for cameras). 	|
+| CAP_PROP_GAIN 	| Gain of the image (only for those cameras that support). 	|
+| CAP_PROP_EXPOSURE 	| Exposure (only for those cameras that support). 	|
+| CAP_PROP_CONVERT_RGB 	| Boolean flags indicating whether images should be converted to RGB. 	|
+| CAP_PROP_WHITE_BALANCE_BLUE_U 	| Currently unsupported. 	|
+| CAP_PROP_RECTIFICATION 	| Rectification flag for stereo cameras (note: only supported by DC1394 v 2.x backend currently). 	|
+| CAP_PROP_MONOCHROME 	|  	|
+| CAP_PROP_SHARPNESS 	|  	|
+| CAP_PROP_AUTO_EXPOSURE 	| DC1394: exposure control done by camera, user can adjust reference level using this feature. 	|
+| CAP_PROP_GAMMA 	|  	|
+| CAP_PROP_TEMPERATURE 	|  	|
+| CAP_PROP_TRIGGER 	|  	|
+| CAP_PROP_TRIGGER_DELAY 	|  	|
+| CAP_PROP_WHITE_BALANCE_RED_V 	|  	|
+| CAP_PROP_ZOOM 	|  	|
+| CAP_PROP_FOCUS 	|  	|
+| CAP_PROP_GUID 	|  	|
+| CAP_PROP_ISO_SPEED 	|  	|
+| CAP_PROP_BACKLIGHT 	|  	|
+| CAP_PROP_PAN 	|  	|
+| CAP_PROP_TILT 	|  	|
+| CAP_PROP_ROLL 	|  	|
+| CAP_PROP_IRIS 	|  	|
+| CAP_PROP_SETTINGS 	| Pop up video/camera filter dialog (note: only supported by DSHOW backend currently. The property value is ignored) 	|
+| CAP_PROP_BUFFERSIZE 	|  	|
+| CAP_PROP_AUTOFOCUS 	|  	|
+| CAP_PROP_SAR_NUM 	| Sample aspect ratio: num/den (num) 	|
+| CAP_PROP_SAR_DEN 	| Sample aspect ratio: num/den (den) 	|
+| CAP_PROP_BACKEND 	| Current backend (enum VideoCaptureAPIs). Read-only property. 	|
+| CAP_PROP_CHANNEL 	| Video input or Channel Number (only for those cameras that support) 	|
+| CAP_PROP_AUTO_WB 	| enable/ disable auto white-balance 	|
+| CAP_PROP_WB_TEMPERATURE 	| white-balance color temperature 	|
+
+
+---
+
+**Important Note:** 
+Remember, Not all parameters are supported by all cameras which is one of the most troublesome part of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course not all possible devices are covered and thereby works. ***To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is index of given camera) to list the supported video parameters and their values.***
+
+---
