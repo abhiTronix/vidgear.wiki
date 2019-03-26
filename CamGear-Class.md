@@ -92,7 +92,7 @@ stream.stop()
        ```
 
 
-* ****options**: sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
+* ****options**: sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to PiGear Class as follows*:
    ```python
    options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
