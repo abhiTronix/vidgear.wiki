@@ -4,7 +4,7 @@ The `**option` sets all properties supported by [OpenCV's VideoCapture Class pro
 
 
 
-|Parameter|Value|
+|Parameter|Value Detail|
 |--------------------------------------	|--------------------------------------------------------------------------------------------------------------------	|
 | CAP_PROP_POS_MSEC 	| Current position of the video file in milliseconds. 	|
 | CAP_PROP_POS_FRAMES 	| 0-based index of the frame to be decoded/captured next. 	|
