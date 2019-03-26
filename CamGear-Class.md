@@ -7,15 +7,24 @@ You can import this class as follows:
 ```python
 from vidgear.gears import CamGear
 ```
+---
 
+**Important Note:** 
+*Remember, Not all parameters are supported by all cameras which is one of the most troublesome part of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course not all possible devices are covered and thereby works.*
+
+To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is index of given camera)*** to list the supported video parameters and their values.
+
+---
 ## Usage:
-You can simply specify the source of the video to be used with [**source**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) attribute. The complete example is as follows:
+PiGear Class supports various tweak [parameters and attributes](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 ```python
 # import libraries
 from vidgear.gears import CamGear
 import cv2
 
-stream = CamGear(source=0).start() # To open video stream on first index(i.e. 0) device
+options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} # define tweak parameters
+
+stream = CamGear(source=0, time_delay=2, logging=True).start() # To open video stream on first index(i.e. 0) device
 
 # infinite loop
 while True:
@@ -81,3 +90,12 @@ stream.stop()
        ```python
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
+* ****options**: sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
+   ```python
+   options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
+   ```
+   **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-**options-parameters#supported-camgear-options-parameters).**
+
+* **logging**: set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+
+* **time_delay**: set the time delay(in milliseconds) before start reading the frames. This delay is essentially required for camera to warm-up. Its default value is `0`.
