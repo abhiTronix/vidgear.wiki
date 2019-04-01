@@ -12,7 +12,7 @@ from vidgear.gears import CamGear
 **Important Note:** 
 *Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works.*
 
-To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)*** to list the supported video parameters and their values.
+To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)*** to list the supported video parameters and their values or directly refer to the corresponding `datasheet`, if available.
 
 ---
 ## Usage:
