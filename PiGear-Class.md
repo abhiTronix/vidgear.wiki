@@ -17,7 +17,7 @@ import cv2
 
 options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
 
-stream = PiGear(resolution=(320, 240), framerate=60, time_delay=2, **options).start() # define various attributes and start the stream
+stream = PiGear(resolution=(320, 240), framerate=60, time_delay=2,  logging = True, **options).start() # define various attributes and start the stream
 
 # infinite loop
 while True:
