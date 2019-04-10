@@ -50,6 +50,6 @@ stream.stop()
 
 ## Attributes and Parameters:
 
-* **enablePiCamera**: set this flag to access [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) Class respectively. This means _**if this flag is `True`, `PiGear` Class will be accessed and if `False`, the `CamGear` Class will be accessed**_. Its default value is `False`.
+* **enablePiCamera**: set this flag to access [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) or [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) class respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` class will be accessed and if `False`, the `camGear` Class will be accessed._ Its default value is `False`.
 
 * ***Plus any of parameters available with [PiGear Class](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) based on which class is currently being accessed by the user.***
