@@ -55,7 +55,7 @@ stream.stop()
 
 * **logging**: set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
-* **time_delay**: set the time delay(in milliseconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
+* **time_delay**: set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
 * ****options**: sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibity to manuplate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
    ```python
