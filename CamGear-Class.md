@@ -99,4 +99,4 @@ stream.stop()
 
 * **logging**: set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
-* **time_delay**: set the time delay(in milliseconds) before start reading the frames. This delay is essentially required for camera to warm-up. Its default value is `0`.
+* **time_delay**: set the time delay(in seconds) before start reading the frames. This delay is essentially required for camera to warm-up. Its default value is `0`.
