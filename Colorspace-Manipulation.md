@@ -1,0 +1,61 @@
+## Colorspace Manipulation
+
+Starting from update `version-0.14.0`, The `CamGear` and `PiGear` Classes now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the `colorspace` attribute of the respective classes. 
+
+## Basic Usage: 
+
+A basic example of **`colorspace`** parameter in `CamGear` Class(_Similiar usage in `PiGear` Class_) is as follows:
+
+```python
+# import libraries
+from vidgear.gears import CamGear
+import cv2
+
+#Open video stream on first index(i.e. 0) device and change its colorspace to `HSV`.
+stream = CamGear(source=0, colorspace = `COLOR_BGR2HSV`, time_delay=1, logging=True).start()
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read HSV frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+	
+	# do something with HSV frame here
+
+        #directly change colorspace at any instant
+        stream.color_space = cv2.COLOR_HSV2BGR #For e.g HSV to back to BGR in this case
+
+        stream.color_space = cv2.COLOR_BGR2GRAY # Now colorspace is GRAY
+
+        #do something with GRAY frame here
+
+        stream.color_space = None #`None` colorspace means now colorspace is default colorspace (i.e BGR)
+	
+	cv2.imshow("Output Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream.
+```
+----
+
+### Important Warning: 
+**Change `color_space` parameter extremely carefully!** (_i.e. Only change colorspace sequentially like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and NOT like this: ~`BGR -> HSV -> HLS -> GRAY`~_)
+
+**Check all the valid OpenCV's colorspace conversions [here](https://docs.opencv.org/3.1.0/d7/d1b/group__imgproc__misc.html#ga4e0972be5de079fed4e3a10e24ef5ef0)**
+
+----
