@@ -1,4 +1,4 @@
-# VideoGear
+# VideoGear :gear: 
 This a common class to access any of the `vidgear` primary classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by `enablePiCamera` flag. This Class accepts different attributes and parameters based on the class that is being accessed currently.
 
 ## Importing:
@@ -8,7 +8,7 @@ You can import this class as follows:
 from vidgear.gears import VideoGear
 ```
 
-## Usage:
+## Usage: :hammer: 
 VideoGear Class contains [`enablePiCamera`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters) flag that separates access to both classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of this class are based on the class being accessed currently**_. Those parameters for PiGear Class is discussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
 ```python
 # import libraries
@@ -48,7 +48,7 @@ stream.stop()
 # safely close video stream.
 ```
 
-## Attributes and Parameters:
+## Attributes and Parameters: :wrench: 
 
 * **`enablePiCamera`**(boolean): set this flag to access [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) or [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) class respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` class will be accessed and if `False`, the `camGear` Class will be accessed._ Its default value is `False`.
 
