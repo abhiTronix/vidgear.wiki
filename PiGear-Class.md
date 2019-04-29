@@ -49,15 +49,15 @@ stream.stop()
 ```
 
 ## Attributes and Parameters:
-* **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
+1. **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
 
-* **`framerate`**(integer): sets the framerate.  Its default value is `25`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.framerate).
+2. **`framerate`**(integer): sets the framerate.  Its default value is `25`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.framerate).
 
-* **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+3. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
-* **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
+4. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
-* **`**options`**(dict): sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibity to manuplate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
+5. **`**options`**(dict): sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibity to manuplate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
