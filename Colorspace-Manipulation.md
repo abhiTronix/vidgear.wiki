@@ -6,7 +6,7 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 ## Basic Usage: 
 
-A basic example of **`colorspace`** parameter in `CamGear` Class(_Similiar usage in `PiGear` Class_) is as follows:
+A basic example of **`colorspace`** parameter and for direct manipulation `color_space` in `CamGear` Class(_Similiar usage in `PiGear` Class_) is as follows:
 
 ```python
 # import libraries
@@ -54,14 +54,14 @@ stream.stop()
 # safely close video stream.
 ```
 
-#### Note: `stream.color_space = None` means now colorspace is default colorspace (_i.e BGR in case of OpenCV_)
+#### Note: `stream.color_space = None` means now colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
 
 &nbsp; 
 
 ----
 
 ### Important Warning: 
-**Change `color_space` parameter extremely carefully!** (_i.e. Only change colorspace sequentially like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and NOT like this: ~`BGR -> HSV -> HLS -> GRAY`~_)
+**Change `color_space` variable extremely carefully!** (_i.e. Only change this variable sequentially like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and NOT like this: ~`BGR -> HSV -> HLS -> GRAY`~_)
 
 **Check all the valid OpenCV's colorspace conversions [here](https://docs.opencv.org/3.1.0/d7/d1b/group__imgproc__misc.html#ga4e0972be5de079fed4e3a10e24ef5ef0)**
 
