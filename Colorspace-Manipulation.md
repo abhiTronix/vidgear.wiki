@@ -2,6 +2,8 @@
 
 Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the `colorspace` attribute of the respective classes. 
 
+&nbsp; 
+
 ## Basic Usage: 
 
 A basic example of **`colorspace`** parameter in `CamGear` Class(_Similiar usage in `PiGear` Class_) is as follows:
@@ -53,6 +55,8 @@ stream.stop()
 ```
 
 #### Note: `stream.color_space = None` means now colorspace is default colorspace (_i.e BGR in case of OpenCV_)
+
+&nbsp; 
 
 ----
 
