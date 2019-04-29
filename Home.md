@@ -12,4 +12,4 @@
      * [**VideoGear: Common Class**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class)
 
 2. `VidGear` additionally contains `WriteGear` class (*built around [FFmpeg](https://ffmpeg.org/) and [OpenCV's VideoWriter Class](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html)*) that enables *Lossless Video Writing and provide flexible Output Video Compression control*.
-     * [**WriteGear: enables High-Speed Lossless Video Encoding with Compression capabilities**]()
+     1. [**WriteGear: enables High-Speed Lossless Video Encoding with Compression capabilities**]()
