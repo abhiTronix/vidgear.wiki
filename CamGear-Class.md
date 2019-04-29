@@ -24,7 +24,7 @@ from vidgear.gears import CamGear
 
 &nbsp; 
 
-## Usage:
+## Usage: :hammer: 
 ### 1. CamGear Class with Variable Properties:
 CamGear Class supports various tweak [parameters and attributes](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 ```python
