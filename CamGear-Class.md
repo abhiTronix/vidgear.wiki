@@ -1,4 +1,4 @@
-# CamGear
+# CamGear :gear: 
 This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Live Network Video Streams(including [Live Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and YouTube Video Stream)_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. This Class also supports direct parameters and attributes tweak available within OpenCV's `VideoCapture class properties`.
 
 &nbsp; 
@@ -106,7 +106,7 @@ stream.stop()
 
 &nbsp; 
 
-## Parameters and Attributes:
+## Parameters and Attributes: :wrench: 
 1. **`source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input is one of the following:
    * **Index(*integer*):** Valid index of the video device. For e.g `0` or `1` as follows:
      ```python
