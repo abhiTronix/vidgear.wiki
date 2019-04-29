@@ -14,7 +14,7 @@ from vidgear.gears import CamGear
 
 ---
 
-### Important Note:
+### Important Note: :warning: 
 
 * Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works.
 
