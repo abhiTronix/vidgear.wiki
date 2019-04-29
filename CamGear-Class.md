@@ -107,7 +107,7 @@ stream.stop()
 &nbsp; 
 
 ## Parameters and Attributes:
-1. **source**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input is one of the following:
+1. **`source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input is one of the following:
    * **Index(*integer*):** Valid index of the video device. For e.g `0` or `1` as follows:
      ```python
      stream = CamGear(source=0).start()
@@ -116,7 +116,7 @@ stream.stop()
      ```python
      stream = CamGear(source='/home/foo.mp4').start()
      ```
-   * **y_tube(*string*):** Valid Youtube URL as input. For e.g `"https://youtu.be/dQw4w9WgXcQ"` as follows:
+   * **YouTube Video's URL (*string*):** Valid Youtube URL as input. For e.g `"https://youtu.be/dQw4w9WgXcQ"` as follows:
      ```python
      stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ').start()
      ```
@@ -144,18 +144,20 @@ stream.stop()
        ```python
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
-2. **y_tube**(boolean): enables YouTube Mode, i.e If enabled class will interpret the given source string as YouTube URL. Its default value is `False`.
+2. **`y_tube`**(boolean): enables YouTube Mode, i.e If enabled class will interpret the given source string as YouTube URL. Its default value is `False`.
 
-3. **backend**(int): set the backend of the [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) (if specified). Its default value is `0`. Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. 
+3. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here]()**
+
+4. **`backend`**(int): set the backend of the [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) (if specified). Its default value is `0`. Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. 
 
    <a align="center"><b>All supported backends are listed [here](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d)</b></a>
 
-4. ****options**(dict): sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
+5. **`**options`**(dict): sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
    ```python
    options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
    **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-**options-parameters#supported-camgear-options-parameters).**
 
-5. **logging**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+6. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
-6. **time_delay**(integer): set the time delay(in seconds) before start reading the frames. This delay is essentially required for camera to warm-up. Its default value is `0`.
+7. **`time_delay`**(integer): set the time delay(in seconds) before start reading the frames. This delay is essentially required for the camera to warm-up. Its default value is `0`.
