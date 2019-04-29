@@ -1,4 +1,4 @@
-# WriterGear Class
+# WriterGear Class :gear: 
 
 `WriteGear` contains advanced tools that enable High-Speed Lossless Video Encoding with Compression capabilities within Vidgear. This class basically pipelines, processes, encodes and finally writes video frames into a valid Video File. It operates in the following two modes:
 
@@ -8,7 +8,7 @@
 
 ---
 
-### Warning: 
+### Warning: :warning: 
 **`In case, This class fails to detect valid FFmpeg executables on your system(_even if Compression mode is enabled_), It can automatically fallbacks to Non-Compression Mode.`**
 
 ---
