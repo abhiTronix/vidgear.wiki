@@ -1,6 +1,6 @@
 ## Colorspace Manipulation
 
-Starting from update `version-0.14.0`, The `CamGear` and `PiGear` Classes now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the `colorspace` attribute of the respective classes. 
+Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the `colorspace` attribute of the respective classes. 
 
 ## Basic Usage: 
 
