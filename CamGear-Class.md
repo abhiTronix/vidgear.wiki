@@ -10,6 +10,8 @@ You can import this class as follows:
 from vidgear.gears import CamGear
 ```
 
+&nbsp; 
+
 ---
 
 **Important Note:** 
