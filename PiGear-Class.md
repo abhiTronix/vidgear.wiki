@@ -59,7 +59,7 @@ stream.stop()
 
 5. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
-6. **`**options`**(dict): sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibity to manuplate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
+6. **`**options`**(dict): sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibility to manipulate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
