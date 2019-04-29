@@ -4,7 +4,7 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 &nbsp; 
 
-## Basic Usage: 
+## Basic Usage: :hammer: 
 
 A basic example of **`colorspace`** parameter and for direct manipulation `color_space` in `CamGear` Class(_Similiar usage in `PiGear` Class_) is as follows:
 
@@ -60,7 +60,7 @@ stream.stop()
 
 ----
 
-### Important Warning: 
+### Important Warning: :warning: 
 **Change `color_space` variable extremely carefully!** (_i.e. Only change this variable sequentially like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and NOT like this: ~`BGR -> HSV -> HLS -> GRAY`~_)
 
 **Check all the valid OpenCV's colorspace conversions [here](https://docs.opencv.org/3.1.0/d7/d1b/group__imgproc__misc.html#ga4e0972be5de079fed4e3a10e24ef5ef0)**
