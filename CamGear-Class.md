@@ -1,5 +1,7 @@
 # CamGear
-This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Network Video Streams(Including [Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html))_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. This Class also supports direct parameters and attributes tweak available within OpenCV's `VideoCapture class properties`.
+This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Live Network Video Streams(including [Live Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and YouTube Video Stream)_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. This Class also supports direct parameters and attributes tweak available within OpenCV's `VideoCapture class properties`.
+
+&nbsp; 
 
 ## Importing:
 
@@ -7,6 +9,7 @@ You can import this class as follows:
 ```python
 from vidgear.gears import CamGear
 ```
+
 ---
 
 **Important Note:** 
@@ -15,7 +18,11 @@ from vidgear.gears import CamGear
 To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)*** to list the supported video parameters and their values **Or** directly refer to the device corresponding `datasheet`, if available.
 
 ---
+
+&nbsp; 
+
 ## Usage:
+### 1. CamGear Class with Variable Properties:
 CamGear Class supports various tweak [parameters and attributes](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 ```python
 # import libraries
@@ -24,7 +31,46 @@ import cv2
 
 options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} # define tweak parameters
 
-stream = CamGear(source=0, time_delay=2, logging=True, **options).start() # To open video stream on first index(i.e. 0) device
+stream = CamGear(source=0, time_delay=1, logging=True, **options).start() # To open video stream on first index(i.e. 0) device
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+	
+	# do something with frame here
+	
+	cv2.imshow("Output Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream.
+```
+### 2. Camgear Class with Live Youtube Piplineing using Video URL:
+
+Starting from Vidgear `version-0.14.0`, it now also **supports Live Youtube Streaming with new `y_tube` YouTube Mode Flag.** Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable `y_tube` Flag of Camgear Class and Enjoy direct YouTube Video Pipelining into OpenCV, therefore enabling us to do Multi-Threaded Video Processing on a YouTube Video directly without downloading it. Here's how you do simply it:
+
+```python
+# import libraries
+from vidgear.gears import CamGear
+import cv2
+
+stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True,  time_delay=1, logging=True).start() # To open video stream on first index(i.e. 0) device
 
 # infinite loop
 while True:
@@ -55,6 +101,8 @@ stream.stop()
 # safely close video stream.
 ```
 
+&nbsp; 
+
 ## Parameters and Attributes:
 * **source**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Inputs are:
    * **Index(*integer*):** Valid index of the video device. For e.g `0` or `1` as follows:
@@ -64,6 +112,10 @@ stream.stop()
    * **File_path(*string*):** Valid path of the video file. For e.g `"/home/foo.mp4"` as follows:
      ```python
      stream = CamGear(source='/home/foo.mp4').start()
+     ```
+   * **y_tube(*string*):** Valid Youtube URL as input. For e.g `"https://youtu.be/dQw4w9WgXcQ"` as follows:
+     ```python
+     stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ').start()
      ```
    * **Network_Stream_Address(*string*):** Incoming Stream Valid Network address. For e.g `'rtsp://192.168.31.163:554/'`as follows:
     ```python
@@ -89,14 +141,14 @@ stream.stop()
        ```python
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
+* **y_tube**(boolean): enables YouTube Mode, i.e If enabled class will interpret the given source string as YouTube URL. Its default value is `False`.
 
-
-* ****options**: sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
+* ****options**(dict): sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
    ```python
    options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
    **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-**options-parameters#supported-camgear-options-parameters).**
 
-* **logging**: set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+* **logging**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
-* **time_delay**: set the time delay(in seconds) before start reading the frames. This delay is essentially required for camera to warm-up. Its default value is `0`.
+* **time_delay**(integer): set the time delay(in seconds) before start reading the frames. This delay is essentially required for camera to warm-up. Its default value is `0`.
