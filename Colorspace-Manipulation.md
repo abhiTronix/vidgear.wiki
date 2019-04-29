@@ -51,6 +51,9 @@ cv2.destroyAllWindows()
 stream.stop()
 # safely close video stream.
 ```
+
+#### Note: `stream.color_space = None` means now colorspace is default colorspace (_i.e BGR in case of OpenCV_)
+
 ----
 
 ### Important Warning: 
