@@ -146,7 +146,7 @@ stream.stop()
        ```
 2. **`y_tube`**(boolean): enables YouTube Mode, i.e If enabled class will interpret the given source string as YouTube URL. Its default value is `False`.
 
-3. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here]()**
+3. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
 4. **`backend`**(int): set the backend of the [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) (if specified). Its default value is `0`. Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. 
 
