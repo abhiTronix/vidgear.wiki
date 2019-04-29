@@ -32,11 +32,11 @@ while True:
         #directly change colorspace at any instant
         stream.color_space = cv2.COLOR_HSV2BGR #For e.g HSV to back to BGR in this case
 
-        stream.color_space = cv2.COLOR_BGR2GRAY # Now colorspace is GRAY
+        stream.color_space = cv2.COLOR_BGR2GRAY #Now colorspace is GRAY
 
         #do something with GRAY frame here
 
-        stream.color_space = None #`None` colorspace means now colorspace is default colorspace (i.e BGR)
+        stream.color_space = None  #NoneType colorspace means now colorspace is default colorspace (i.e BGR)
 	
 	cv2.imshow("Output Frame", frame)
 	# Show output window
