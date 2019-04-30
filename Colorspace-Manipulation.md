@@ -8,6 +8,8 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 A basic example of **`colorspace`** parameter and **`color_space`** for direct manipulation in `CamGear` Class(_similiar usage in `PiGear` & `VideoGear` Class_) is as follows:
 
+**Note: :bulb: `stream.color_space = None` means now colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)**
+
 _In this code, we want to display grayscale video when `w` key is pressed, and we want to display default video colorspace when `q` key is pressed._
 
 ```python
@@ -62,9 +64,7 @@ stream.stop()
 # safely close video stream.
 ```
 
-#### Note: `stream.color_space = None` means now colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
-
-&nbsp; 
+&nbsp;
 
 ----
 
