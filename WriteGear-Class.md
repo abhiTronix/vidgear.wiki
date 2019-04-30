@@ -137,7 +137,7 @@ writer.close()
 ```
 ---
 ### Important Note: :warning: 
-* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging (`logging = False`) and tweaking output parameter. For e.g Using `'-preset: ultrafast' in output_params in case of 'libx264'` encoder. Look at [FFmpeg docs.](https://ffmpeg.org/documentation.html) for such HACKS!**
+* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging (`logging = False`) and tweaking output FFmpeg parameters(i.e. `output_params`). For e.g Using `'-preset: ultrafast' in output_params in case of 'libx264'` encoder. Look at [FFmpeg docs.](https://ffmpeg.org/documentation.html) for such HACKS!**
 
 * **Always use `writer.close()` at the end of the main code. NEVER USE IT INBETWEEN CODE to avoid undesired behavior.**
 ---
