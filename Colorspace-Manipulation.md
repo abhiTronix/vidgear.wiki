@@ -64,7 +64,7 @@ stream.stop()
 
 #### Change `stream.color_space` variable extremely carefully!  
 
-**Only change this variable sequentially** (_i.e. like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and **NOT** like this: ~`BGR -> HSV -> HLS -> GRAY`~_)
+**Only change this variable to valid values which are supported by OpenCV and do it sequentially** (_i.e. like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and **NOT** like this: ~`BGR -> HSV -> HLS -> GRAY`~, since you cannot change HSV to HLS directly_)
 
 **Check all the valid OpenCV's colorspace conversions [here](https://docs.opencv.org/3.1.0/d7/d1b/group__imgproc__misc.html#ga4e0972be5de079fed4e3a10e24ef5ef0)**
 
