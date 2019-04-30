@@ -127,7 +127,7 @@ while True:
         frame_rgb = frame[:,:,::-1] #rgb frame
 
 	# write RGB frame to writer
-        writer.write(frame_rgb, rgb_mode =True) #activate RGB Mode
+        writer.write(frame_rgb, rgb_mode = True) #activate RGB Mode
        
         # Show output window
 	cv2.imshow("Output Frame", frame)
