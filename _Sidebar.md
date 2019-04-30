@@ -8,4 +8,4 @@
 
 #### Advanced Topic
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
-* [**FFmpeg Installation**]()
+* [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
