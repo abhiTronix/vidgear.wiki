@@ -9,7 +9,7 @@
 ---
 
 ### Warning: :warning: 
-* **`In case, WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.`**
+* **`In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.`**
 
 * **Follow this [WIKI Page](https://pypi.org/project/pafy/) for FFmpeg installation.**
 ---
@@ -33,7 +33,8 @@ from vidgear.gears import WriteGear
 [**See here for details and complete example**]()
 
 ### 3. WriteGear Class(Compression Mode) with `VideoGear` Class: 
-CamGear Class supports various tweak [parameters and attributes](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
+WriterGear Class works similar to other Video Capture Gears(like CamGear, PiGear) and therefore can be used in conjunction with any of the VidGear's Video Capture Gears(like CamGear, PiGear, and VideoGear) without any problems. The complete example is as follows:
+
 ```python
 # import libraries
 from vidgear.gears import VideoGear
@@ -84,6 +85,12 @@ stream.stop()
 writer.close()
 # safely close writer
 ```
+---
+### Important Note: :warning: 
+* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging and tweaking output parameter. For e.g Using `-preset: ultrafast` in output_params**
+
+* **Always use `writer.close()` at the end of the main code. NEVER USE IT INBETWEEN CODE to avoid undesired behavior.**
+---
 
 &nbsp; 
 
