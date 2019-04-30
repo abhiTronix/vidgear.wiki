@@ -305,7 +305,7 @@ while True:
 	if key == ord("w"):
                 stream.color_space = cv2.COLOR_BGR2GRAY #change stream colorspace to gray (See Vidgear's Colorspace Manipulation Wiki)
 		#if 'w' key-pressed reset the writer
-		stream.reset()
+		writer.reset()
 
 	# check for 'q' key-press
 	if key == ord("q"):
