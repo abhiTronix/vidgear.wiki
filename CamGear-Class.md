@@ -68,6 +68,19 @@ stream.stop()
 
 Starting from Vidgear `version-0.14.0`, it now also **supports Live Youtube Streaming with new `y_tube` YouTube Mode Flag.** Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable `y_tube` Flag of Camgear Class and Enjoy direct YouTube Video Pipelining into OpenCV, therefore enabling us to do Multi-Threaded Video Processing on a YouTube Video directly without downloading it. Here's how you do simply it:
 
+----
+#### Important: :warning: 
+
+**Kindly Update `youtube-dl` using command `pip install -U youtube-dl`, if you get similiar error as following:**
+
+```sh
+youtube_dl.utils.DownloadError: ERROR: dQw4w9WgXcQ: "token" parameter not in video info for unknown reason; please report this issue on https://yt-dl.org/bug . Make sure you are using the latest version; see  https://yt-dl.org/update  on how to update. Be sure to call youtube-dl with the --verbose flag and include its complete output.
+```
+
+**while running the code, given below.**
+
+----
+
 ```python
 # import libraries
 from vidgear.gears import CamGear
