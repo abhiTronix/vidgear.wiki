@@ -1,12 +1,12 @@
 # Colorspace Manipulation
 
-Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the `colorspace` attribute of the respective classes. 
+Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the **`colorspace`** attribute of the respective classes and **`color_space`** variable for direct manipulation. 
 
 &nbsp; 
 
 ## Basic Usage: :hammer: 
 
-A basic example of **`colorspace`** parameter and for direct manipulation `color_space` in `CamGear` Class(_Similiar usage in `PiGear` Class_) is as follows:
+A basic example of **`colorspace`** parameter and **`color_space`** for direct manipulation in `CamGear` Class(_similiar usage in `PiGear` & `VideoGear` Class_) is as follows:
 
 ```python
 # import libraries
