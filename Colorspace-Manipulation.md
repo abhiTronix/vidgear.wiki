@@ -8,6 +8,8 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 A basic example of **`colorspace`** parameter and **`color_space`** for direct manipulation in `CamGear` Class(_similiar usage in `PiGear` & `VideoGear` Class_) is as follows:
 
+_In this code, we want to display grayscale video when `w` key is pressed, and we want to display default video colorspace when `q` key is pressed._
+
 ```python
 # import libraries
 from vidgear.gears import CamGear
@@ -15,6 +17,8 @@ import cv2
 
 #Open video stream on first index(i.e. 0) device and change its colorspace to `HSV`.
 stream = CamGear(source=0, colorspace = `COLOR_BGR2HSV`, time_delay=1, logging=True).start()
+
+one_time_flag = True #checks if a piece of code runs only one time
 
 # infinite loop
 while True:
@@ -28,20 +32,24 @@ while True:
 		break
 	
 	# do something with HSV frame here
-
-        #directly change colorspace at any instant
-        stream.color_space = cv2.COLOR_HSV2BGR #For e.g HSV to back to BGR in this case
-
-        stream.color_space = cv2.COLOR_BGR2GRAY #Now colorspace is GRAY
-
-        #do something with GRAY frame here
-
-        stream.color_space = None  #NoneType colorspace means now colorspace is default colorspace (i.e BGR)
 	
 	cv2.imshow("Output Frame", frame)
 	# Show output window
 
 	key = cv2.waitKey(1) & 0xFF
+
+        #check for 'w' key-press and one_time_flag
+        if key == ord("w") and one_time_flag:
+               #directly change colorspace at any instant
+               stream.color_space = cv2.COLOR_HSV2BGR #For e.g HSV to back to BGR in this case
+               stream.color_space = cv2.COLOR_BGR2GRAY #Now colorspace is GRAY
+               one_time_flag = False #only execute one time
+
+        #check for 'e' key-press and one_time_flag
+        if key == ord("e") and not one_time_flag:
+               stream.color_space = None  #NoneType colorspace means now colorspace is default colorspace (i.e BGR)
+
+        #do something with GRAY frame here
 	# check for 'q' key-press
 	if key == ord("q"):
 		#if 'q' key-pressed break out
