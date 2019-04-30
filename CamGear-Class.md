@@ -66,7 +66,7 @@ stream.stop()
 ```
 ### 2. Camgear Class with Live Youtube Piplineing using Video URL:
 
-Starting from Vidgear `version-0.14.0`, it now also **supports Live Youtube Streaming with new `y_tube` YouTube Mode Flag.** Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable `y_tube` Flag of Camgear Class and Enjoy direct YouTube Video Pipelining into OpenCV, therefore enabling us to do Multi-Threaded Video Processing on a YouTube Video directly without downloading it. Here's how you simply do it:
+Starting from Vidgear `version-0.14.0`, it now also **supports Live Youtube Streaming with new [`y_tube`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) YouTube Mode Flag.** Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) Flag of Camgear Class and Enjoy direct YouTube Video Pipelining into OpenCV, therefore enabling us to do Multi-Threaded Video Processing on a YouTube Video directly without downloading it. Here's how you simply do it:
 
 ----
 #### Important: :warning: 
