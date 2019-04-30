@@ -4,7 +4,7 @@
 
 1. **In Compression Mode:** WriteGear utilizes [**FFmpeg**](https://ffmpeg.org/)(_a powerful tool that can do almost anything you can imagine with multimedia files_) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (`quality, codecs, format, and size, etc.`) of output video easily and it robustly handles errors/warnings all along. **Check out this Mode's more detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).**
 
-2. **In Non-Compression Mode:** WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. It also similarly supports parameters/properties manipulation of OpenCV VideoWriter, but this mode lacks the ability to compress video while encoding. **Check out this Mode's more detailed Usage [here]().**
+2. **In Non-Compression Mode:** WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. It also similarly supports parameters/properties manipulation of OpenCV VideoWriter, but this mode lacks the ability to manipulate video compression while encoding. **Check out this Mode's more detailed Usage [here]().**
 
 ---
 
