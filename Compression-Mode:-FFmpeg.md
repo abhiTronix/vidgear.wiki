@@ -7,9 +7,15 @@ When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/Writ
 ## FFmpeg Installation:
 WriteGear requires FFmpeg installation for Compression capabilities. ***Follow this [WIKI]() for FFmpeg installation.***
 
+---
+
+**Warning: :warning: ``` In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
+
+---
+
 &nbsp; 
 
-## Output Parameters:
+## Output Parameters(Compression-Mode Only):
 WriteGear provides us flexible control over its output, hence we can easily manipulate the properties (quality, codecs, format, and size, etc.) of output video easily. To provide this functionality, `WriteGear` contains `output_param` dictionary attribute, in which the required FFmpeg Parameters can be passed using this `**output_param` address, allows us to pass the keyworded variable length of arguments to WriteGearGear Class as follows:
 
 #### 1. Usage:
@@ -33,12 +39,12 @@ WriteGear provides us flexible control over its output, hence we can easily mani
      ``` 
   2. **Parameters:**  These are of two types:
       * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
-      * **WriteGear parameters:** These are special parameters that Write
+      * **WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manuplate 
       
 
 &nbsp;
 
-## Basic Usage :hammer:
+## Basic Usage(Compression-Mode Only) :hammer:
 
 ### 1. WriteGear Bare-Minimum example(Compression Mode):
 ```python
@@ -147,7 +153,7 @@ writer.close()
 
 &nbsp; 
 
-## Advanced Usage:
+## Advanced Usage(Compression-Mode Only): :hammer_and_wrench: 
 
 
 ### 1. WriteGear Class(Compression Mode) with VidGear Classes: 
