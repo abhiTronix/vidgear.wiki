@@ -14,7 +14,7 @@ A basic example of **`colorspace`** parameter and **`color_space`** for direct m
 
 ----
 
-_In this code, we want to display grayscale video when `w` key is pressed, and we want to display default video colorspace when `q` key is pressed._
+_In this code, we want to display grayscale video when `w` key is pressed, and display default video colorspace when `e` key is pressed and quit when `q` key is pressed._
 
 ```python
 # import libraries
