@@ -1,6 +1,6 @@
 # Compression Mode: Built upon FFmpeg
 
-When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set, WriteGear utilizes [FFmpeg's](https://ffmpeg.org/) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (quality, codecs, format, and size, etc.) of output video easily and it robustly handles errors/warnings all along. 
+When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set(*its default value is also `True`*), WriteGear utilizes [FFmpeg's](https://ffmpeg.org/) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (quality, codecs, format, and size, etc.) of output video easily and it robustly handles errors/warnings all along. 
 
 &nbsp; 
 
@@ -8,6 +8,35 @@ When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/Writ
 WriteGear requires FFmpeg installation for Compression capabilities. ***Follow this [WIKI]() for FFmpeg installation.***
 
 &nbsp; 
+
+## Output Parameters:
+WriteGear provides us flexible control over its output, hence we can easily manipulate the properties (quality, codecs, format, and size, etc.) of output video easily. To provide this functionality, `WriteGear` contains `output_param` dictionary attribute, in which the required FFmpeg Parameters can be passed using this `**output_param` address, allows us to pass the keyworded variable length of arguments to WriteGearGear Class as follows:
+
+#### 1. Usage:
+   *For example, To use H.264 for producing a high-quality video using the encoder x264, we can tweak its parameters as following to produce lossless output video:  (See [H.264 FFmpeg docs](https://trac.ffmpeg.org/wiki/Encode/H.264) for more information on these parameters)*
+
+  ```python
+   output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast", "tune": "zerolatency"} 
+  ```
+  and then pass this dictionary to WriteGear class as [**this example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode%3A-FFmpeg/_edit#1-writegear-classcompression-mode-with-vidgear-classes)
+
+----
+
+  **Important :warning:: Read [FFmpeg Docs](https://ffmpeg.org/documentation.html) carefully, before passing any values to `output_param`, Otherwise wrong values may result in FFmpeg Error.**
+
+----
+
+#### 2. Supported Encoders and Parameters:
+  1. **Encoders:** All encoders that is installed on your machine with FFmpeg or directly are supported by WriteGear. To check available encoders type this command in your terminal:
+     ```sh
+     ffmpeg -encoders #use {ffmpeg.exe -encoders} on windows
+     ``` 
+  2. **Parameters:**  These are of two types:
+      * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
+      * **WriteGear parameters:** These are special parameters that Write
+      
+
+&nbsp;
 
 ## Basic Usage :hammer:
 
@@ -155,7 +184,7 @@ while True:
 	# {do something with frame here}
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-	# write modified frame to writer
+	# write a modified frame to writer
         writer.write(gray) 
        
         # Show output window
@@ -227,7 +256,7 @@ writer.close()
 ### 3. WriteGear Class(Compression Mode) with Reset Function: 
 WriterGear contains Reset Function `reset()` which resets the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
 
-For an example, let's assume we want to record grayscale video when `w` key is pressed, Here's the code:
+For example, let's assume we want to record grayscale video when `w` key is pressed, Here's the code:
 
 ```python
 from vidgear.gears import VideoGear
@@ -255,7 +284,7 @@ while True:
 
 	# do something with frame here
 
-	# write frame to writer
+	# write the frame to writer
         writer.write(frame) 
        
         # Show output window
