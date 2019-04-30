@@ -225,7 +225,7 @@ options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FP
 
 stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
 
-writer = WriteGear(output_filename = 'Output.mp4') #Define writer 
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False) #Define writer 
 
 # infinite loop
 while True:
