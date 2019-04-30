@@ -33,7 +33,7 @@ from vidgear.gears import WriteGear
 [**See here for details and complete example**]()
 
 ### 3. WriteGear Class(Compression Mode) with `VideoGear` Class: 
-WriterGear Class works similar to other Video Capture Gears(like CamGear, PiGear) and therefore can be used in conjunction with any of the VidGear's Video Capture Gears(like CamGear, PiGear, and VideoGear) without any problems. The complete example is as follows:
+WriterGear Class works similar to other Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) and therefore can be used in conjunction with any of these classes(Gears) without any problems. The complete example is as follows:
 
 ```python
 # import libraries
