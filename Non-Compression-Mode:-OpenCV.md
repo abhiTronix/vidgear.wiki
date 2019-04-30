@@ -211,7 +211,7 @@ writer.close()
 # safely close writer
 ```
 ### 3. WriteGear Class(Compression Mode) with Reset Function: 
-WriterGear contains Reset Function `reset()` which resets the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
+WriterGear contains Reset Function [`reset()`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#important-writegear-functions-chains) which resets the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
 
 For example, let's assume we want to record grayscale video when `w` key is pressed, Here's the code:
 
