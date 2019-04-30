@@ -1,12 +1,12 @@
 # Windows FFmpeg Installation
 
-  VidGear's `WriteGear` Class suports both  Manual Configuration and Auto FFmpeg Installation on Windows. 
+  VidGear's `WriteGear` Class supports both **FFmpeg Manual Configuration and Auto-Installation on Windows**. 
   ## A. Manual Configuration:
   To manually download and extract the latest Windows Static Binaries(*Based on Windows BitMode*) from below:
 
   **Windows version:** [http://ffmpeg.zeranoe.com/builds/](http://ffmpeg.zeranoe.com/builds/)
  
-  Then, You can provide the path to folder (`For e.g FFmpeg/bin`) containing `ffmpeg.exe` or path of `ffmpeg.exe` directly to the [`custom_ffmpeg`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) parameter of WriteGear Class. 
+  Then, You can provide the path to the folder (`For e.g FFmpeg/bin`) containing `ffmpeg.exe` or path of `ffmpeg.exe` directly to the [`custom_ffmpeg`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) parameter of WriteGear Class. 
 
 ---
 
@@ -28,7 +28,7 @@
 
   * **If binaries were found at the specified path, `WriteGear` skips the auto-installation step.**
 
-  * ***If binaries fails to download or extract, `WriteGear` class will disable the Compression Mode!***
+  * ***If binaries fail to download or extract, `WriteGear` class will disable the Compression Mode!***
 
 ---
 
