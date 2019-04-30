@@ -2,7 +2,7 @@
 
 The CamGear's parameter `**option` sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Supported `**options` Parameters to CamGear Class as follows:
 
-
+&nbsp; 
 
 |Parameter|Value Detail|
 |--------------------------------------	|--------------------------------------------------------------------------------------------------------------------	|
@@ -55,7 +55,7 @@ The CamGear's parameter `**option` sets all properties supported by [OpenCV's Vi
 
 ---
 
-**Important Note:** 
+**Important Note:** :warning: 
 Remember, Not all parameters are supported by all cameras which is one of the most troublesome part of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course not all possible devices are covered and thereby works. ***To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is index of given camera) to list the supported video parameters and their values.***
 
 ---
