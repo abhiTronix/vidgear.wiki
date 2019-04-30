@@ -30,7 +30,7 @@ from vidgear.gears import WriteGear
    #### Parameters:
    * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)***. Its default value is `False`. This flag only works in Compression Mode.
 
-2. **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
+2. **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. Check out its usage example [here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegear-classcompression-mode-with-reset-function).
 
 ----
    :warning: **Precaution:** ***WriteGear will reinitialize itself with new values and will overwrite the previous file when this function is called!***
