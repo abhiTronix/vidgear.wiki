@@ -25,122 +25,29 @@ from vidgear.gears import WriteGear
 
 &nbsp; 
 
+## Important WriteGear Functions: :chains: 
+* **`write(self, frame, rgb_mode = False)`** : pipelines ndarray frames to valid Video File. Utilizes FFmpeg in Compression Mode.
+
+   #### Parameters:
+
+   * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)***. Its default value is `False`. This flag only works in Compression Mode.
+
+* **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with same name but with different frames, frame-size and frame-channels than previous, then you can can call this function at any instant inside loop. 
+
+   :warning: **Precaution:** ***WriteGear will reinitialize itself with new values and will overwrite the previous file when this function is called!***
+
+* **`close(self)`**: It safely Terminates the Write process. Therefore it is compuslory to call this function at the end of main function. 
+
+   :warning: **Precaution:** ***Heavy files takes time to render, therefore it sometimes delays(~1-2secs), Kindly wait till the function exit itself and DO NOT kill the process instead.***
+
+&nbsp; 
+
 ## Usage: :hammer: 
-### 1. WriteGear Class(Compression Mode):
+### 1. WriteGear Class(Compression Mode: FFmpeg):
 [**See here for details and complete example**]()
 
-### 2. WriteGear Class(Non-Compression Mode):
+### 2. WriteGear Class(Non-Compression Mode: OpenCV):
 [**See here for details and complete example**]()
-
-### 3. WriteGear Class(Compression Mode) with VidGear Classes: 
-WriteGear Class works similar to other Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) and therefore can be used in conjunction with any of these classes(Gears) without any problems. The complete example with `compression_mode = True` is as follows:
-
-```python
-# import libraries
-from vidgear.gears import VideoGear
-from vidgear.gears import WriteGear
-import cv2
-
-
-options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FPS ":30} # define tweak parameters for video source
-
-output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
-
-
-stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
-
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
-
-# infinite loop
-while True:
-	
-	frame = stream.read()
-	# read frames
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-
-	# {do something with frame here}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-
-	# write modified frame to writer
-        writer.write(gray) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.stop()
-# safely close video stream
-writer.close()
-# safely close writer
-```
-### 4. WriteGear Class(Compression Mode) with OpenCV directly: 
-You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = True` is as follows:
-
-```python
-# import libraries
-from vidgear.gears import WriteGear
-import cv2
-
-output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
-
-stream = cv2.VideoCapture(0) #Open live webcam video stream on first index(i.e. 0) device
-
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
-
-# infinite loop
-while True:
-	
-	(grabbed, frame) = stream.read()
-	# read frames
-
-	# check if frame empty
-	if not is grabbed:
-		#if True break the infinite loop
-		break
-	
-
-	# {do something with frame here}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-
-	# write a modified frame to writer
-        writer.write(gray) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.release()
-# safely close video stream
-writer.close()
-# safely close writer
-```
----
-### Important Note: :warning: 
-* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging (`logging = False`) and tweaking output FFmpeg parameters(i.e. `output_params`). For e.g Using `'-preset: ultrafast' in output_params in case of 'libx264'` encoder. Look at [FFmpeg docs.](https://ffmpeg.org/documentation.html) for such HACKS!**
-
-* **Always use `writer.close()` at the end of the main code. NEVER USE IT INBETWEEN CODE to avoid undesired behavior.**
----
 
 &nbsp; 
 
