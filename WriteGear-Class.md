@@ -8,7 +8,7 @@
 
 ---
 
-### Warning: :warning: 
+  ### Warning: :warning: 
 * **``` In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
 
 * **Follow this [WIKI Page](https://pypi.org/project/pafy/) for FFmpeg installation.**
@@ -26,19 +26,23 @@ from vidgear.gears import WriteGear
 &nbsp; 
 
 ## Important WriteGear Functions: :chains: 
-* **`write(self, frame, rgb_mode = False)`** : pipelines ndarray frames to valid Video File. Utilizes FFmpeg in Compression Mode.
-
+1. **`write(self, frame, rgb_mode = False)`** : pipelines ndarray frames to valid Video File. 
    #### Parameters:
-
    * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)***. Its default value is `False`. This flag only works in Compression Mode.
 
-* **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
+2. **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
 
+----
    :warning: **Precaution:** ***WriteGear will reinitialize itself with new values and will overwrite the previous file when this function is called!***
 
-* **`close(self)`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
+----
 
+3. **`close(self)`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
+
+----
    :warning: **Precaution:** ***Heavy files takes time to render, therefore it sometimes delays(~1-2secs), Kindly wait till the function exit itself and DO NOT kill the process instead.***
+
+----
 
 &nbsp; 
 
