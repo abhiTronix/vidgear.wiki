@@ -32,11 +32,11 @@ from vidgear.gears import WriteGear
 
    * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)***. Its default value is `False`. This flag only works in Compression Mode.
 
-* **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with same name but with different frames, frame-size and frame-channels than previous, then you can can call this function at any instant inside loop. 
+* **`reset(self)`**: This function simply **Resets** the Initialization Process - meaning that if you want to write a new video with the same name but with different frames, frame-size and frame-channels than previous, then you can call this function at any instant inside the loop. 
 
    :warning: **Precaution:** ***WriteGear will reinitialize itself with new values and will overwrite the previous file when this function is called!***
 
-* **`close(self)`**: It safely Terminates the Write process. Therefore it is compuslory to call this function at the end of main function. 
+* **`close(self)`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
 
    :warning: **Precaution:** ***Heavy files takes time to render, therefore it sometimes delays(~1-2secs), Kindly wait till the function exit itself and DO NOT kill the process instead.***
 
