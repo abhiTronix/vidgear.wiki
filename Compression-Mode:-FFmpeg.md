@@ -17,10 +17,7 @@ from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
 
-
-options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FPS ":30} # define tweak parameters for video source
-
-stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
+stream = VideoGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
 
 writer = WriteGear(output_filename = 'Output.mp4') #Define writer 
 
