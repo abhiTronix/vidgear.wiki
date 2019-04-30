@@ -11,7 +11,7 @@
   ### Warning: :warning: 
 * **``` In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
 
-* **Follow this [WIKI Page](https://pypi.org/project/pafy/) for FFmpeg installation.**
+* **Follow this [WIKI Page](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.**
 ---
 
 &nbsp; 
