@@ -121,9 +121,9 @@ stream.stop()
      stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ').start()
      ```
    * **Network_Stream_Address(*string*):** Incoming Stream Valid Network address. For e.g `'rtsp://192.168.31.163:554/'`as follows:
-    ```python
-    stream = CamGear(source='rtsp://192.168.31.163:554/').start()
-    ```
+     ```python
+      stream = CamGear(source='rtsp://192.168.31.163:554/').start()
+     ```
 
    *  **GStreamer Support:** CamGear Class also supports GStreamer Pipeline. Note ***that needs your OpenCV to have been built with GStreamer support***, you can check this as follows:
 
