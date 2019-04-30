@@ -35,12 +35,16 @@ and then pass this dictionary to WriteGear class as [this example]().
 
   1. **FOURCC:** It is a 4-character code of codec used to compress the frames. All List of codes can be obtained at Video Codecs by [**FOURCC**](http://www.fourcc.org/codecs.php) page, But remember we cannot manipulate its compression properties as possible with [Compression Mode(FFmpeg)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
 
-  2. **Parameters:**  Only a Limited number of parameters are supported WriteGear Class, which are as follows:
+  2. **Parameters:**  Only a Limited number of parameters are supported by WriteGear Class, which are as follows:
 
-     |*Parameter*|*Description*|
-     |-----------|-------------|
-     |`-fourcc`||
-     |`-fps`||
+     | *Parameters* | *Description* |
+     |:-----------:|:-------------:|
+     |`-fourcc`|4-character code of codec used to compress the frames|
+     |`-fps`|sets the framerate of output video(*If not provided, its value is equal to input video*)|
+     |`-height`|sets the height of output video(*If not provided, its value is equal to input video*)|
+     |`-width`|sets the width of output video(*If not provided, its value is equal to input video*)|
+     |`-backend`|In case of multiple backend, this parameter allows to specify API backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`  |
+     |`-color`|If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
 
       
 
@@ -56,7 +60,7 @@ import cv2
 
 stream = VideoGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
 
-writer = WriteGear(output_filename = 'Output.mp4') #Define writer 
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False) #Define writer 
 
 # infinite loop
 while True:
@@ -92,60 +96,6 @@ stream.stop()
 writer.close()
 # safely close writer
 ```
-
-### 2. WriteGear(Compression Mode) with RGB Mode: 
-The `write` function contains **RGB Mode** which specifies that incoming frames are of RGB format(instead of default BGR). Here's an example:
-
-```python
-
-from vidgear.gears import VideoGear
-from vidgear.gears import WriteGear
-import cv2
-
-
-options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FPS ":30} # define tweak parameters for video source
-
-stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
-
-writer = WriteGear(output_filename = 'Output.mp4') #Define writer 
-
-# infinite loop
-while True:
-	
-	frame = stream.read()
-	# read frames
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-
-	# do something with frame here
-        frame_rgb = frame[:,:,::-1] #rgb frame
-
-	# write RGB frame to writer
-        writer.write(frame_rgb, rgb_mode =True) #activate RGB Mode
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.stop()
-# safely close video stream
-writer.close()
-# safely close writer
-
-```
-
 ---
 ### Important Note: :warning: 
 
@@ -154,11 +104,11 @@ writer.close()
 
 &nbsp; 
 
-## Advanced Usage(Compression-Mode Only): :hammer_and_wrench: 
+## Advanced Usage(Non-Compression Mode Only): :hammer_and_wrench: 
 
 
-### 1. WriteGear Class(Compression Mode) with VidGear Classes: 
-WriteGear can be used in conjunction with any of Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) classes(Gears) without any problems. The complete example with `compression_mode = True` is as follows:
+### 1. WriteGear Class(Non-Compression Mode) with VidGear Classes: 
+WriteGear can be used in conjunction with any of Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) classes(Gears) without any problems. The complete example with `compression_mode = False` is as follows:
 
 ```python
 # import libraries
@@ -169,12 +119,12 @@ import cv2
 
 options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FPS ":30} # define tweak parameters for video source
 
-output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
+output_params = {"-fourcc":"MJPG", "-fps": 30} #define OpenCV tweak parameters for writer
 
 
 stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
 
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
 
 # infinite loop
 while True:
@@ -211,7 +161,7 @@ stream.stop()
 writer.close()
 # safely close writer
 ```
-### 2. WriteGear Class(Compression Mode) with OpenCV directly: 
+### 2. WriteGear Class(Non-Compression Mode) with OpenCV directly: 
 You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = True` is as follows:
 
 ```python
@@ -219,7 +169,7 @@ You can use WriterGear directly with any Video Processing library (For e.g OpenC
 from vidgear.gears import WriteGear
 import cv2
 
-output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
+output_params = {"-fourcc":"MJPG", "-fps": 30}
 
 stream = cv2.VideoCapture(0) #Open live webcam video stream on first index(i.e. 0) device
 
