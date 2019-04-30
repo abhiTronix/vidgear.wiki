@@ -24,7 +24,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
   ```python
    output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast", "tune": "zerolatency"} 
   ```
-  and then pass this dictionary to WriteGear class as [**this example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode%3A-FFmpeg/_edit#1-writegear-classcompression-mode-with-vidgear-classes)
+  and then pass this dictionary to WriteGear class as [**this example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-writegear-bare-minimum-examplecompression-mode)
 
 ----
 
