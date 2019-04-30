@@ -50,9 +50,9 @@ and then pass this dictionary to WriteGear class as [this example]().
 
 &nbsp;
 
-## Basic Usage(Compression-Mode Only) :hammer:
+## Basic Usage(Non-Compression Mode Only) :hammer:
 
-### 1. WriteGear Bare-Minimum example(Compression Mode):
+### 1. WriteGear Bare-Minimum example(Non-Compression Mode):
 ```python
 from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
