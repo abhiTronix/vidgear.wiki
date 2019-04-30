@@ -162,7 +162,7 @@ writer.close()
 # safely close writer
 ```
 ### 2. WriteGear Class(Non-Compression Mode) with OpenCV directly: 
-You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = True` is as follows:
+You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = False` is as follows:
 
 ```python
 # import libraries
@@ -173,7 +173,7 @@ output_params = {"-fourcc":"MJPG", "-fps": 30}
 
 stream = cv2.VideoCapture(0) #Open live webcam video stream on first index(i.e. 0) device
 
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
 
 # infinite loop
 while True:
