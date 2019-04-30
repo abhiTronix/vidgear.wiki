@@ -3,6 +3,9 @@
 * [**PiGear Class**](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class)
 * [**VideoGear Class**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class)
 * [**WriteGear Class**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class)
+  * [Compression Mode: FFmpeg]()
+  * [Non-Compression Mode: OpenCV]()
 
-#### Advanced Usage
+#### Advanced Topic
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
+* [**FFmpeg Installation**]()
