@@ -63,7 +63,7 @@
 
     #### Important Notes: :warning:
 
-    * **The files downloaded to Temp directory (i.e. `C:\TEMP`), may get deleted if you machine shutsdown or restarts.**
+    * **The files downloaded to Temp directory (i.e. `C:\TEMP`), may get deleted if your machine shutsdown or restarts.**
 
     * **You can also provide a manual path to override save path for auto-installation FFmpeg Static Binaries through [`-ffmpeg_download_path`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) output parameter.**
 
