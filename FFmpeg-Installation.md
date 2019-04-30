@@ -25,7 +25,7 @@
 
    ---
 
-### B. Auto-Detection: 
+### B. Auto-Detection: (Recommended)
   * If `WriteGear` class receives no input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench), then on Linux OS, it auto-detects the required FFmpeg installation through validation test that search for `ffmpeg` using subprocess python module.
 
   * **You can install easily install official FFmpeg according to your Linux Distro by following [this latest Blogpost](https://www.tecmint.com/install-ffmpeg-in-linux/)**
@@ -56,7 +56,7 @@
      ---
 
 
-  ### B. Auto-Installation: 
+  ### B. Auto-Installation: (Recommended)
   * If `WriteGear` class receives no input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench), then on Windows OS, it auto-installs the required FFmpeg Static Binaries according to your system requirements into the Temp directory (i.e. `C:\TEMP`).
 
     ---
