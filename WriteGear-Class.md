@@ -1,4 +1,4 @@
-# WriterGear Class :gear: 
+# WriteGear Class :gear: 
 
 `WriteGear` contains advanced tools that enable High-Speed Lossless Video Encoding with Compression capabilities within Vidgear. This class basically pipelines, processes, encodes and finally writes video frames into a valid Video File. It operates in the following two modes:
 
@@ -33,7 +33,7 @@ from vidgear.gears import WriteGear
 [**See here for details and complete example**]()
 
 ### 3. WriteGear Class(Compression Mode) with `VideoGear` Class: 
-WriterGear Class works similar to other Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) and therefore can be used in conjunction with any of these classes(Gears) without any problems. The complete example is as follows:
+WriteGear Class works similar to other Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) and therefore can be used in conjunction with any of these classes(Gears) without any problems. The complete example is as follows:
 
 ```python
 # import libraries
@@ -97,7 +97,7 @@ writer.close()
 ## Parameters and Attributes: :wrench: 
 
 1. **`output_filename`**(string): sets the output Video filename. It's Valid Inputs are:
-      * **path**: Valid path of the directory to save the output video file. In this case, the `WriterGear` class will automatically assign a unique filename (with a default extension i.e.`.mp4`).  
+      * **path**: Valid path of the directory to save the output video file. In this case, the `WriteGear` class will automatically assign a unique filename (with a default extension i.e.`.mp4`).  
       * **filename**(*with/without path*): Valid filename(with valid extension) of the output video file. 
     ----
 
