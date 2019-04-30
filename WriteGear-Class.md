@@ -4,7 +4,7 @@
 
 1. **In Compression Mode:** WriteGear utilizes [**FFmpeg**](https://ffmpeg.org/)(_a powerful tool that can do almost anything you can imagine with multimedia files_) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (`quality, codecs, format, and size, etc.`) of output video easily and it robustly handles errors/warnings all along. **Check out this Mode's more detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).**
 
-2. **In Non-Compression Mode:** WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. It also similarly supports parameters/properties manipulation of OpenCV VideoWriter, but this mode lacks the ability to manipulate video compression while encoding. **Check out this Mode's more detailed Usage [here]().**
+2. **In Non-Compression Mode:** WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. It also similarly supports parameters/properties manipulation of OpenCV VideoWriter, but this mode lacks the ability to manipulate video compression while encoding. **Check out this Mode's more detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).**
 
 ---
 
@@ -47,7 +47,7 @@ from vidgear.gears import WriteGear
 [**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#basic-usagecompression-mode-only-hammer)
 
 ### 2. WriteGear Class(Non-Compression Mode: OpenCV):
-[**See here for details and complete example**]()
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#basic-usagenon-compression-mode-only-hammer)
 
 &nbsp; 
 
@@ -72,12 +72,12 @@ from vidgear.gears import WriteGear
 
    ---
 
-4. **`**output_params`**(dict): sets all properties supported by FFmpeg(in Compression Mode)/ OpenCV's VideoWriter(in Non-Compression Mode) properties to the input video stream in CamGear Class. All the valid User-defined FFmpeg/OpenCV's VideoWriter output video file parameters/properties manipulation is currently supported. This attribute provides the flexibility to manipulate output video directly. In addition, other [special attributes]() to manipulate WriteGear inbuilt properties are also supported. 
+4. **`**output_params`**(dict): sets all properties supported by FFmpeg(in Compression Mode)/ OpenCV's VideoWriter(in Non-Compression Mode) properties to the input video stream in CamGear Class. All the valid User-defined FFmpeg/OpenCV's VideoWriter output video file parameters/properties manipulation is currently supported. This attribute provides the flexibility to manipulate output video directly. In addition, other [special attributes](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear inbuilt properties are also supported. 
 
    :eye_speech_bubble:  **All supported parameters details and their usage is depicted in the following links:**
 
    * [For Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
-   * [For Non-Compression Mode]()
+   * [For Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-fourcc-and-parameters)
 
 5. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
