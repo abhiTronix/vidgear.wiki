@@ -19,7 +19,8 @@ WriteGear provides us flexible control over its output, hence we can easily mani
 ```python
 output_params = {"-fourcc":"MJPG", "-fps": 30} 
 ```
-and then pass this dictionary to WriteGear class as [this example]()
+and then pass this dictionary to WriteGear class as [this example]().
+
 ----
 
 #### Important :warning:: 
