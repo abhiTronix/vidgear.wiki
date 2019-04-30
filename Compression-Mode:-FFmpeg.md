@@ -5,7 +5,7 @@ When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/Writ
 &nbsp; 
 
 ## FFmpeg Installation:
-WriteGear requires FFmpeg installation for Compression capabilities. ***Follow this [WIKI]() for FFmpeg installation.***
+WriteGear requires FFmpeg installation for Compression capabilities. ***Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.***
 
 ---
 
