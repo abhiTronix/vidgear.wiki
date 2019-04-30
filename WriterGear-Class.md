@@ -9,7 +9,7 @@
 ---
 
 ### Warning: :warning: 
-* **`In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.`**
+* **```In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
 
 * **Follow this [WIKI Page](https://pypi.org/project/pafy/) for FFmpeg installation.**
 ---
@@ -87,7 +87,7 @@ writer.close()
 ```
 ---
 ### Important Note: :warning: 
-* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging and tweaking output parameter. For e.g Using `-preset: ultrafast` in output_params**
+* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging and tweaking output parameter. For e.g Using `'-preset: ultrafast' in output_params in case of 'libx264'` encoder. Look at [FFmpeg docs.](https://ffmpeg.org/documentation.html) for such HACKS!**
 
 * **Always use `writer.close()` at the end of the main code. NEVER USE IT INBETWEEN CODE to avoid undesired behavior.**
 ---
@@ -101,27 +101,28 @@ writer.close()
       * **filename**(*with/without path*): Valid filename(with valid extension) of the output video file. 
     ----
 
-    **Note: Make sure to provide valid _filename_ with valid _file-extension_ based on encoder(in case of FFmpeg)/fourcc(in case of OpenCV) whichever being currently in use.**
+    :stop_button: **Note: Make sure to provide valid _filename_ with valid _file-extension_ based on encoder(_in case of FFmpeg_)/ FOURCC(_in case of OpenCV_) whichever being currently in use.**
 
     ----
 
-2. **`y_tube`**(boolean): enables YouTube Mode, i.e If enabled class will interpret the given source string as YouTube URL. Its default value is `False`.
+2. **`compression_mode`**(boolean): enables/disables Video Compression Mode, i.e If enabled(means Compression Mode) WriteGear class will utilize the FFmpeg installed/given executables to encode output video and if disabled(means Non-Compression Mode) OpenCV's VideoWriter Class will be used. Its default value is True.
 
-3. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
+3. **`custom_ffmpeg`**(string): (if specified) sets the custom path/directory where the `Custom FFmpeg executables` are located and works only in Compression Mode.
 
-4. **`backend`**(int): set the backend of the [OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) (if specified). Its default value is `0`. Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. 
+   ---
 
-   <a align="center"><b>All supported backends are listed [here](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d)</b></a>
+   :stop_button: **Note: It is compulsory to provide custom binaries on a `Windows Machine`, otherwise this class with automatically download and extract suitable Static FFmpeg binaries to Temporary directory.**
 
-5. **`**options`**(dict): sets all properties supported by [OpenCV's VideoCapture Class properties](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
-   ```python
-   options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
-   ```
-   **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-**options-parameters#supported-camgear-options-parameters).**
+   ---
 
-6. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+4. **`**output_params`**(dict): sets all properties supported by FFmpeg(in Compression Mode)/ OpenCV's VideoWriter(in Non-Compression Mode) properties to the input video stream in CamGear Class. All the valid User-defined FFmeg/OpenCV's VideoWriter output video file parameters/properties manipulation is currently supported. These attribute provides the flexibility to manipulate output video  directly. In addition other [special attributes]() to manipulate WriteGear inbuilt properties are also supported. 
 
-7. **`time_delay`**(integer): set the time delay(in seconds) before start reading the frames. This delay is essentially required for the camera to warm-up. Its default value is `0`.
+   :eye_speech_bubble:  **All supported parameters are listed and their usage is depicted in their here:
+
+(https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-**options-parameters#supported-camgear-options-parameters).**
+
+5. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+
 
 
 
