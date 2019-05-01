@@ -55,9 +55,7 @@ from vidgear.gears import CamGear
 import cv2
 
 #Open video stream on first index(i.e. 0) device and change its colorspace to `HSV`.
-stream = CamGear(source=0, colorspace = 'COLOR_BGR2HSV', time_delay=1, logging=True).start()
-
-one_time_flag = True #checks if a piece of code runs only one time
+stream = CamGear(source='/home/abhishek/Downloads/r.MP4', colorspace = 'COLOR_BGR2HSV', time_delay=1, logging=True).start()
 
 # infinite loop
 while True:
@@ -77,20 +75,19 @@ while True:
 
 	key = cv2.waitKey(1) & 0xFF
 
-        #check for 'w' key-press and one_time_flag
-        if key == ord("w") and one_time_flag:
-               #directly change colorspace at any instant
-               stream.color_space = cv2.COLOR_BGR2GRAY #Now colorspace is GRAY
-              
-        #check for 'e' key-press and one_time_flag
-        if key == ord("e") and not one_time_flag:
-               stream.color_space = cv2.COLOR_BGR2LAB  #Now colorspace is CieLAB
-       
-        #check for 's' key-press and one_time_flag
-        if key == ord("s") and not one_time_flag:
-               stream.color_space = None #Now colorspace is default(ie BGR)
+	#check for 'w' key-press
+	if key == ord("w"):
+		   #directly change colorspace at any instant
+		   stream.color_space = cv2.COLOR_BGR2GRAY #Now colorspace is GRAY
+		  
+	#check for 'e' key-press
+	if key == ord("e"):
+		   stream.color_space = cv2.COLOR_BGR2LAB  #Now colorspace is CieLAB
+   
+	#check for 's' key-press
+	if key == ord("s"):
+		   stream.color_space = None #Now colorspace is default(ie BGR)
 
-        #do something with GRAY frame here
 	# check for 'q' key-press
 	if key == ord("q"):
 		#if 'q' key-pressed break out
