@@ -1,6 +1,38 @@
-# Colorspace Manipulation
+# Colorspace Manipulation for Video Source.
 
-Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Stream ColorSpace Conversion.** This is controlled by the **`colorspace`** attribute of the respective classes and **`color_space`** variable for direct manipulation. 
+Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Source ColorSpace Conversion.** This is controlled by the **`colorspace`** attribute of the respective classes and **`color_space`** variable for direct manipulation. 
+
+&nbsp; 
+
+## Supported colorspace: :bulb: 
+
+### Important Note :bulb: 
+* Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa is possible. See below table for **conversions for default BGR colorspace source**.  
+* **`stream.color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
+* **Warning :warning:**: Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace)
+
+### Supported Conversions for (default BGR-colorspace) Video source:
+
+| Supported Conversions Values | Description |
+|:----:|:----:| 
+| COLOR_BGR2BGRA     | BGR to BGRA |
+| COLOR_BGR2RGBA     | BGR to RGBA |
+| COLOR_BGR2RGB      | BGR to RGB backward conversions to RGB/BGR |
+| COLOR_BGR2GRAY     | BGR to GRAY |
+| COLOR_BGR2BGR565   | BGR to BGR565 |
+| COLOR_BGR2BGR555   | BGR to BGR555 |
+| COLOR_BGR2XYZ      | BGR to CIE XYZ |
+| COLOR_BGR2YCrCb    | BGR to luma-chroma (aka YCC) |
+| COLOR_BGR2HSV      | BGR to HSV (hue saturation value) |
+| COLOR_BGR2Lab      | BGR to CIE Lab |
+| COLOR_BGR2Luv      | BGR to CIE Luv |
+| COLOR_BGR2HLS      | BGR to HLS (hue lightness saturation) |
+| COLOR_BGR2HSV_FULL | BGR to HSV_FULL |
+| COLOR_BGR2HLS_FULL | BGR to HLS_FULL |
+| COLOR_BGR2YUV      | BGR to YUV |
+| COLOR_BGR2YUV_I420 | BGR to YUV 4:2:0 family |
+| COLOR_BGR2YUV_IYUV | BGR to IYUV |
+| COLOR_BGR2YUV_YV12 | BGR to YUV_YV12 |
 
 &nbsp; 
 
@@ -8,13 +40,7 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 A basic example of **`colorspace`** parameter and **`color_space`** for direct manipulation in `CamGear` Class(_similiar usage in `PiGear` & `VideoGear` Class_) is as follows:
 
-----
-
-**Note: :bulb: `stream.color_space = None` means now colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)**
-
-----
-
-_In this code, we want to display grayscale video when `w` key is pressed, and display default video colorspace when `e` key is pressed and quit when `q` key is pressed._
+_In this code, we want to display grayscale video when `w` key is pressed, and display LAB (a.k.a CieLAB) colorspace when `e` key is pressed, finally default colorspace when `s` key is pressed and quit when `q` key is pressed._
 
 ```python
 # import libraries
@@ -47,13 +73,15 @@ while True:
         #check for 'w' key-press and one_time_flag
         if key == ord("w") and one_time_flag:
                #directly change colorspace at any instant
-               stream.color_space = cv2.COLOR_HSV2BGR #For e.g HSV to back to BGR in this case
                stream.color_space = cv2.COLOR_BGR2GRAY #Now colorspace is GRAY
-               one_time_flag = False #only execute one time
-
+              
         #check for 'e' key-press and one_time_flag
         if key == ord("e") and not one_time_flag:
-               stream.color_space = None  #NoneType colorspace means now colorspace is default colorspace (i.e BGR)
+               stream.color_space = cv2.COLOR_BGR2LAB  #Now colorspace is CieLAB
+       
+        #check for 's' key-press and one_time_flag
+        if key == ord("s") and not one_time_flag:
+               stream.color_space = None #Now colorspace is default(ie BGR)
 
         #do something with GRAY frame here
 	# check for 'q' key-press
@@ -69,15 +97,3 @@ stream.stop()
 ```
 
 &nbsp;
-
-----
-
-### Important Warning: :warning: 
-
-#### Change `stream.color_space` variable extremely carefully!  
-
-**Only change this variable to valid values which are supported by OpenCV and do it sequentially** (_i.e. like this: `BGR -> GRAY -> BGR -> HSV -> BGR` and **NOT** like this: ~`BGR -> HSV -> HLS -> GRAY`~, since you cannot change HSV to HLS directly_)
-
-**Check all the valid OpenCV's colorspace conversions [here](https://docs.opencv.org/3.1.0/d7/d1b/group__imgproc__misc.html#ga4e0972be5de079fed4e3a10e24ef5ef0)**
-
-----
