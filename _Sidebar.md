@@ -9,4 +9,4 @@
 #### Advanced/Other Topics
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
-* [**Supported CamGear Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Parameters)
+* [**Supported CamGear Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
