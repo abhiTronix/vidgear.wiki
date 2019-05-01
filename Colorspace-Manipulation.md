@@ -47,7 +47,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 A basic example of **`colorspace`** parameter and **`color_space`** for direct manipulation in `CamGear` Class(_similiar usage in `PiGear` & `VideoGear` Class_) is as follows:
 
-_In this code, we want to display grayscale video when `w` key is pressed, and display LAB (a.k.a CieLAB) colorspace when `e` key is pressed, finally default colorspace when `s` key is pressed and quit when `q` key is pressed._
+_In this code we will start an HSV video and then we want to display grayscale video when `w` key is pressed, and display LAB (a.k.a CieLAB) colorspace when `e` key is pressed, finally default colorspace when `s` key is pressed and quit when `q` key is pressed._
 
 ```python
 # import libraries
