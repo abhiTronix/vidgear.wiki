@@ -99,15 +99,11 @@ writer.close()
 The `write` function contains **RGB Mode** which specifies that incoming frames are of RGB format(instead of default BGR). Here's an example:
 
 ```python
-
 from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
 
-
-options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FPS ":30} # define tweak parameters for video source
-
-stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
+stream = VideoGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
 
 writer = WriteGear(output_filename = 'Output.mp4') #Define writer 
 
@@ -124,12 +120,12 @@ while True:
 	
 
 	# do something with frame here
-        frame_rgb = frame[:,:,::-1] #rgb frame
+	frame_rgb = frame[:,:,::-1] #rgb frame
 
 	# write RGB frame to writer
-        writer.write(frame_rgb, rgb_mode = True) #activate RGB Mode
-       
-        # Show output window
+	writer.write(frame_rgb, rgb_mode = True) #activate RGB Mode
+	   
+	# Show output window
 	cv2.imshow("Output Frame", frame)
 
 	key = cv2.waitKey(1) & 0xFF
@@ -145,7 +141,6 @@ stream.stop()
 # safely close video stream
 writer.close()
 # safely close writer
-
 ```
 
 ---
