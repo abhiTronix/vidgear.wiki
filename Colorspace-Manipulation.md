@@ -12,7 +12,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 ### Important Note :bulb: 
  
-* **`stream.color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
+* **`color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
 * **Warning :warning:**: Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace)
 
 ----
