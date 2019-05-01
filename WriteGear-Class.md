@@ -9,6 +9,8 @@
 ---
 
   ### Warning: :warning: 
+* **`DO NOT feed frames to WriteGear with different dimensions or channels!`, otherwise WriteGear will exit with `ValueError`.**
+
 * **``` In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
 
 * **Follow this [WIKI Page](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.**
