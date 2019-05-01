@@ -1,12 +1,12 @@
 # Colorspace Manipulation for Video Source.
 
-Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Source ColorSpace Conversion.** This is controlled by the **`colorspace`** attribute of the respective classes and **`color_space`** variable for direct manipulation. 
+Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Source ColorSpace Conversion.** This is controlled by the ***`colorspace` attribute of the respective classes and a universal `color_space` variable for direct manipulation.***
 
 &nbsp; 
 
 ## Supported colorspace:
 
-Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa is possible. See below table for **conversions for default BGR colorspace source**. 
+Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible. See below table for **conversions for default BGR colorspace source**. 
 
 ----
 
@@ -39,6 +39,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 | COLOR_BGR2YUV_I420 | BGR to YUV 4:2:0 family |
 | COLOR_BGR2YUV_IYUV | BGR to IYUV |
 | COLOR_BGR2YUV_YV12 | BGR to YUV_YV12 |
+| None | Back to default colorspace i.e. BGR |
 
 &nbsp; 
 
