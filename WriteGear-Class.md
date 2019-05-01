@@ -76,7 +76,7 @@ from vidgear.gears import WriteGear
    :eye_speech_bubble:  **All supported parameters details and their usage is depicted in the following links:**
 
    * [For Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
-   * [For Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-fourcc-and-parameters)
+   * [For Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#output-parametersnon-compression-mode-only)
 
 5. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
