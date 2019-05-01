@@ -55,7 +55,7 @@ from vidgear.gears import CamGear
 import cv2
 
 #Open video stream on first index(i.e. 0) device and change its colorspace to `HSV`.
-stream = CamGear(source='/home/abhishek/Downloads/r.MP4', colorspace = 'COLOR_BGR2HSV', time_delay=1, logging=True).start()
+stream = CamGear(source=0, colorspace = 'COLOR_BGR2HSV', time_delay=1, logging=True).start()
 
 # infinite loop
 while True:
