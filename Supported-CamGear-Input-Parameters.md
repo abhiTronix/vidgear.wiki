@@ -1,6 +1,6 @@
-## Supported CamGear Input Parameters 
+## Supported CamGear Input Parameters Values
 
-The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly. Supported `**options` Parameters to CamGear Class as follows:
+The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly. The supported `**options` attribute values are depicted in table below:
 
 ---
 
@@ -11,7 +11,7 @@ Remember, Not all parameters are supported by all cameras which is one of the mo
 
 &nbsp; 
 
-|Parameter|Value Detail|
+|Values|Description|
 |--------------------------------------	|--------------------------------------------------------------------------------------------------------------------	|
 | CAP_PROP_POS_MSEC 	| Current position of the video file in milliseconds. 	|
 | CAP_PROP_POS_FRAMES 	| 0-based index of the frame to be decoded/captured next. 	|
