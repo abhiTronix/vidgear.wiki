@@ -4,12 +4,18 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 &nbsp; 
 
-## Supported colorspace: :bulb: 
+## Supported colorspace:
+
+Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa is possible. See below table for **conversions for default BGR colorspace source**. 
+
+----
 
 ### Important Note :bulb: 
-* Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa is possible. See below table for **conversions for default BGR colorspace source**.  
+ 
 * **`stream.color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
 * **Warning :warning:**: Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace)
+
+----
 
 ### Supported Conversions for (default BGR-colorspace) Video source:
 
