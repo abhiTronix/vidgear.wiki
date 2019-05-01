@@ -83,7 +83,7 @@ Starting from Vidgear `version-0.14.0`, it now also **supports Live Youtube Stre
 from vidgear.gears import CamGear
 import cv2
 
-stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True,  time_delay=1, logging=True).start() # To open video stream on first index(i.e. 0) device
+stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True,  time_delay=1, logging=True).start() # YouTube Video URL as input
 
 # infinite loop
 while True:
