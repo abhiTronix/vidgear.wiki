@@ -9,7 +9,7 @@
 &nbsp; 
 
 ## Linux FFmpeg Installation
-   VidGear's `WriteGear` Class supports both **FFmpeg Manual Configuration and Auto-Detection on Linux machine**.
+   VidGear's [`WriteGear`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class) Class supports both **FFmpeg Manual Configuration and Auto-Detection on Linux machine**.
 
    ### A. Manual Configuration:
 
