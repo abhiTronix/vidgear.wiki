@@ -6,6 +6,7 @@
   * [**Compression Mode: FFmpeg**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg)
   * [**Non-Compression Mode: OpenCV**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)
 
-#### Advanced Topic
+#### Advanced/Other Topics
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
+* [**Supported CamGear Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Parameters)
