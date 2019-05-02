@@ -28,10 +28,10 @@
 ### B. Auto-Detection: (Recommended)
   * If `WriteGear` class receives no input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench), then on Linux OS, it auto-detects the required FFmpeg installation through validation test that search for `ffmpeg` using subprocess python module.
 
-  * **You can install easily install official FFmpeg according to your Linux Distro by following [this latest Blogpost](https://www.tecmint.com/install-ffmpeg-in-linux/)**
+  * **You can install easily install official FFmpeg according to your Linux Distro by following [this latest Blog post](https://www.tecmint.com/install-ffmpeg-in-linux/)**
    ---
 
-   ***Warning: :warning: If validation test fails on Linux, `WriteGear` class will disable the Compression Mode!***
+   ***Warning: :warning: If the validation test fails on Linux, `WriteGear` class will disable the Compression Mode!***
 
    ---
 
