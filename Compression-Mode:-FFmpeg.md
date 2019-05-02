@@ -147,7 +147,7 @@ writer.close()
 ### 3. WriteGear(Compression Mode) set Input FrameRate: 
 The `WriteGear` class contains [`-input_framerate`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) **Special WriteGear parameter** which allow us to control/set contstant framerate of output video. Here's an example:
 
-*In this code, we will retrieve framerate from `VideoGear` class and set it as `-input_framerate` parameter on `WriteGear` class*
+*In this code, we will [retrieve framerate]() from `VideoGear` class and set it as `-input_framerate` parameter on `WriteGear` class*
 
 ```python
 from vidgear.gears import VideoGear
