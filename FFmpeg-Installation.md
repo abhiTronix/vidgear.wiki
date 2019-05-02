@@ -39,7 +39,7 @@
 
 ## Windows FFmpeg Installation
 
-  VidGear's `WriteGear` Class supports both **FFmpeg Manual Configuration and Auto-Installation on Windows only**.
+  VidGear's [**`WriteGear`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class) Class supports both **FFmpeg Manual Configuration and Auto-Installation on Windows only**.
  
   ### A. Manual Configuration:
       
