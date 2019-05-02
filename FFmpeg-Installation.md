@@ -15,7 +15,7 @@
 
    * To manually download the latest Linux Static Binaries(*Based on BitMode(x86/x64)*) from below:
 
-   * **Linux Static Binaries:** [*http://johnvansickle.com/ffmpeg/*](http://johnvansickle.com/ffmpeg/)
+      * **Linux Static Binaries:** [*http://johnvansickle.com/ffmpeg/*](http://johnvansickle.com/ffmpeg/)
  
    * Then, You can provide the path to the folder (`For e.g FFmpeg/bin`) containing `ffmpeg` or path of `ffmpeg` executables directly to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) parameter of WriteGear Class. 
 
@@ -45,7 +45,7 @@
       
  * To manually downloadthe latest Windows Static Binaries(*Based on BitMode(x86/x64)*) from below:
 
- * **Windows Static Binaries:** [*http://ffmpeg.zeranoe.com/builds/*](http://ffmpeg.zeranoe.com/builds/)
+    * **Windows Static Binaries:** [*http://ffmpeg.zeranoe.com/builds/*](http://ffmpeg.zeranoe.com/builds/)
  
  * Then, You can provide the path to the folder (`For e.g FFmpeg/bin`) containing `ffmpeg.exe` or path of `ffmpeg.exe` directly to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) parameter of WriteGear Class. 
 
