@@ -1,12 +1,24 @@
 # VideoGear :gear: 
 This a common class to access any of the `vidgear` primary VideoCapturing classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by `enablePiCamera` flag. This Class accepts different attributes and parameters based on the class that is being accessed currently.
 
+---
+
+#### Notes: :bulb:  
+
+* **It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!**
+* **Use `framerate` class variable to retrieve framerate of input video stream.**
+---
+
+&nbsp; 
+
 ## Importing:
 
 You can import this class as follows:
 ```python
 from vidgear.gears import VideoGear
 ```
+
+&nbsp; 
 
 ## Usage: :hammer: 
 VideoGear Class contains [`enablePiCamera`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters) flag that separates access to both VideoCapturing classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of this class are based on the class being accessed currently**_. Those parameters for PiGear Class is discussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
@@ -47,6 +59,8 @@ cv2.destroyAllWindows()
 stream.stop()
 # safely close video stream.
 ```
+
+&nbsp; 
 
 ## Attributes and Parameters: :wrench: 
 
