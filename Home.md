@@ -1,6 +1,6 @@
 # VidGear - Documentation :book: 
 
-***contains powerful [Multi-thread Video Processing Gears](https://github.com/abhiTronix/vidgear#gears) (*classes*) to enables High-Speed video frames capture(FPS) and Lossless Video Encoding and Compression functionality across various devices and platforms.***
+***contains powerful Multi-thread Video Processing Gears (*classes*) to enables High-Speed video frames capture(FPS) and Lossless Video Encoding and Compression functionality across various devices and platforms.***
 
 &nbsp; 
 
