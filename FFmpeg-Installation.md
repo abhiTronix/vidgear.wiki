@@ -13,7 +13,7 @@
 
    ### A. Manual Configuration:
 
-   * To manually download the latest Linux Static Binaries(*Based on Windows BitMode*) from below:
+   * To manually download the latest Linux Static Binaries(*Based on BitMode(x86/x64)*) from below:
 
    * **Linux Static Binaries:** [*http://johnvansickle.com/ffmpeg/*](http://johnvansickle.com/ffmpeg/)
  
@@ -43,7 +43,7 @@
  
   ### A. Manual Configuration:
       
- * To manually downloadthe latest Windows Static Binaries(*Based on Windows BitMode*) from below:
+ * To manually downloadthe latest Windows Static Binaries(*Based on BitMode(x86/x64)*) from below:
 
  * **Windows Static Binaries:** [*http://ffmpeg.zeranoe.com/builds/*](http://ffmpeg.zeranoe.com/builds/)
  
