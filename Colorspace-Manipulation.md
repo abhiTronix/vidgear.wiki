@@ -6,7 +6,7 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 ## Supported colorspace:
 
-Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See below table for **conversions for default BGR colorspace source**. 
+Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See [below table](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#list-of-supported-conversion-values-for-a-video-sourcewith-default-bgr-colorspace) for **conversion-values for a default BGR-colorspace videosource**. 
 
 ----
 
