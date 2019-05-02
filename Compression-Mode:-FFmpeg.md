@@ -44,7 +44,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
       * **Special WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manipulate its inbuilt properties:
           * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(in Windows Only). Otherwise, binaries will be saved to the Temporary directory. For example: `output_params = {"ffmpeg_download_path": "/home/pi/"}`
 
-          * **`-input_framerate`**: this parameter sets the constant framerate of the input video frames. Therefore if you want to control/change the framerate of the output video you can set this parameter. *See a working example [below](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-set-input-framerate)*.
+          * **`-input_framerate`**: this parameter sets the constant framerate of the input video frames. Therefore if you want to control/change the framerate of the output video you can set this parameter. *See a working example [below](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate)*.
       
 
 &nbsp;
