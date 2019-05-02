@@ -44,7 +44,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
       * **Special WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manipulate its inbuilt properties:
           * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(in Windows Only). Otherwise, binaries will be saved to the Temporary directory. For example: `output_params = {"ffmpeg_download_path": "/home/pi/"}`
 
-          * **`-input_framerate`**: this parameter sets the constant framerate of the input video frames. Therefore if you want to control/change the frame rate of an output video you can set this parameter. *See a working example [below]()*.
+          * **`-input_framerate`**: this parameter sets the constant framerate of the input video frames. Therefore if you want to control/change the framerate of the output video you can set this parameter. *See a working example [below](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode%3A-FFmpeg/_edit#3-writegearcompression-mode-set-input-framerate)*.
       
 
 &nbsp;
@@ -145,7 +145,7 @@ writer.close()
 ```
 
 ### 3. WriteGear(Compression Mode) set Input FrameRate: 
-The `WriteGear` class contains [`-input_framerate`]() Special WriteGear parameters which allow us to control/set input framerate. Here's an example:
+The `WriteGear` class contains [`-input_framerate`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) **Special WriteGear parameter** which allow us to control/set input framerate. Here's an example:
 
 *In this code, we will retrieve framerate from `VideoGear` class and set it as `-input_framerate` parameter on `WriteGear` class*
 
@@ -155,7 +155,7 @@ from vidgear.gears import WriteGear
 import cv2
 
 
-stream = VideoGear(source=1).start() #Open live webcam video stream on first index(i.e. 0) device
+stream = VideoGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
 
 output_params = {"-input_framerate":stream.framerate}
 
