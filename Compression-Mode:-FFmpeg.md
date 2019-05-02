@@ -159,7 +159,7 @@ stream = VideoGear(source=0).start() #Open live webcam video stream on first ind
 
 output_params = {"-input_framerate":stream.framerate}
 
-writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params) #Define writer 
+writer = WriteGear(output_filename = 'Output.mp4', **output_params) #Define writer 
 
 # infinite loop
 while True:
