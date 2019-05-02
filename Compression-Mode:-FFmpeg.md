@@ -35,15 +35,16 @@ WriteGear provides us flexible control over its output, hence we can easily mani
 #### 2. Supported Encoders and Parameters:
 
 
-  1. **Encoders:** All encoders that is installed on your machine with FFmpeg or directly are supported by WriteGear. To check available encoders type this command in your terminal:
+  1. **Encoders:** All encoders that are installed on your machine with FFmpeg or directly are supported by WriteGear. To check available encoders type this command in your terminal:
      ```sh
      ffmpeg -encoders #use {ffmpeg.exe -encoders} on windows
      ``` 
   2. **Parameters:**  These are of two types:
       * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
       * **Special WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manipulate its inbuilt properties:
-          * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(in Windows Only). Otherwise binaries will be saved to Temp `/tmp` directory. For example: `output_params = {"ffmpeg_download_path": "/home/pi/"}`
-          * More coming soon.
+          * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(in Windows Only). Otherwise, binaries will be saved to the Temporary directory. For example: `output_params = {"ffmpeg_download_path": "/home/pi/"}`
+
+          * **`-input_framerate`**: this parameter sets the constant framerate of the input video frames. Therefore if you want to control/change the frame rate of an output video you can set this parameter. *See a working example [below]()*.
       
 
 &nbsp;
@@ -126,6 +127,58 @@ while True:
 	writer.write(frame_rgb, rgb_mode = True) #activate RGB Mode
 	   
 	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream
+writer.close()
+# safely close writer
+```
+
+### 3. WriteGear(Compression Mode) set Input FrameRate: 
+The `WriteGear` class contains [`-input_framerate`]() Special WriteGear parameters which allow us to control/set input framerate. Here's an example:
+
+*In this code, we will retrieve framerate from `VideoGear` class and set it as `-input_framerate` parameter on `WriteGear` class*
+
+```python
+from vidgear.gears import VideoGear
+from vidgear.gears import WriteGear
+import cv2
+
+
+stream = VideoGear(source=1).start() #Open live webcam video stream on first index(i.e. 0) device
+
+output_params = {"-input_framerate":stream.framerate}
+
+writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params) #Define writer 
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+	
+
+	# do something with frame here
+
+	# write frame to writer
+        writer.write(frame) 
+       
+        # Show output window
 	cv2.imshow("Output Frame", frame)
 
 	key = cv2.waitKey(1) & 0xFF
