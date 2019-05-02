@@ -17,7 +17,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 ----
 
-### Supported Conversions for (default BGR-colorspace) Video source:
+### List of Supported Conversion-Values for a Video source(with default BGR-colorspace):
 
 | Supported Conversions Values | Description |
 |:----:|:----:| 
