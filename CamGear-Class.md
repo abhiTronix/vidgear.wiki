@@ -134,7 +134,7 @@ stream.stop()
      ```python
      stream = CamGear(source='/home/foo.mp4').start()
      ```
-   * **YouTube Video's URL (*string*):** Valid Youtube URL as input. For e.g `"https://youtu.be/dQw4w9WgXcQ"` as follows: ***See example code [above](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url)***
+   * **YouTube Video's URL (*string*):** set Valid Youtube URL as input when YouTube Mode is enabled(*i.e. [`y_tube=True`]()*). For e.g `"https://youtu.be/dQw4w9WgXcQ"` as follows: ***See example code [above](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url)***
      ```python
      stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ').start()
      ```
