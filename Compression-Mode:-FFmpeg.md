@@ -9,7 +9,7 @@ WriteGear requires FFmpeg installation for Compression capabilities. ***Follow t
 
 ---
 
-**Warning: :warning: ``` In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
+#### Warning: :warning: In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.
 
 ---
 
@@ -18,7 +18,7 @@ WriteGear requires FFmpeg installation for Compression capabilities. ***Follow t
 ## Output Parameters(Compression-Mode Only):
 WriteGear provides us flexible control over its output, hence we can easily manipulate the properties (quality, codecs, format, and size, etc.) of output video easily. To provide this functionality, `WriteGear` contains `output_param` dictionary attribute, in which the required FFmpeg Parameters can be passed using this `**output_param` address, allows us to pass the keyworded variable length of arguments to WriteGearGear Class as follows:
 
-#### 1. Usage:
+### 1. Usage:
    *For example, To use H.264 for producing a high-quality video using the encoder x264, we can tweak its parameters as following to produce lossless output video:  (See [H.264 FFmpeg docs](https://trac.ffmpeg.org/wiki/Encode/H.264) for more information on these parameters)*
 
   ```python
@@ -32,7 +32,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
 
 ----
 
-#### 2. Supported Encoders and Parameters:
+### 2. Supported Encoders and Parameters:
 
 
   1. **Encoders:** All encoders that are installed on your machine with FFmpeg or directly are supported by WriteGear. To check available encoders type this command in your terminal:
