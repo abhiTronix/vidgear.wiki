@@ -3,7 +3,7 @@ This class exclusively targets the Raspberry Pi Camera Modules such as [OmniVisi
 
 ---
 
-### Important Notes: :warning:  
+### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this library.***
 
 ---
