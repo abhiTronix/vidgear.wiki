@@ -73,4 +73,4 @@ stream.stop()
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
-   **All supported parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
+   **:bulb:All supported parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
