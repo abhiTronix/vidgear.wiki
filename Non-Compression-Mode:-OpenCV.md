@@ -4,7 +4,8 @@ When [`compression_mode = False`](https://github.com/abhiTronix/vidgear/wiki/Wri
 
 ---
 
-**Warning: :warning: ``` In case WriteGear class fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), it can automatically fallbacks to Non-Compression Mode.```**
+**Warning: :warning:  
+**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to Non-Compression Mode.**
 
 ---
 
@@ -33,7 +34,7 @@ and then pass this dictionary to WriteGear class as [this example](https://githu
 
 #### 2. Supported FOURCC and Parameters:
 
-  1. **FOURCC:** It is a 4-character code of codec used to compress the frames. All List of codes can be obtained at Video Codecs by [**FOURCC**](http://www.fourcc.org/codecs.php) page, But remember we **CANNOT** manipulate its compression properties as possible with [Compression Mode(FFmpeg)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
+  1. **FOURCC:** It is a 4-character code of codec used to compress the frames. All List of codes can be obtained at Video Codecs by [**FOURCC**](http://www.fourcc.org/codecs.php) page, But remember we **CAN NOT** manipulate its compression properties as possible with [Compression Mode(FFmpeg)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
 
   2. **Parameters:**  Only a Limited number of parameters are supported by WriteGear Class, which are as follows:
 
