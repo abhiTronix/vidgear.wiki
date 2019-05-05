@@ -45,7 +45,7 @@ and then pass this dictionary to WriteGear class as [this example](https://githu
      |`-fps`|sets the framerate of output video(*If not provided, its value is equal to input video*)|
      |`-height`|sets the height of output video(*If not provided, its value is equal to input video*)|
      |`-width`|sets the width of output video(*If not provided, its value is equal to input video*)|
-     |`-backend`|In case of multiple backend, this parameter allows to specify API backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`  |
+     |`-backend`|In case of multiple backends, this parameter allows to specify API backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`(if enabled)  |
      |`-color`|If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
 
       
