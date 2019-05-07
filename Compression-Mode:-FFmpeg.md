@@ -50,7 +50,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
             output_params = {"-ffmpeg_download_path": "/home/pi/"}
             ```
 
-          * **`-input_framerate`**: this parameter sets the constant framerate of the input video frames. Therefore if you want to control/change the framerate of the output video you can set this parameter. *See a working example [below](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate)*.
+          * **`-input_framerate`**: this parameter sets the constant framerate of the incoming frames. Therefore if you want to control/change the framerate of the output you can easily set this parameter. *See a working example [below](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate)*.
           
           * **`-output_dimensions`**: this parameter sets the dimensions(*size/scale/resolution*) of the output video. It's value is either a **tuple** => `(width,height)` or a **list** => `[width, height]`. 
           For example: 
