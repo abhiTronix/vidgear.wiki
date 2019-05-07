@@ -37,7 +37,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
 ### 2. Supported Encoders and Parameters:
 
 
-  1. **Encoders:** All encoders that are installed on your machine with FFmpeg or directly are supported by WriteGear. To check available encoders type this command in your terminal:
+  1. **Encoders:** All encoders that are installed on your machine with FFmpeg are currently supported by WriteGear. To check available encoders type this command in your terminal:
      ```sh
      ffmpeg -encoders #use instead `ffmpeg.exe -encoders` on windows
      ``` 
