@@ -44,7 +44,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
   2. **Parameters:**  These are of two types:
       * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
       * **Special WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manipulate its inbuilt properties:
-          * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(_in Windows Only_). Otherwise, binaries will be saved to the Temporary directory. 
+          * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(_in Windows Only_). Otherwise, binaries will autosave to the default Temporary directory(i.e C:/User/temp). 
           For example: 
             ```python
             output_params = {"-ffmpeg_download_path": "C:/User/foo"}
