@@ -1,6 +1,6 @@
 # Compression Mode: Built upon FFmpeg
 
-When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set(*its default value is also `True`*), WriteGear utilizes [FFmpeg's](https://ffmpeg.org/) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (quality, codecs, format, and size, etc.) of output video easily and it robustly handles errors/warnings all along. 
+When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set(*its default value is also `True`*), **WriteGear** utilizes [**FFmpeg**'s](https://ffmpeg.org/) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (quality, codecs, format, and size, etc.) of output video easily and it robustly handles errors/warnings all along. 
 
 &nbsp; 
 
@@ -44,7 +44,7 @@ WriteGear provides us flexible control over its output, hence we can easily mani
   2. **Parameters:**  These are of two types:
       * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
       * **Special WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manipulate its inbuilt properties:
-          * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(in Windows Only). Otherwise, binaries will be saved to the Temporary directory. 
+          * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(_in Windows Only_). Otherwise, binaries will be saved to the Temporary directory. 
           For example: 
             ```python
             output_params = {"-ffmpeg_download_path": "C:/User/foo"}
