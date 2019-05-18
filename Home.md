@@ -1,7 +1,7 @@
 # VidGear - Documentation :book: 
 
 ## What is VidGear?
-**VidGear** is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) to enables High-Speed video frames capture(FPS) and Lossless Video Encoding and Compression functionality across various devices and platforms. It is built on top of OpenCV, PiCamera, and FFmpeg.
+_**VidGear** is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) to enables High-Speed video frames capture(FPS) and Lossless Video Encoding and Compression functionality across various devices and platforms. It is built on top of OpenCV, PiCamera, and FFmpeg._
 &nbsp; 
 
 ## How VidGear Works?
