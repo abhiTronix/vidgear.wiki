@@ -6,7 +6,7 @@ When [`compression_mode = False`](https://github.com/abhiTronix/vidgear/wiki/Wri
 
 ### Warning: :warning:  
 
-**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to Non-Compression Mode.**
+**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to this(Non-Compression) Mode.**
 
 ---
 
