@@ -11,7 +11,7 @@ WriteGear requires FFmpeg installation for Compression capabilities. ***Follow t
 
 #### Warning: :warning: 
 
-**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to Non-Compression Mode.**
+**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).**
 
 ---
 
