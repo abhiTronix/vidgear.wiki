@@ -184,7 +184,7 @@ while True:
 	# read frames
 
 	# check if frame empty
-	if not is grabbed:
+	if not grabbed:
 		#if True break the infinite loop
 		break
 	
