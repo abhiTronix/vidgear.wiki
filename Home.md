@@ -5,7 +5,7 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 
 &nbsp; 
 
-## How VidGear Works? :construction_worker_man: 
+## How VidGear Works?
 ### A. VideoCapture Gears: :movie_camera:  
 
 :point_right: **VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams:**
