@@ -8,6 +8,6 @@
 
 #### Advanced/Other Topics
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
-* [*Working with Audio*](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
+* [**Working with Audio**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
 * [**Supported CamGear Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
