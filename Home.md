@@ -6,16 +6,18 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 &nbsp; 
 
 ## How VidGear Works?
+
 ### A. VideoCapture Gears:
 
-:point_right: **VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams:**
+**VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams:**
    * [**CamGear: Targets various IP-Cameras/USB-Cameras/Network-Streams/YouTube-Video-URL**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
    * [**PiGear: Targets various Raspberry Pi Camera Modules**](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class)
 
-:point_right: **and a common gear to access any of the above class separated by [_`enablePiCamera`_](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) flag:**
+**and a common gear to access any of the above class separated by [_`enablePiCamera`_](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) flag:**
    * [**VideoGear: A Common Class**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class)
 &nbsp; 
 
 ### B. VideoWriter Gear:
-:point_right: **VidGear forbye contains `WriteGear`class ( *built with [FFmpeg library](https://ffmpeg.org/) and [OpenCV's VideoWriter Class](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html)* ) that enables flexible & Lossless Video Encoding & Writing:**
+
+**VidGear forbye contains `WriteGear`class ( *built with [FFmpeg library](https://ffmpeg.org/) and [OpenCV's VideoWriter Class](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html)* ) that enables flexible & Lossless Video Encoding & Writing:**
   *  [**WriteGear: Handles High-Speed Lossless Video Encoding with Compression capabilities**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class)<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
