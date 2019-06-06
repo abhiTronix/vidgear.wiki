@@ -1,6 +1,6 @@
 # Threaded Queue Mode 
 
-Threaded Queue Mode is provided exclusively for CamGear Class(_works with `VideoGear` Common Class too_), that enables Blocking use of the source in Fixed-Length Video Streams. This Mode is enabled by default for any Videocapture stream including Network Streams (_except any Live Hardware Camera Feed/devices_).
+Threaded Queue Mode is provided exclusively for CamGear Class(_works with `VideoGear` Common Class too_), that enables Blocking use of the source in Fixed-Length Video Streams. This Mode is enabled by default for any Videocapture stream - including Network Streams (_except any Live Hardware Camera Feed/devices_).
 
 ### Features:
 
