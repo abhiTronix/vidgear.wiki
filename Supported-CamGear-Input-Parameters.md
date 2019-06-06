@@ -1,8 +1,20 @@
-## Supported CamGear Input Parameters Values
+# Supported CamGear Input Parameters Values
 
-The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly. The supported `**options` attribute values are depicted in table below:
+The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute that helps us to pass user-defined values to Camgear class and manually sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly. The supported `**options` attribute values for CamGear class are of two types:
 
----
+&nbsp;
+
+### 1. Special CamGear User-Defined Attributes:
+
+* CamGear Class now provides us **`THREADED_QUEUE_MODE`** user-defined flag to manuplate [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear) directly. It's default value is `True`. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode by passing this parameter to [**options](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dict of CamGear class as follows:
+  ```python
+  options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. Default value is True
+  ```
+  **Note::bulb: This flag does not works for Live Hardware Camera Feed/Devices**
+
+&nbsp;
+
+### 2. OpenCV Inbuilt Attributes:
 
 **Important Note:** :warning: 
 Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works. ***To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values.***
