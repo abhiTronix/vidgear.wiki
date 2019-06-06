@@ -33,6 +33,7 @@ git checkout testing
 sudo pip install .
 cd
 ```
+
 &nbsp;
 
 ### 2. Manually Disabling/Enabling of Threaded Queue Mode:
@@ -43,7 +44,9 @@ options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. Defaul
 ```
   **Note::bulb: This flag does not works for Live Hardware Camera Feed/Devices**
 
-### Example:
+&nbsp;
+
+### 3. Example:
 ```python
 # import libraries
 from vidgear.gears import CamGear
