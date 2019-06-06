@@ -8,16 +8,24 @@ Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classe
 
 Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See [below table](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#list-of-supported-conversion-values-for-a-video-sourcewith-default-bgr-colorspace) for **conversion-values for a default BGR-colorspace videosource**. 
 
+
+&nbsp;
+
 ----
 
-### Important Note :bulb: 
+### Important Note :warning: 
  
+* **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear#2-manually-disablingenabling-of-threaded-queue-mode) while performing colorspace manipulations, otherwise it may result in delayed/incorrect results.**
+* **Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace**)
 * **`color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
-* **Warning :warning:**: Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace)
 
 ----
+
+
+&nbsp;
 
 ### List of Supported Conversion-Values for a Video source(with default BGR-colorspace):
+
 
 | Supported Conversions Values | Description |
 |:----:|:----:| 
@@ -41,7 +49,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 | COLOR_BGR2YUV_YV12 | BGR to YUV_YV12 |
 | None | Back to default colorspace i.e. BGR |
 
-All valid OpenCV Colorspace Conversion Codes are listed [here](https://docs.opencv.org/master/d8/d01/group__imgproc__color__conversions.html#ga4e0972be5de079fed4e3a10e24ef5ef0).
+**:bulb: All valid OpenCV Colorspace Conversion Codes are listed [here](https://docs.opencv.org/master/d8/d01/group__imgproc__color__conversions.html#ga4e0972be5de079fed4e3a10e24ef5ef0).**
 
 &nbsp; 
 
