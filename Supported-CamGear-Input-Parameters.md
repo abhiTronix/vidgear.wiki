@@ -6,7 +6,7 @@ The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Cl
 
 ### 1. Special CamGear User-Defined Attributes:
 
-* CamGear Class now provides us **`THREADED_QUEUE_MODE`** user-defined flag to manuplate [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear) directly. It's default value is `True`. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode by passing this parameter to [**options](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dict of CamGear class as follows:
+* CamGear Class now provides us **`THREADED_QUEUE_MODE`** user-defined flag to manuplate [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear) directly. Its default value is `True`. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode by passing this parameter to [**options](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dict of CamGear class as follows:
   ```python
   options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. Default value is True
   ```
