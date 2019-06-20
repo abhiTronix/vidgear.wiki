@@ -40,8 +40,8 @@ cd
 To enable stabilization mode, [`VideoGear`]() Common Class now provides [`stabilize`]() boolean flag. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`. _Nothing else is required to set/unset/alter, It's easy as that!:wink:_
 
 ---
-#### Note: :bulb:
-* _`VideoGear` is a common class that provide easy to access any of the vidgear primary VideoCapturing classes(i.e. PiGear and CamGear), separated by `enablePiCamera` flag._
+#### Additional Tips: :bulb:
+* _`VideoGear` is a common class that provide easy to access any of the vidgear primary VideoCapturing classes(i.e. PiGear and CamGear) therefore any video stream can be stabilized using this class directly._
 *  _VideoGear Class also provides certain [user-defined parameter]() for Stabilizer Class. These parameters can used to alter the properties of Stabilizer Class On-the-Fly by passing this parameter to `**options` dict of VideoGear class._
 ---
 
