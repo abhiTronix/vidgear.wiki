@@ -172,6 +172,7 @@ while True:
 	if frame is None:
 		#if True break the infinite loop
 		break
+
         #send current frame to stabilizer for processing
 	stabilized_frame = stab.stabilize(frame)
 		
