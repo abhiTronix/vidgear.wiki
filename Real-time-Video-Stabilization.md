@@ -83,7 +83,7 @@ stream.stop()
 
 &nbsp;
 
-### 2. Using Stabilizer Class Directly with OpenCV:
+### 3. Using Stabilizer Class Directly with OpenCV:
 
 The VidGear's stabilizer class can also work standalone easily with any Computer Vision library such as OpenCV as follows:
 
