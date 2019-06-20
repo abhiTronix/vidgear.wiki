@@ -1,6 +1,6 @@
 ## Real-time Video Stabilization with VidGear
 
-VidGear now comes with **`Stabilizer` class which is powerful Real-time Video Stabilizer with low latency at expense of little to no additional power requirements**(_ideal for the Raspberry Pi too_). The best part is that it can work both standalone and with any VidGear's Multi-Threaded Videocapture Class. **Furthermore the stabilizer class wrapper is now solely integrated into vidgear's VideoGear Class, enabling fast video stabilization for any given video stream(_including RaspiCam, Network etc_). This stabilization feature can be activated anytime for any given video stream with [`stabilize`]() boolean flag.**
+VidGear now comes with **`Stabilizer` class which is powerful Real-time Video Stabilizer with low latency at expense of little to no additional power requirements**(_ideal for the Raspberry Pi too_). The best part is that it can work both standalone and with any VidGear's Multi-Threaded Videocapture Class. **Furthermore the stabilizer class wrapper is now directly integrated into [VideoGear Class]() - enabling fast video stabilization for any given video stream(_including RaspiCam, Network etc_). This stabilization feature can be activated with [`stabilize`]() boolean flag during initialization.**
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
