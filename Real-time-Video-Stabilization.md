@@ -143,5 +143,66 @@ stream.release()
 # safely close video stream
 
 ```
+&nbsp;
+
+### 4. Using Stabilizer Class with VidGear Multi-Threaded Classes:
+You can also easily use the Stabilizer class with Vidgear's other Multi-Threaded Classes without any extra effort as follows: 
+
+```python
+# import libraries
+from vidgear.gears import CamGear
+from vidgear.gears import WriteGear
+from vidgear.gears.stabilizer import Stabilizer
+
+import cv2
+
+stream = CamGear(source='test.mp4').start() # To open any valid video stream 
+
+writer = WriteGear(output_filename = 'Output.mp4') #Define writer
+
+stab = Stabilizer() #initiate stabilizer object
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read stabilized frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+        #send current frame to stabilizer for processing
+	stabilized_frame = stab.stabilize(frame)
+		
+	#hack for stabilizer which is still initializing
+	if stabilized_frame is None:
+		#wait till initialization is not completed
+		continue 
+	
+	# do something with stabilized frame here
+
+        # write stabilized frame to writer
+        writer.write(stabilized_frame)
+	
+	cv2.imshow("Stabilized Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream
+writer.close()
+# safely close writer
+```
+
+&nbsp;
 
 
