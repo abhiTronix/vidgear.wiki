@@ -4,7 +4,7 @@ VidGear now comes with **`Stabilizer` class which is powerful Real-time Video St
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
-- Works exceptionally well with low frequency jitter.
+- Works exceptionally well with low-frequency jitter.
 - Compatible with any vidgear's video streams including live network streams.
 - Works both standalone and with VidGear Multi-Threaded Classes.
 - integrated into `VideoGear` Multithreaded Class.
@@ -16,7 +16,7 @@ VidGear now comes with **`Stabilizer` class which is powerful Real-time Video St
 ### :warning: Important:
 
 * **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
-* **The stabilizer may not perform well against High frequency jitter in video. Use at your own risk!**
+* **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!**
 
 ---
 &nbsp;
@@ -41,8 +41,8 @@ To enable stabilization mode, [`VideoGear`](https://github.com/abhiTronix/vidgea
 
 ---
 #### Additional Tips: :bulb:
-* _`VideoGear` is a common class that provide easy to access any of the vidgear primary VideoCapturing classes(i.e. PiGear and CamGear) therefore any video stream can be stabilized using this class directly._
-*  _VideoGear Class also provides certain [user-defined parameter](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) for Stabilizer Class. These parameters can used to alter the properties of Stabilizer Class On-the-Fly by passing this parameter to `**options` dict of VideoGear class._
+* _`VideoGear` is a common class that provides easy to access any of the vidgear primary VideoCapturing classes(i.e. PiGear and CamGear) therefore any video stream can be stabilized using this class directly._
+*  _VideoGear Class also provides certain [user-defined parameter](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) for Stabilizer Class. These parameters can be used to alter the properties of Stabilizer Class On-the-Fly by passing this parameter to `**options` dict of VideoGear class._
 ---
 
 ```python
@@ -90,9 +90,9 @@ The VidGear's stabilizer class can also work standalone easily with any Computer
 ---
 
 **Note: :bulb: `Stabilizer` Class provide access to the certain parameter which is as follows:**
-- **smoothing_radius** (int) : to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. It's default value is 25.
-- **border_size** (int) : to alter output border cropping. It's will crops the border to reduce the black borders from stabilization being too noticeable. Larger its value more will be cropping. Its default value is 0 (i.e. no cropping).			
-- **border_type** (string) : to change the border mode. Valid border types are 'black', 'reflect', 'reflect_101', 'replicate' and 'wraItsIt's default value is 'black'
+- **smoothing_radius** (int) : to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. Its default value is 25.
+- **border_size** (int) : to alter output border cropping. It's will crop the border to reduce the black borders from stabilization being too noticeable. Larger its value more will be cropping. Its default value is 0 (i.e. no cropping).			
+- **border_type** (string) : to change the border mode. Valid border types are 'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'. It's default value is 'black'
 
 ---
 
