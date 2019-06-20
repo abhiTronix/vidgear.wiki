@@ -78,9 +78,8 @@ stream.stop()
     * **`BORDER_SIZE`** (_int_) : to alter output border cropping. It's will crops the border to reduce the black borders from stabilization being too noticeable. Larger its value, more will be cropping.			
     * **`BORDER_TYPE`** (_string_) : to change the border mode. Valid border mode are `'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'`. You can learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5).
   * **Usage:** You can easily pass these parameter to `**options` dict as follows:
-    ```python
-    options = {'SMOOTHING_FACTOR': 25, 'BORDER_SIZE': 0, 'BORDER_TYPE': 'black'}
-    ```
+
+    ``` options = {'SMOOTHING_FACTOR': 25, 'BORDER_SIZE': 0, 'BORDER_TYPE': 'black'}```
 * **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
 
 * ***Plus any of parameters available with [PiGear Class](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) based on which class is currently being accessed by the user.***
