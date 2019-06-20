@@ -94,8 +94,6 @@ The VidGear's stabilizer class can also work standalone easily with any Computer
 - **border_size** (int) : to alter output border cropping. It's will crops the border to reduce the black borders from stabilization being too noticeable. Larger its value more will be cropping. Its default value is 0 (i.e. no cropping).			
 - **border_type** (string) : to change the border mode. Valid border types are 'black', 'reflect', 'reflect_101', 'replicate' and 'wraItsIt's default value is 'black'
 
-_You can learn more about them [here](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench)_
-
 ---
 
 ```python
