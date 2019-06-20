@@ -72,7 +72,7 @@ stream.stop()
 
 * **stabilize:**(_boolean_) set this flag to enable access to VidGear's Stabilizer Class. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`.
 
-- ** **options:**(_dict_) can be used in addition, to pass user-defined parameter parameter supported by VidGear's Stabilizer class. These parameters can used to alter the properties of Stabilizer Class On-the-Fly.
+- ** **options:**(_dict_) can be used in addition, to pass **user-defined parameter parameter** supported by VidGear's Stabilizer class. These parameters can used to alter the properties of Stabilizer Class On-the-Fly.
   * **Supported dict keys are:** 
     * **`SMOOTHING_FACTOR`** (_int_) : to alter averaging window size. It handles the quality of stabilization at expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
     * **`BORDER_SIZE`** (_int_) : to alter output border cropping. It's will crops the border to reduce the black borders from stabilization being too noticeable. Larger its value, more will be cropping.			
