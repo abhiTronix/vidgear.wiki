@@ -1,6 +1,6 @@
 ## Real-time Video Stabilization with VidGear
 
-VidGear now comes with **`Stabilizer` class which is powerful Real-time Video Stabilizer with low latency at expense of little to no additional power requirements**(_ideal for the Raspberry Pi too_). The best part is that it can work both standalone and with any VidGear's Multi-Threaded Videocapture Class. **Furthermore the stabilizer class wrapper is now directly integrated into [VideoGear Class](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) - enabling turbo video stabilization for any given video stream(_including RaspiCam, Network etc_) easily. This stabilization feature can be activated with [`stabilize`]() boolean flag during initialization.**
+VidGear now comes with **`Stabilizer` class which is powerful Real-time Video Stabilizer with low latency at expense of little to no additional power requirements**(_ideal for the Raspberry Pi too_). The best part is that it can work both standalone and with any VidGear's Multi-Threaded Videocapture Class. **Furthermore the stabilizer class wrapper is now directly integrated into [VideoGear Class](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) - enabling turbo video stabilization for any given video stream(_including RaspiCam, Network etc_) easily. This stabilization feature can be activated with [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag during initialization.**
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
@@ -37,12 +37,12 @@ cd
 
 ### 2. Using VideoGear Class with stabilization activated: (Recommended)
 
-To enable stabilization mode, [`VideoGear`]() Common Class now provides [`stabilize`]() boolean flag. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`. _Nothing else is required to set/unset/alter, It's easy as that!:wink:_
+To enable stabilization mode, [`VideoGear`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) Common Class now provides [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`. _Nothing else is required to set/unset/alter, It's easy as that!:wink:_
 
 ---
 #### Additional Tips: :bulb:
 * _`VideoGear` is a common class that provide easy to access any of the vidgear primary VideoCapturing classes(i.e. PiGear and CamGear) therefore any video stream can be stabilized using this class directly._
-*  _VideoGear Class also provides certain [user-defined parameter]() for Stabilizer Class. These parameters can used to alter the properties of Stabilizer Class On-the-Fly by passing this parameter to `**options` dict of VideoGear class._
+*  _VideoGear Class also provides certain [user-defined parameter](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) for Stabilizer Class. These parameters can used to alter the properties of Stabilizer Class On-the-Fly by passing this parameter to `**options` dict of VideoGear class._
 ---
 
 ```python
@@ -94,7 +94,7 @@ The VidGear's stabilizer class can also work standalone easily with any Computer
 - `border_type ` (int) : to alter output border cropping				
 - `border_size ` (string) : to change the border mode
 
-_You can learn more about them [here]()_
+_You can learn more about them [here](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench)_
 
 ---
 
