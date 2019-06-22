@@ -1,4 +1,4 @@
-# Stablizier 
+# Stabilizer 
 
 **This class enables Real-time Video Stabilization for vidgear which can provide powerful video stabilization with latency and at the expense of little to no additional computational power requirement. It tracks the salient feature array of frames and uses this as an anchor point to cancel out all perturbations relative to it.**
 
