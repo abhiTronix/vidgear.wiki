@@ -1,5 +1,5 @@
 ## [VidGear Docs](https://github.com/abhiTronix/vidgear/wiki#vidgear)
-### Classes
+### Multi-Threaded Classes
 * [**CamGear Class**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) 
 * [**PiGear Class**](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class)
 * [**VideoGear Class**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class)
