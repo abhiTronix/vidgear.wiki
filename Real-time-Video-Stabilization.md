@@ -1,6 +1,6 @@
 ## Real-time Video Stabilization with VidGear
 
-VidGear now packed with **`Stabilizer` class - A powerful Real-time Video Stabilizer with low latency at expense of little to no additional power requirements**(_ideal for the Raspberry Pi too_). The best part is that it can work both standalone and with any VidGear's Multi-Threaded Videocapture Class. **Furthermore the stabilizer class wrapper is now directly integrated into [VideoGear Class](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) - enabling turbo video stabilization for any given video stream(_including RaspiCam, Network etc_) easily. This stabilization feature can be activated with [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag during initialization.**
+VidGear now packed with **`Stabilizer` class - A powerful Real-time Video Stabilizer with low latency at expense of little to no additional power requirements**(_ideal for the Raspberry Pi too_). The best part is that it can work both standalone and with any VidGear's Multi-Threaded Videocapture Class. **Furthermore the Stabilizer class wrapper is now directly integrated into [VideoGear Class](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) - enabling turbo video stabilization for any given video stream(_including RaspiCam, Network etc_) easily. This stabilization feature can be activated with [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag during initialization.**
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
@@ -37,7 +37,7 @@ cd
 
 ### 2. Using VideoGear Class with stabilization activated: (Recommended)
 
-To enable stabilization mode, [`VideoGear`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) Common Class now provides [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`. _Nothing else is required to set/unset/alter, It's easy as that!:wink:_
+The [VideoGear Class](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) not provide a integrate wrapper around Stabilizer class - enabling multi-threaded Video Stabilization for any given video stream(_including RaspiCam, Network etc_) easily. To enable stabilization mode, [`VideoGear`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) Common Class now provides [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`. _Nothing else is required to set/unset/alter, It's easy as that!:wink:_
 
 ---
 #### Additional Tips: :bulb:
