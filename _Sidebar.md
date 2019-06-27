@@ -7,6 +7,10 @@
   * [**Compression Mode: FFmpeg**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg)
   * [**Non-Compression Mode: OpenCV**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)
 
+### Auxiliary Class:
+* [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
+
+
 ### Advanced Topics <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
 * [**Threaded Queue Mode for CamGear**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear)
