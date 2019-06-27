@@ -1,5 +1,5 @@
 # VideoGear :gear: 
-This a common class to access any of the `vidgear` primary VideoCapturing classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by **`enablePiCamera`** flag. This Class accepts different attributes and parameters based on the class that is being accessed currently. Furthermore, this class now provides On-the-Fly wrapper around `vidGear`'s Real-Time video stabilization class a.k.a **`Stabilizer`**, that enables turbo stabilization mode for any given video stream(including RaspiCam, Network, etc) easily.
+This a common class to access any of the `vidgear` primary VideoCapturing classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by **`enablePiCamera`** flag. This Class accepts different attributes and parameters based on the class that is being accessed currently. Furthermore, this class now provides On-the-Fly wrapper around `vidGear`'s Real-Time video stabilization class a.k.a [**`Stabilizer`**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class), that enables turbo stabilization mode for any given video stream(including RaspiCam, Network, etc) easily.
 
 ---
 
