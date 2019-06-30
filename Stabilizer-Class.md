@@ -1,6 +1,6 @@
 # Stabilizer 
 
-**This is an auxiliary class that enables Real-time Video Stabilization for vidgear which can provide powerful video stabilization with latency and at the expense of little to no additional computational power requirement. It tracks the salient feature array of frames and uses this as an anchor point to cancel out all perturbations relative to it.**
+**This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational power requirement. It tracks the salient feature array of frames and uses this as an anchor point to cancel out all perturbations relative to it.**
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
