@@ -1,7 +1,8 @@
 # CamGear :gear: 
-This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Live Network Video Streams(including [Live Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube Video Stream](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url))_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. This Class also supports direct parameters and attributes tweak available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast error-free frame handling.
----
 
+This class targets _any common IP or USB Cameras(including [Raspberry Pi Compatible](https://elinux.org/RPi_USB_Webcams)), Various Video Files Formats and Live Network Video Streams(including [Live Gstreamer Raw Video Capture Pipeline](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube Video Stream](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url))_ for obtaining high-speed real-time frames by utilizing OpenCV and multi-threading. This Class also supports direct parameters and attributes tweak available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d).  Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast error-free frame handling.
+
+---
 #### Notes: :bulb:  
 
 * **It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!**
