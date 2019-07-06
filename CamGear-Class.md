@@ -5,8 +5,9 @@ This class targets _any common IP or USB Cameras(including [Raspberry Pi Compati
 ---
 #### Notes: :bulb:  
 
-* **It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!**
-* **Use `framerate` class variable to retrieve framerate of input video stream.**
+* **It is advised to turn logging parameter ON (i.e `logging = True`) on the first run, to easily identify runtime errors!**
+* **[Threaded Queue Mode](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) is enabled by default for any Videocapture stream - including Network Streams (_except any Live Hardware Camera Feed/devices_).**
+* **Use `framerate` class variable to retrieve framerate of the input video stream.**
 ---
 
 &nbsp; 
