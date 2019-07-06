@@ -16,7 +16,6 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 
 **and a common gear that provides many great features like vidgear's high-performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) wrapper:**
    * [**VideoGear: A Common class with real-time Video Stabilization wrapper**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-
 &nbsp; 
 
 ### B. VideoWriter Gear:
