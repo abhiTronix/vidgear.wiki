@@ -1,20 +1,22 @@
-# VidGear - Docs :book: 
+## VidGear - Docs :book: 
 
 ## What is VidGear?
-_`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) to enables High-Speed video frames capture(FPS) and Lossless Video Encoding and Compression functionality across various devices and platforms. It is built on top of OpenCV, PiCamera, and FFmpeg._
+_`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) which are powerpacked with unique trailblazing features. VidGear further provides a complete high-level wrapper on top of OpenCV, PiCamera, FFmpeg and Python-mss like state-of the-art python libraries and enables a extended flexibility with full control over the I/O parameters of these libraries. **It's a simple, flexible and complete all-in-one package for performance oriented video processing.**_
 
 &nbsp; 
 
-## How VidGear Works?
+## How VidGear actually Works?
 
 ### A. VideoCapture Gears:
 
-**VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams:**
-   * [**CamGear: Targets various IP-Cameras/USB-Cameras/Network-Streams/YouTube-Video-URL**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+**VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams such as:**
+   * [**CamGear: Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)
    * [**PiGear: Targets various Raspberry Pi Camera Modules**](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class)
+   * [**ScreenGear: A high-level multi-threaded wrapper to enable ultrafast Screen Cast**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
-**and a common gear to access any of the above class separated by [_`enablePiCamera`_](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) flag. This class also provides a complete wrapper around [Real-time Video Stabilizer](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear):**
-   * [**VideoGear: A Common Class with Real-Time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+**and a common gear that provides many great features like vidgear's high performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) wrapper:**
+   * [**VideoGear: A Common class with real-time Video Stabilization wrapper**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+
 &nbsp; 
 
 ### B. VideoWriter Gear:
