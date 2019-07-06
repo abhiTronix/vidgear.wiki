@@ -23,7 +23,7 @@ VidGear now packed with **`Stabilizer` class - A powerful Real-time Video Stabil
 
 ## Usage:
 
-### 1. Firstly, Kindly clone and install the `testing` branch as follows:
+### Firstly, Kindly clone and install the `testing` branch as follows:
 
 ```sh
 git clone git clone https://github.com/abhiTronix/vidgear.git
@@ -35,7 +35,7 @@ cd
 
 &nbsp;
 
-### 2. Using VideoGear Class with stabilization activated: (Recommended)
+### 1. Using VideoGear Class with stabilization activated: (Recommended)
 
 The [VideoGear Class](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) now provides a integrate wrapper around [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) - enabling multi-threaded Video Stabilization for any given video stream(_including RaspiCam, Network etc_). **To enable the Stabilization Mode, [`VideoGear`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) Common Class has [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag which can be set to `True`(_to enable_) or unset to `False`(_to disable_) this mode easily. Its default value is `False`.** _Nothing else is required to set/unset/alter, It's easy as that!:wink:_
 
@@ -83,7 +83,7 @@ stream.stop()
 
 &nbsp;
 
-### 3. Using Stabilizer Class Directly with OpenCV:
+### 2. Using Stabilizer Class Directly with OpenCV:
 
 The VidGear's stabilizer class can also work standalone easily with any Computer Vision library such as OpenCV as follows:
 
@@ -143,7 +143,7 @@ stream.release()
 ```
 &nbsp;
 
-### 4. Using Stabilizer Class with VidGear Multi-Threaded Classes:
+### 3. Using Stabilizer Class with VidGear Multi-Threaded Classes:
 You can also easily use the [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) with Vidgear's various Multi-Threaded Classes without any extra effort as follows: 
 
 ```python
