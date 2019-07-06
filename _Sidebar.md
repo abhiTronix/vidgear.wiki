@@ -13,7 +13,7 @@
 
 ### Advanced Topics <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
-* [**Threaded Queue Mode for CamGear**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear)
+* [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
 * [**Working with Audio**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
