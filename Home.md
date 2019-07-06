@@ -21,5 +21,5 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 
 ### B. VideoWriter Gear:
 
-**VidGear forbye contains `WriteGear`class ( *built with [FFmpeg library](https://ffmpeg.org/) and [OpenCV's VideoWriter Class](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html)* ) that enables flexible & Lossless Video Encoding & Writing:**
+**VidGear forbye contains `WriteGear`class ( *built with [FFmpeg library](https://ffmpeg.org/) and [OpenCV's VideoWriter Class](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html)* ) that enables flexible & lossless Video encoding & writing:**
   *  [**WriteGear: Handles High-Speed Lossless Video Encoding with Compression capabilities**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class)<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
