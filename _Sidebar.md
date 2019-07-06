@@ -6,7 +6,7 @@
 * [**WriteGear Class**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class)
   * [**Compression Mode: FFmpeg**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg)
   * [**Non-Compression Mode: OpenCV**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)
-* [**ScreenGear Class**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class)<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* [**ScreenGear Class**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class)
 
 ### Auxiliary Class:
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
