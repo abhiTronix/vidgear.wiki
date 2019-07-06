@@ -73,15 +73,14 @@ stream.stop()
 ```
 
 ### 2. ScreenGear with flexible parameter control:
-ScreenGear contains certain [parameter/attributes]() which allow us to directly control/set the input dimensions of screen and monitor to grab screen from etc. Also Special parameter such as `` Here's an example:
+ScreenGear contains certain [parameter/attributes]() which allow us to directly control/set the input dimensions of screen and monitor to grab screen from etc. _Also special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported._ Here's an example:
 ```python
 # import libraries
 from vidgear.gears import ScreenGear
 import cv2
 
 
-options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen to be captured
-
+options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
 stream = ScreenGear(monitor=1, logging=True, **options).start() #Open Live Screencast on current monitor 
 
 # infinite loop
@@ -123,7 +122,7 @@ from vidgear.gears import WriteGear
 import cv2
 
 
-options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen to be captured
+options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
 
 output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
 
@@ -168,3 +167,24 @@ writer.close()
 # safely close writer
 ``` 
 
+
+&nbsp; 
+
+## Parameters and Attributes: :wrench: 
+1. **`monitor`**(int): sets the Positions/Location of monitor where to grab frame from. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). It default value is `1` (*means current monitor will be used*).
+
+2. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
+
+3. **`**options`**(dict): can be used to pass parameters to ScreenGear Class. These attribute provides the flexibility to manipulate mss input parameters directly like the dimensions of region of the given monitor from where the frames to be grabbed. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
+   ```python
+   options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
+   ```
+   * Currently supported valid parameters are: 
+
+     * **left:** the x-coordinate of the upper-left corner
+     * **top:** the y-coordinate of the upper-left corner
+     * **width:** the width
+     * **height:** the height
+
+
+4. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
