@@ -1,6 +1,6 @@
 # ScreenGear :gear: 
 
-**This Class provides a high-level multi-threaded wrapper around [Python-mss](https://github.com/BoboTiG/python-mss) library** which enables us to easily define an area on the computer screen or an open window to record the live screen high-speed frames and thereby pipeline those frames to any application at expense merely any latency all in a single framework. This Class also supports direct mss parameter manipulations given us flexible control over the input. Furthermore this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra fast live frame handling and it is enabled by default.
+**This Class provides a high-level multi-threaded wrapper around [Python-mss](https://github.com/BoboTiG/python-mss) library** which enables us to easily define an area on the computer screen or an open window to record the live screen high-speed frames and thereby pipeline those frames to any application at expense merely any latency all in a single framework. This Class also supports direct mss parameter manipulations given us flexible control over the input. Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast live frame handling and it is enabled by default.
 
 ---
 
@@ -175,16 +175,15 @@ writer.close()
 
 2. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
-3. **`**options`**(dict): can be used to pass parameters to ScreenGear Class. These attribute provides the flexibility to manipulate mss input parameters directly like the dimensions of region of the given monitor from where the frames to be grabbed. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
+3. **`**options`**(dict): can be used to pass parameters to ScreenGear Class. This attribute provides the flexibility to manipulate mss input parameters directly like the dimensions of the region of the given monitor from where the frames to be grabbed. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). These parameters can be passed using `**option` attribute, *allows you to pass the keyworded variable length of arguments to ScreenGear Class as follows*:
    ```python
    options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
    ```
-   * Currently supported valid parameters are: 
-
-     * **left:** the x-coordinate of the upper-left corner
-     * **top:** the y-coordinate of the upper-left corner
-     * **width:** the width
-     * **height:** the height
-
+   * Currently supported valid parameters  for a given monitor(*default is 1*) are as follows: 
+     * **left:** the x-coordinate of the upper-left corner of the region
+     * **top:** the y-coordinate of the upper-left corner of the region
+     * **width:** the width of the region
+     * **height:** the height of the region
+     * :bulb: Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported.
 
 4. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
