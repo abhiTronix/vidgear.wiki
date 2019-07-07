@@ -14,8 +14,8 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
    * [**PiGear: Targets various Raspberry Pi Camera Modules**](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class)
    * [**ScreenGear: A high-level multi-threaded wrapper that enable ultrafast Screen Cast**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
-* **and a common gear that provides many great features like vidgear's high-performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) wrapper:**
-   * [**VideoGear: A Common class with real-time Video Stabilization wrapper**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* **and a common gear that provides an internal wrapper around vidgear's high-performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class):**
+   * [**VideoGear: A common class with real-time Video Stabilizater wrapper**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 &nbsp; 
 
 ### B. VideoWriter Gear:
