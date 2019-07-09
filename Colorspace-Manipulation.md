@@ -15,7 +15,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 ### Important Note :warning: 
  
-* **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear#2-manually-disablingenabling-of-threaded-queue-mode) while performing colorspace manipulations, otherwise it may result in delayed/incorrect results.**
+* **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while performing colorspace manipulations, otherwise it may result in delayed/incorrect results.**
 * **Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace**)
 * **`color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
 
