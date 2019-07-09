@@ -10,16 +10,16 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 ### A. VideoCapture Gears:
 
 * **VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams such as:**
-   * [**CamGear: Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL**](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)
-   * [**PiGear: Targets various Raspberry Pi Camera Modules**](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class)
-   * [**ScreenGear: A high-level multi-threaded wrapper that enable ultrafast Screen Cast**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+   * **[CamGear:](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL**
+   * **[PiGear:](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) Targets various Raspberry Pi Camera Modules**
+   * **[ScreenGear:](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) A high-level multi-threaded wrapper that enable ultrafast Screen Cast** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 * **and a common gear that provides an internal wrapper around vidgear's high-performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class):**
-   * [**VideoGear: A common class with real-time Video Stabilizater wrapper**](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+   * **[VideoGear:](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) A common class with real-time Video Stabilizater wrapper** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 &nbsp; 
 
 ### B. VideoWriter Gear:
 
 * **VidGear forbye contains `WriteGear`class that enables flexible & lossless Video encoding & writing:**
 
-  *  [**WriteGear: Handles High-Speed Lossless Video Encoding with Compression capabilities**](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class)<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+  *  **[WriteGear:](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class) Handles High-Speed Lossless Video Encoding with Compression capabilities** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
