@@ -7,7 +7,7 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 
 ## How VidGear actually Works?
 
-### A. VideoCapture Gears:
+### A. VideoCapture Gears: :movie_camera: 
 
 * **VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams such as:**
    * **[CamGear:](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL**
@@ -18,8 +18,20 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
    * **[VideoGear:](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) A common class with real-time Video Stabilizater wrapper** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 &nbsp; 
 
-### B. VideoWriter Gear:
+### B. VideoWriter Gear: :pen: 
 
 * **VidGear forbye contains `WriteGear`class that enables flexible & lossless Video encoding & writing:**
 
   *  **[WriteGear:](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class) Handles High-Speed Lossless Video Encoding with Compression capabilities** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+
+&nbsp; 
+
+## Something isn't working in vidgear? :frowning_face: 
+
+* **No worries, raise a issue [here](https://github.com/abhiTronix/vidgear/issues) and we will work together on it.**
+
+&nbsp; 
+
+## How can I contribute to the development of VidGear? :handshake: 
+* **You are welcome to contribute with new [pull requests](https://github.com/abhiTronix/vidgear/pulls).**
+* **Or, You can suggest any new features/enhancements/device-support that you want to see in next release simply by commenting in the comment section [here](https://github.com/abhiTronix/vidgear/pull/17)**
