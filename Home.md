@@ -1,4 +1,5 @@
-# VidGear - Docs :book: 
+# VidGear - Docs :book:
+&nbsp;  
 
 ## What is VidGear?
 _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) which are powerpacked with unique trailblazing features. VidGear provides a complete high-level wrapper on top of OpenCV, PiCamera, FFmpeg and Python-mss like state-of-the-art python libraries and enables extended flexibility with full control over the I/O parameters of these libraries. **It's a simple, flexible and complete all-in-one package for performance oriented video processing.**_
@@ -7,7 +8,7 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 
 ## How VidGear actually Works?
 
-### A. VideoCapture Gears: :movie_camera: 
+###  A. VideoCapture Gears: :movie_camera: 
 
 * **VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams such as:**
    * **[CamGear:](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL**
@@ -18,7 +19,7 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
    * **[VideoGear:](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) A common class with real-time Video Stabilizater wrapper** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 &nbsp; 
 
-### B. VideoWriter Gear: :pen: 
+###  B. VideoWriter Gear: :pen: 
 
 * **VidGear forbye contains `WriteGear`class that enables flexible & lossless Video encoding & writing:**
 
