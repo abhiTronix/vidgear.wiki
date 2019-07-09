@@ -13,7 +13,7 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 * **VidGear contains separate multi-threaded gears(_classes_) to handle various device-specific Video Streams such as:**
    * **[CamGear:](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL**
    * **[PiGear:](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) Targets various Raspberry Pi Camera Modules**
-   * **[ScreenGear:](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) A high-level multi-threaded wrapper that enable ultrafast Screen Cast** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+   * **[ScreenGear:](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) A high-level multi-threaded wrapper that enables ultra-fast Screen Casting** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 * **and a common gear that provides an internal wrapper around vidgear's high-performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class):**
    * **[VideoGear:](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) A common class with real-time Video Stabilizater wrapper** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
