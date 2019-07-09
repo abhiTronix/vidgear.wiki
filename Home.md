@@ -2,7 +2,7 @@
 &nbsp;  
 
 ## What is VidGear?
-_`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) which are powerpacked with unique trailblazing features. VidGear provides a complete high-level wrapper on top of OpenCV, PiCamera, FFmpeg and Python-mss like state-of-the-art python libraries and enables extended flexibility with full control over the I/O parameters of these libraries. **It's a simple, flexible and complete all-in-one package for performance oriented video processing.**_
+_`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) which are power packed with unique trailblazing features. VidGear provides a complete high-level wrapper on top of OpenCV, PiCamera, FFmpeg and Python-mss like state-of-the-art python libraries and enables extended flexibility with full control over the I/O parameters of these libraries. **It's a simple, flexible and complete all-in-one package for performance-oriented video processing.**_
 
 &nbsp; 
 
@@ -16,7 +16,7 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
    * **[ScreenGear:](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) A high-level multi-threaded wrapper that enables ultra-fast Screen Casting** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 * **and a common gear that provides an internal wrapper around vidgear's high-performance real-time Video [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class):**
-   * **[VideoGear:](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) A common class with real-time Video Stabilizater wrapper** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+   * **[VideoGear:](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class) A common class with real-time Video Stabilizer wrapper** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 &nbsp; 
 
 ###  B. VideoWriter Gear: :pen: 
