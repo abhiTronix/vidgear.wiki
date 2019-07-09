@@ -1,4 +1,4 @@
-# VidGear - Docs :book:
+# VidGear [v0.1.5] - Docs :book:
 &nbsp;  
 
 ## What is VidGear?
