@@ -17,7 +17,7 @@
 
 * **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
 * **[Direct Colorspace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation) may result in delayed/incorrect results, only when this mode is activated**
-*  **This mode cannot be applied to Live Hardware Camera Feed/Devices.**
+*  **This mode CANNOT be applied to Live Hardware Camera Feed/Devices.**
 
 ---
 &nbsp;
