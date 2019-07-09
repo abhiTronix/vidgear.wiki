@@ -1,4 +1,4 @@
-## VidGear - Docs :book: 
+# VidGear - Docs :book: 
 
 ## What is VidGear?
 _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears (*classes*) which are powerpacked with unique trailblazing features. VidGear provides a complete high-level wrapper on top of OpenCV, PiCamera, FFmpeg and Python-mss like state-of-the-art python libraries and enables extended flexibility with full control over the I/O parameters of these libraries. **It's a simple, flexible and complete all-in-one package for performance oriented video processing.**_
