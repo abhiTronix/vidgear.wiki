@@ -29,10 +29,13 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 
 ## Something isn't working in vidgear? :frowning_face: 
 
-* **No worries, raise a issue [here](https://github.com/abhiTronix/vidgear/issues) and we will work together on it.**
+* **No worries, raise an issue [here](https://github.com/abhiTronix/vidgear/issues) and we will work together on it.**
 
 &nbsp; 
 
 ## How can I contribute to the development of VidGear? :handshake: 
 * **You are welcome to contribute with new [pull requests](https://github.com/abhiTronix/vidgear/pulls).**
-* **Or, You can suggest any new features/enhancements/device-support that you want to see in next release simply by commenting in the comment section [here](https://github.com/abhiTronix/vidgear/pull/17)**
+* **Or, you can suggest any new features/enhancements/device-support that you want to see in next release simply by commenting in the comment section [here](https://github.com/abhiTronix/vidgear/pull/17)**
+
+&nbsp; 
+
