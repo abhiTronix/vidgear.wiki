@@ -1,6 +1,8 @@
 # Supported CamGear Input Parameters Values
 
-The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute that helps us to pass user-defined values to Camgear class and manually sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. 
+The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute that helps us to pass user-defined values to Camgear class and manually sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle.
+ 
+&nbsp;
 
 ## The supported attribute values for CamGear class are of two types:
 
