@@ -40,7 +40,7 @@ and then pass this dictionary to WriteGear class as [this example](https://githu
      |`-backend`|In case of multiple backends, this parameter allows to specify API backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`(if enabled)  |
      |`-color`|If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
 
-     ***Note: `-height` and `width` parameter are no longer supported.*** 
+     ***Note: `-height` and `-width` parameter are no longer supported and are automatically derived from the input data.*** 
 
       
 
