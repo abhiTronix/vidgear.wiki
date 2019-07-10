@@ -1,13 +1,13 @@
 # VideoGear :gear: 
-This a common class to access any of the `vidgear` primary VideoCapturing classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by **`enablePiCamera`** flag. This Class accepts different attributes and parameters based on the class that is being accessed currently. Furthermore, this class now provides On-the-Fly wrapper around `vidGear`'s Real-Time video stabilization class a.k.a [**`Stabilizer`**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class), that enables turbo stabilization mode for any given video stream(including RaspiCam, Network, etc) easily.
+This a common class to access any of the `vidgear` primary VideoCapturing classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by **`enablePiCamera`** flag. This Class accepts different attributes and parameters based on the class that is being accessed currently. 
 
----
+Furthermore, this class now provides a complete wrapper around vidGear's [**Real-Time video Stabilizer**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) class that henceforth enables awesome multi-threaded stabilization for any video stream with just a single line. <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
-#### Notes: :bulb:  
+### Notes: :bulb:  
 
 * **It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!**
 * **Use `framerate` class variable to retrieve framerate of input video stream.**
----
+
 
 &nbsp; 
 
@@ -60,7 +60,7 @@ cv2.destroyAllWindows()
 stream.stop()
 # safely close video stream.
 ```
-
+&nbsp; 
 ### 2. Using Real-Time Video Stabilizer: <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 **You can find complete example and other related information for VideoGear usage with Stabilization Mode in this dedicated [Wiki](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-videogear-class-with-stabilization-activated-recommended)** 
 
