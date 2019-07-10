@@ -21,6 +21,7 @@ from vidgear.gears import VideoGear
 &nbsp; 
 
 ## Usage: :hammer: 
+
 ### 1. Basic Usage:
 VideoGear Class contains [`enablePiCamera`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters) flag that separates access to both VideoCapturing classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of this class are based on the class being accessed currently**_. Those parameters for PiGear Class is discussed [here](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and CamGear Class [here](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
 ```python
@@ -61,6 +62,7 @@ stream.stop()
 # safely close video stream.
 ```
 &nbsp; 
+
 ### 2. Using Real-Time Video Stabilizer: <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 **You can find complete example and other related information for VideoGear usage with Stabilization Mode in this dedicated [Wiki](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-videogear-class-with-stabilization-activated-recommended)** 
 
