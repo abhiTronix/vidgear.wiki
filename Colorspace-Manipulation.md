@@ -2,7 +2,7 @@
 
 The VidGear's all videocapture classes namely `CamGear` and `PiGear` and `ScreenGear`(*works on common `VideoGear` Class too*) now **supports On-the-fly manual Video Source ColorSpace conversion/change.** 
 
-This feature is controlled by the **`colorspace` attribute of the respective videocapture classes for setting default input videostream colorspace and for direct colorspace conversions at any instance, a global `color_space` variable is available.**
+This feature is controlled by the **`colorspace` attribute of the respective videocapture classes for setting default input videostream colorspace and for direct colorspace conversions at any instance, a global `color_space` variable is available.** Usage example is given [below](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#basic-usage-hammer).
 
 &nbsp; 
 
