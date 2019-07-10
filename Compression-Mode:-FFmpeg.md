@@ -1,6 +1,6 @@
 # Compression Mode: Built upon FFmpeg
 
-When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set(*its default value is also `True`*), **WriteGear** utilizes [**FFmpeg**'s](https://ffmpeg.org/) powerful encoders to encode and reduce the output to a smaller size, without sacrificing the video quality in this mode. This class provides us silent and flexible control to use all the parameters available within FFmpeg to manipulate the properties (quality, codecs, format, and size, etc.) of output video easily and it robustly handles errors/warnings all along. 
+When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set(*its default value is also `True`*), WriteGear utilizes [**FFmpeg's**](https://ffmpeg.org/) inbuilt encoders to encode/decode multimedia files and do any crazy stuff that is possible with FFmpeg itself. For example, this class can be used to reduce the output to a smaller size, without sacrificing the video quality, encoding audio and video together etc. Furthermore, This class allows us to exploit almost all available parameters(quality, codecs, format, and size, etc.) available within FFmpeg that you can think of, with so much easy and flexibility and in doing that it robustly handles errors/warnings all along very quietly.
 
 &nbsp; 
 
