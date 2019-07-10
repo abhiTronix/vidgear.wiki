@@ -1,6 +1,6 @@
 # Stabilizer 
 
-**This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational power requirement. It tracks the salient feature array of frames and uses this as an anchor point to cancel out all perturbations relative to it.**
+This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational power requirement. The basic idea behind it is to tracks and save the salient feature array for given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for error-free, ultrafast frame handling and it is enabled by default.
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
@@ -10,7 +10,6 @@
 
 
 ---
-
 #### Notes: :bulb:  
 
 * **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
