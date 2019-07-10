@@ -7,13 +7,7 @@ When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/Writ
 ## FFmpeg Installation:
 WriteGear requires FFmpeg installation for Compression capabilities. ***Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.***
 
----
-
-#### Warning: :warning: 
-
-**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).**
-
----
+**Warning: :warning: In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).**
 
 &nbsp; 
 
