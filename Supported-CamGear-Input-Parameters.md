@@ -1,12 +1,12 @@
 # Supported CamGear Input Parameters Values
 
-The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute that helps us to pass user-defined values to Camgear class and manually sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly. The supported `**options` attribute values for CamGear class are of two types:
+The CamGear's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dictionary attribute that helps us to pass user-defined values to Camgear class and manually sets all properties supported by OpenCV's VideoCapture Class properties to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. The supported `**options` attribute values for CamGear class are of two types:
 
 &nbsp;
 
 ### 1. Special CamGear User-Defined Attributes:
 
-* CamGear Class now provides us **`THREADED_QUEUE_MODE`** user-defined flag to manuplate [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear) directly. Its default value is `True`. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode by passing this parameter to [**options](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dict of CamGear class as follows:
+* CamGear Class now provides us **`THREADED_QUEUE_MODE`** user-defined flag to manipulate [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode-for-CamGear) directly. Its default value is `True`. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode by passing this parameter to [**options](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) dict of CamGear class as follows:
   ```python
   options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. Default value is True
   ```
