@@ -1,6 +1,6 @@
 # ScreenGear :gear: 
 
-**This Class provides a high-level multi-threaded wrapper around [Python-mss](https://github.com/BoboTiG/python-mss) library** which enables us to easily define an area on the computer screen or an open window to record the live screen high-speed frames and thereby pipeline those frames to any application at expense merely any latency all in a single framework. This Class also supports direct mss parameter manipulations given us flexible control over the input. Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast live frame handling and it is enabled by default.
+**This Class provides a high-level multi-threaded wrapper around [Python-mss](https://github.com/BoboTiG/python-mss) library** which enables us to easily define an area on the computer screen or an open window to record the live screen high-speed frames and thereby pipeline those frames for further processing at expense merely any latency all under a single class. Furthermore, this Class also supports direct mss parameter manipulations given us flexible control over the input. Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast live frame handling and which is enabled by default.
 
 ---
 
