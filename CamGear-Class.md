@@ -1,16 +1,16 @@
 # CamGear :gear: 
 
-When it comes to Video Processing with Vidgear, CamGear must be the first choice since it provides all-in-one complete multithreaded solution for a diverse range of video streams for obtaining lossless, high-quality and synchronized video frames in real-time. This class targets any common IP/USB Cameras, video multimedia file, network stream url such as `http(s), rtp, rstp, mms, etc.`. In addition to this, it also supports [live Gstreamer raw pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video urls](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url) directly. 
+When it comes to Video Processing with Vidgear, CamGear must be the first choice since it provides all-in-one complete multithreaded solution for a diverse range of video streams for obtaining lossless, high-quality and synchronized video frames in real-time in few lines of code. This class targets any common IP/USB Cameras, video multimedia file, network stream url such as `http(s), rtp, rstp, mms, etc.`. In addition to this, it also supports [live Gstreamer raw pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video urls](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url) directly.
 
-This Class also supports direct parameters and attributes tweak available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d).  Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast error-free frame handling.
+This Class gives us the freedom to exploit almost all the parameters and attributes tweaks available within OpenCV's [`VideoCapture class`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) directly.  
 
----
+Furthermore, this class relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
+
+
 #### Notes: :bulb:  
-
 * **It is advised to turn logging parameter ON (i.e `logging = True`) on the first run, to easily identify runtime errors!**
 * **[Threaded Queue Mode](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) is enabled by default for any Videocapture stream - including Network Streams (_except any Live Hardware Camera Feed/devices_).**
 * **Use `framerate` class variable to retrieve framerate of the input video stream.**
----
 
 &nbsp; 
 
@@ -24,18 +24,16 @@ from vidgear.gears import CamGear
 &nbsp; 
 
 ---
-
 ### Important Note: :warning: 
-
 * Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works.
 
 * Also, To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)*** to list the supported video parameters and their values **Or** directly refer to the device corresponding `datasheet`, if available.
-
 ---
 
 &nbsp; 
 
 ## Usage: :hammer: 
+
 ### 1. CamGear Class with Variable Properties:
 CamGear Class supports various tweak [parameters and attributes](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 ```python
@@ -75,6 +73,8 @@ cv2.destroyAllWindows()
 stream.stop()
 # safely close video stream.
 ```
+&nbsp; 
+
 ### 2. Camgear Class with Live Youtube Piplineing using Video URL:
 
 Starting from Vidgear `version-0.14.0`, it now also **supports Live Youtube Streaming with new [`y_tube`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) YouTube Mode Flag.** Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#parameters-and-attributes-wrench) Flag of Camgear Class and Enjoy direct YouTube Video Pipelining into OpenCV, therefore enabling us to do Multi-Threaded Video Processing on a YouTube Video directly without downloading it. Here's how you simply do it:
