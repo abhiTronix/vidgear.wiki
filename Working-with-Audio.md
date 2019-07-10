@@ -1,6 +1,6 @@
 ## A. Live Audio Input to WriteGear Class:
 
-`WriteGear` Class provide us the ability to process, encode and write audio input pretty much straightforward. You can easily _Play around with these techniques yourself, and see what works. Happy listening!_ :headphones:   
+`WriteGear` Class allows us to exploit almost all available parameters available within FFmpeg that you can think of in [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg). Hence processing, encoding and combining audio with video input is pretty much straightforward. A great advice would be that you can easily _tinker with various FFmpeg parameters on WriteGear yourself, and can see what works and what not. This wiki is just a example for what can be done with powerful WriteGear Class. So Tinker and share your results!_ :headphones:   
 
 &nbsp;
 
