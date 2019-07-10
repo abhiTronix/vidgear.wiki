@@ -1,14 +1,8 @@
 # Non-Compression Mode: Built upon OpenCV VideoWriter Class
 
-When [`compression_mode = False`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [VideoWriter Class](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html) in this mode. This mode also supports parameters/properties manipulation of OpenCV VideoWriter, but **this mode lacks the ability to manipulate video compression while encoding**.
+When [`compression_mode = False`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. This class also supports few parameters/properties available with OpenCV VideoWriter, but this mode lacks the ability to manipulate encoding parameters and other important features like video compression, audio encoding etc.
 
----
-
-### Warning: :warning:  
-
-**In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to this(Non-Compression) Mode.**
-
----
+**Warning: :warning:In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to this(Non-Compression) Mode.**
 
 &nbsp; 
 
