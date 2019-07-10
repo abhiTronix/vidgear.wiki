@@ -1,31 +1,25 @@
 # Colorspace Manipulation for Video Source.
 
-Starting from update VidGear `version-0.14.0`, the `CamGear` and `PiGear` Classes(*works on common `VideoGear` Class too*) now **supports On-the-fly Video Source ColorSpace Conversion.** This is controlled by the ***`colorspace` attribute of the respective classes and a universal `color_space` variable for direct manipulation.***
+The VidGear's all videocapture classes namely `CamGear` and `PiGear` and `ScreenGear`(*works on common `VideoGear` Class too*) now **supports On-the-fly manual Video Source ColorSpace conversion/change.** 
+
+This feature is controlled by the **`colorspace` attribute of the respective videocapture classes for setting default input videostream colorspace and for direct colorspace conversions at any instance, a global `color_space` variable is available.**
 
 &nbsp; 
 
-## Supported colorspace:
+## Supported colorspace conversions:
 
 Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See [below table](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#list-of-supported-conversion-values-for-a-video-sourcewith-default-bgr-colorspace) for **conversion-values for a default BGR-colorspace videosource**. 
 
 
-&nbsp;
-
-----
-
 ### Important Note :warning: 
  
-* **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while performing colorspace manipulations, otherwise it may result in delayed/incorrect results.**
-* **Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace**)
-* **`color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
-
-----
-
+  * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for direct colorspace conversions, otherwise it may result in delayed/incorrect results.**
+  * **Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace**)
+  * **`color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
 
 &nbsp;
 
 ### List of Supported Conversion-Values for a Video source(with default BGR-colorspace):
-
 
 | Supported Conversions Values | Description |
 |:----:|:----:| 
@@ -55,7 +49,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 ## Basic Usage: :hammer: 
 
-A basic example of **`colorspace`** parameter and **`color_space`** for direct manipulation in `CamGear` Class(_similiar usage in `PiGear` & `VideoGear` Class_) is as follows:
+A basic example of **`colorspace`** parameter for setting default input videostream colorspace and the global **`color_space`** variable for direct colorspace conversion in `CamGear` Class(_similiar usage in `PiGear`, 'ScreenGear' & `VideoGear` Class_) is as follows:
 
 _In this code we will start an HSV video and then we want to display grayscale video when `w` key is pressed, and display LAB (a.k.a CieLAB) colorspace when `e` key is pressed, finally default colorspace when `s` key is pressed and quit when `q` key is pressed._
 
