@@ -1,6 +1,6 @@
 # PiGear :gear: 
 
-This class is similar to CamGear but made exclusively targets the any Raspberry Pi Camera Modules such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module). To interface with these modules correctly , this class provide a complete multithreaded wrapper around [Picamera](https://github.com/waveform80/picamera) libraries along with [OpenCV](https://github.com/opencv/opencv) and [numpy](https://www.numpy.org/) to process incoming data into valid frames locally. Hence enjoy everything related to video processing in Raspberry Pi under a single hood.
+This class is similar to CamGear but made exclusively targets any Raspberry Pi Camera Modules such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module). To interface with these modules correctly, this class provide a complete multithreaded wrapper around [Picamera](https://github.com/waveform80/picamera) libraries along with [OpenCV](https://github.com/opencv/opencv) and [numpy](https://www.numpy.org/) to process incoming data into valid frames locally. Hence enjoy everything related to video processing in Raspberry Pi under singlehood with PiGear.
 
 ### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this library.***
@@ -66,7 +66,7 @@ stream.stop()
 
 5. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
-6. **`**options`**(dict): sets parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) Class to the input video stream. These attribute provides the flexibility to manipulate input raspicam video stream directly. Parameters can be passed using this `**option`, **allows you to pass keyworded variable length of arguments to PiGear Class as follows**:
+6. **`**options`**(dict): can be used to tweak any parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) class to the input raspicam video stream. These attribute provides the flexibility to manipulate raspicam video stream properties `like brightness, saturation, resolution etc` easily. All these parameters can be passed using this dict as follows**:
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
