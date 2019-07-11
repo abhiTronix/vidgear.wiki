@@ -1,6 +1,6 @@
 # CamGear :gear: 
 
-When it comes to Video Processing with Vidgear, CamGear must be the first choice since it provides all-in-one complete multithreaded solution for a diverse range of video streams for obtaining lossless, high-quality and synchronized video frames in real-time with few lines of code. This class targets any common IP/USB Cameras, video multimedia file, network stream url such as `http(s), rtp, rstp, mms, etc.`. In addition to this, it also supports [live Gstreamer raw pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video urls](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url) directly.
+When it comes to Video Processing with Vidgear, **CamGear** class must be the first choice since it **provides an all-in-one complete multithreaded solution for a diverse range of video streams for obtaining lossless, high-quality and synchronized video frames in real-time** with few lines of code. This class **targets any common IP/USB Cameras, video multimedia file, network stream url such as `http(s), rtp, rstp, mms, etc.`**. In addition to this, **it also supports [live Gstreamer raw pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video urls](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url) directly.**
 
 This Class gives us the freedom to exploit almost all the parameters and attributes tweaks available within OpenCV's [`VideoCapture class`](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) directly.  
 
@@ -175,7 +175,7 @@ stream.stop()
 
    :bulb: <a align="center"><b>All supported backends are listed [here](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d)</b></a>
 
-5. **`**options`**(dict): sets all properties supported by [OpenCV's VideoCapture Class properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) to the input video stream in [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class). These attribute provides the flexibility to manipulate input webcam video stream directly. Parameters can be passed using this `**option`, *allows you to pass keyworded variable length of arguments to CamGear Class as follows*:
+5. **`**options`**(dict): providesthe ablitity to tweak properties supported by [OpenCV's VideoCapture Class properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear class using this dict as follows*:
    ```python
    options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
