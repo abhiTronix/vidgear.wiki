@@ -175,7 +175,7 @@ writer.close()
 
 2. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
-3. **`**options`**(dict): can be used to pass parameters to ScreenGear Class. This attribute provides the flexibility to manipulate mss input parameters directly like the dimensions of the region of the given monitor from where the frames to be grabbed. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). These parameters can be passed using `**option` attribute, *allows you to pass the keyworded variable length of arguments to ScreenGear Class as follows*:
+3. **`**options`**(dict): can be used to passed tweaked parameters to ScreenGear Class. This dict provides the flexibility to directly set the dimensions of the region to be cast of the given monitor(More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors)) and also supports various special parameter to tweak properties of ScreenGear Class itself. All these parameters can be passed using `**option` attribute as follows*:
    ```python
    options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
    ```
