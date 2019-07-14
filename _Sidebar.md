@@ -7,6 +7,7 @@
   * [**Compression Mode: FFmpeg**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg)
   * [**Non-Compression Mode: OpenCV**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)
 * [**ScreenGear Class**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear-Class) 
+* [**NetGear Class**](https://github.com/abhiTronix/vidgear/wiki/NetGear-Class)
 
 ### Auxiliary Class: 
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
