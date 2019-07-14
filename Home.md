@@ -24,6 +24,11 @@ _`VidGear` is a powerful Python Library with Multi-thread Video Processing Gears
 * **VidGear forbye contains `WriteGear`class that enables flexible & lossless Video encoding & writing:**
 
   *  **[WriteGear:](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class) Handles High-Speed Lossless Video Encoding with Compression capabilities** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+###  C. Network Gear: :spider_web: 
+
+* **For transferring frames over the network, VidGear employes a high-level multi-threaded performance wrapper around [ZMQ](http://zeromq.org/) messaging library:**
+
+  *  **[NetGear:](https://github.com/abhiTronix/vidgear/wiki/NetGear-Class) real-time synchronous video frames transferring between interconnecting systems over the network** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 &nbsp; 
 
