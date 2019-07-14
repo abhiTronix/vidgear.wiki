@@ -27,6 +27,8 @@ only one of the given modes/functions can be activated at initialization of Netg
 
    **If this is not available, pyzmq will try to build libzmq as a Python Extension, though this is not guaranteed to work.**
 
+* **Settings/parameter at Server end must exactly match with Settings/parameters at Client(s) end(except `receive_mode` boolean parameter) and vice-versa, otherwise it may result in multiple errors or no output.**
+
 * **Only one of NetGear mode can be activated during Class Initialization. Thereby only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in another non-valid mode (_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
 ---
 
@@ -149,14 +151,10 @@ client.close()
 
 
 ## 2. Advanced Usage:
-## Usage with VidGear Library:
+## Usage with VidGear Classes:
 
 ### A. Server End:
-Open the terminal on System-1 (Server) and execute the following python code:
-
-**Note::bulb:**
-* **Change the IP-address of server end by executing following command: `hostname -I` in following code.**   
-* _You can end streaming anytime on both server and client side by pressing [Ctrl+c] on your keyboard!_ 
+Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Serve by executing the command: '`hostname -I`' and replace it in the following code:**   
 
 ```python
 # import libraries
@@ -164,6 +162,9 @@ from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
+
+options = {flag = '0', copy = False, track = False}
+#change following IP address '192.168.1.xxx' with yours
 server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
 # infinite loop until [Ctrl+C] is pressed
@@ -191,17 +192,19 @@ stream.release()
 # safely close server
 writer.close()
 ```
-### B. Client End:(Bare-Minimum example)
+### B. Client End:
 
-Then open another terminal on the same system and execute the following python code and see the output:
+**Then open terminal on the System-2(Client) and replace IP address with Server's IP address and execute the following python code and see the output:**
 
 ```python
 # import libraries
 from vidgear.gears import NetGear
+from vidgear.gears import WriteGear
 import cv2
 
-#define netgear client with `receive_mode = True` and default settings
-client = NetGear(receive_mode = True)
+options = {flag = '0', copy = False, track = False}
+#change following IP address '192.168.1.xxx' with yours
+client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
 
 # infinite loop
 while True:
