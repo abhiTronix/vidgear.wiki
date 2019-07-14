@@ -7,7 +7,7 @@ This class enables real-time synchronous video frames transferring between inter
 1) **Server End a.k.a `Send Mode`** which uses `send()` function to send data to the client(s).
 2) **Client End a.k.a `Receive Mode`** which uses `recv()` function to receive data sent by server.
 
-only one of these modes can be activated at initialization of Netgear class by using its `receive_mode` boolean parameter.
+only one of given modes/functions can be activated at initialization of Netgear class by using the `receive_mode` boolean parameter.
 
 &nbsp; 
 
@@ -16,7 +16,7 @@ only one of these modes can be activated at initialization of Netgear class by u
 
 * **Remember: This feature/Class as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
 
-* **Only one of NetGear mode can be activated at any given instance during Class Initialization. Thereby only either of two function(i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in other non-valid mode will result in ERROR!**
+* **Only one of NetGear mode can be activated during Class Initialization. Thereby only either of two function(i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in other non-valid mode(_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
 ---
 
 &nbsp; 
@@ -55,6 +55,81 @@ git checkout testing
 sudo pip install .
 cd
 ```
+
+## 1. Basic Usage:
+
+### A. Server End:(Bare-Minimum example)
+```python
+# import libraries
+from vidgear.gears import VideoGear
+from vidgear.gears import NetGear
+
+stream = VideoGear(source='test.mp4').start() #Open any video stream
+server = NetGear() #Define netgear server with default settings
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		frame = stream.read()
+		# read frames
+
+		# check if frame is None
+		if frame is None:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
+stream.release()
+# safely close server
+writer.close()
+```
+### B. Client End:(Bare-Minimum example)
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+#define netgear client with `receive_mode = True` and default settings
+client = NetGear(receive_mode = True)
+
+# infinite loop
+while True:
+	# receive frames from network
+	frame = client.recv()
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+
+	# do something with frame here
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+# close output window
+cv2.destroyAllWindows()
+# safely close client
+client.close()
+```
+
+
+## Advanced Usage:
 
 ## 2. Usage with OpenCV Library:
 
