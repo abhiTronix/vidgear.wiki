@@ -71,7 +71,7 @@ cd
 
 ### A. Server End:(Bare-Minimum example)
 
-Open your favorite terminal and execute following python code:
+Open your favorite terminal and execute the following python code:
 
 **Note::bulb:** _You can end streaming anytime on both server and client side by pressing [Ctrl+c] on your keyboard!_ 
 
@@ -148,9 +148,90 @@ client.close()
 ```
 
 
-## Advanced Usage:
+## 2. Advanced Usage:
+## Usage with VidGear Library:
 
-## 2. Usage with OpenCV Library:
+### A. Server End:
+Open the terminal on System-1 (Server) and execute the following python code:
+
+**Note::bulb:**
+* **Change the IP-address of server end by executing following command: `hostname -I` in following code.**   
+* _You can end streaming anytime on both server and client side by pressing [Ctrl+c] on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears import VideoGear
+from vidgear.gears import NetGear
+
+stream = VideoGear(source='test.mp4').start() #Open any video stream
+server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		frame = stream.read()
+		# read frames
+
+		# check if frame is None
+		if frame is None:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
+stream.release()
+# safely close server
+writer.close()
+```
+### B. Client End:(Bare-Minimum example)
+
+Then open another terminal on the same system and execute the following python code and see the output:
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+#define netgear client with `receive_mode = True` and default settings
+client = NetGear(receive_mode = True)
+
+# infinite loop
+while True:
+	# receive frames from network
+	frame = client.recv()
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+
+	# do something with frame here
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+# close output window
+cv2.destroyAllWindows()
+# safely close client
+client.close()
+```
+
+
+## Usage with OpenCV Library:
 
 ### A. For Server End:
 ```python
