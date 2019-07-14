@@ -332,9 +332,9 @@ client.close()
 
 6. ****options** (_dict_): can be used to pass parameters to NetGear Class. This attribute provides the flexibility to manipulate ZeroMQ input parameters directly. **The supported attributes for `**option` dictionary are as follows:**
       * **flag(_string_):** 0 or NOBLOCK.
-      * **copy(_bool_):** Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of message is returned.
+      * **copy(_bool_):** Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
       * **track(_bool_):** Should the message be tracked for notification that ZMQ has finished with it? (ignored if copy=True)
 
-**Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
+     **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
 7. **logging** (boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
