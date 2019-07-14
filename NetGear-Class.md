@@ -7,7 +7,7 @@ This class enables real-time synchronous video frames transferring between inter
 1) **Server End a.k.a `Send Mode`** which uses `send()` function to send data to the client(s).
 2) **Client End a.k.a `Receive Mode`** which uses `recv()` function to receive data sent by server.
 
-only one of given modes/functions can be activated at initialization of Netgear class by using the `receive_mode` boolean parameter.
+only one of the given modes/functions can be activated at initialization of Netgear class by using the `receive_mode` boolean parameter.
 
 &nbsp; 
 
@@ -27,7 +27,7 @@ only one of given modes/functions can be activated at initialization of Netgear 
 
    **If this is not available, pyzmq will try to build libzmq as a Python Extension, though this is not guaranteed to work.**
 
-* **Only one of NetGear mode can be activated during Class Initialization. Thereby only either of two function(i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in other non-valid mode(_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
+* **Only one of NetGear mode can be activated during Class Initialization. Thereby only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in another non-valid mode (_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
 ---
 
 &nbsp; 
@@ -38,8 +38,8 @@ only one of given modes/functions can be activated at initialization of Netgear 
 - operates either in **Server/`Send Mode` or Client/`Receive Mode`**
 - robust high-speed frame capturing with minimum latency and memory constraints.
 - by default enabled Threading and threaded Queue Mode for `recv()` function
-- server can remotely terminate all client(s) streams at once.
-- can communictate bidrectionally, even when frame transferring is occuring
+- the server can remotely terminate all client(s) streams at once.
+- can communicate bidirectionally, even when frame transferring is occurring
 - support two messaging patterns: **`zmq.PAIR` and `zmq.REQ/zmq.REP`**.
 
 
@@ -71,7 +71,7 @@ cd
 
 ### A. Server End:(Bare-Minimum example)
 
-Open your favourite terminal and excecute following python code:
+Open your favorite terminal and execute following python code:
 
 **Note::bulb:** _You can end streaming anytime on both server and client side by pressing [Ctrl+c] on your keyboard!_ 
 
@@ -110,7 +110,7 @@ writer.close()
 ```
 ### B. Client End:(Bare-Minimum example)
 
-Then open another terminal on same system and execute following python code and see output:
+Then open another terminal on the same system and execute the following python code and see the output:
 
 ```python
 # import libraries
