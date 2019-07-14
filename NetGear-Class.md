@@ -16,6 +16,17 @@ only one of given modes/functions can be activated at initialization of Netgear 
 
 * **Remember: This feature/Class as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
 
+* **When compiling pyzmq (e.g. installing with pip on Linux), it is generally recommended that zeromq be installed separately, via homebrew, apt, yum, etc:**
+  ```shell
+   # Debian-based
+   sudo apt-get install libzmq3-dev
+    
+   # RHEL-based
+   sudo yum install libzmq3-devel
+   ````
+
+   **If this is not available, pyzmq will try to build libzmq as a Python Extension, though this is not guaranteed to work.**
+
 * **Only one of NetGear mode can be activated during Class Initialization. Thereby only either of two function(i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in other non-valid mode(_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
 ---
 
@@ -59,6 +70,11 @@ cd
 ## 1. Basic Usage:
 
 ### A. Server End:(Bare-Minimum example)
+
+Open your favourite terminal and excecute following python code:
+
+**Note::bulb:** _You can end streaming anytime on both server and client side by pressing [Ctrl+c] on your keyboard!_ 
+
 ```python
 # import libraries
 from vidgear.gears import VideoGear
@@ -93,6 +109,9 @@ stream.release()
 writer.close()
 ```
 ### B. Client End:(Bare-Minimum example)
+
+Then open another terminal on same system and execute following python code and see output:
+
 ```python
 # import libraries
 from vidgear.gears import NetGear
