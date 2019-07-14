@@ -106,7 +106,7 @@ while True:
 		break
 
 # safely close video stream
-stream.release()
+stream.stop()
 # safely close server
 writer.close()
 ```
@@ -149,12 +149,14 @@ cv2.destroyAllWindows()
 client.close()
 ```
 
+&nbsp; 
 
-## 2. Advanced Usage:
+## 2. Advanced Usage: (flexible parameter control)
+
 ## Usage with VidGear Classes:
 
 ### A. Server End:
-Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Serve by executing the command: '`hostname -I`' and replace it in the following code:**   
+Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Server by executing the command: '`hostname -I`' and replace it in the following code:**   
 
 ```python
 # import libraries
@@ -188,18 +190,98 @@ while True:
 		break
 
 # safely close video stream
+stream.stop()
+# safely close server
+writer.close()
+```
+### B. Client End:
+
+**Then open a terminal on the System-2(Client) and replace the IP address with Server's IP address and execute the following python code and see the output:**
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+options = {flag = '0', copy = False, track = False}
+#change following IP address '192.168.1.xxx' with yours
+client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
+
+# infinite loop
+while True:
+	# receive frames from network
+	frame = client.recv()
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+
+	# do something with frame here
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+# close output window
+cv2.destroyAllWindows()
+# safely close client
+client.close()
+```
+&nbsp; 
+
+## Usage with OpenCV Library:
+
+### A. Server End:
+Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Server by executing the command: '`hostname -I`' and replace it in the following code:**   
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+
+stream = cv2.VideoCapture('test.mp4') #Open any video stream
+
+options = {flag = '0', copy = False, track = False}
+#change following IP address '192.168.1.xxx' with yours
+server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		(grabbed, frame) = stream.read()
+		# read frames
+
+		# check if frame is not grabbed
+		if not grabbed:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
 stream.release()
 # safely close server
 writer.close()
 ```
 ### B. Client End:
 
-**Then open terminal on the System-2(Client) and replace IP address with Server's IP address and execute the following python code and see the output:**
+**Then open a terminal on the System-2(Client) and replace IP address with Server's IP address and execute the following python code and see the output:**
 
 ```python
 # import libraries
 from vidgear.gears import NetGear
-from vidgear.gears import WriteGear
 import cv2
 
 options = {flag = '0', copy = False, track = False}
@@ -233,176 +315,24 @@ cv2.destroyAllWindows()
 client.close()
 ```
 
-
-## Usage with OpenCV Library:
-
-### A. For Server End:
-```python
-# import libraries
-from vidgear.gears import NetGear
-import cv2
-
-stream = cv2.VideoCapture('/home/abhishek/r.mp4') #Open any video stream
-
-sender = NetGear(address = 'localhost', port = '5000', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define writer
-
-while True:
-	try: 
-		(grabbed, frame) = stream.read()
-		# read frames
-		# check if frame empty
-		if not grabbed:
-			#if True break the infinite loop
-			break
-		write = writer.send(frame)
-	except KeyboardInterrupt:
-		break
-stream.release()
-writer.close()
-
-stream = ScreenGear().start()
-
-# infinite loop
-while True:
-	
-	frame = stream.read()
-	# read frames
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
-	
-	cv2.imshow("Output Frame", frame)
-	# Show output window
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.stop()
-# safely close video stream.
-```
-
-### 2. ScreenGear with flexible parameter control:
-ScreenGear contains certain [parameter/attributes]() which allow us to directly control/set the input dimensions of screen and monitor to grab screen from etc. _Also special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported._ Here's an example:
-```python
-# import libraries
-from vidgear.gears import ScreenGear
-import cv2
-
-
-options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
-stream = ScreenGear(monitor=1, logging=True, **options).start() #Open Live Screencast on current monitor 
-
-# infinite loop
-while True:
-	
-	frame = stream.read()
-	# read frames
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-
-	# {do something with frame here}
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.stop()
-# safely close video stream
-``` 
-
-### 3. ScreenGear with VidGear's Writer Class:
-ScreenGear can be used with vidgear's writer class(i.e WriteGear) directly without any compatibility issues as follows:
-```python
-# import libraries
-from vidgear.gears import ScreenGear
-from vidgear.gears import WriteGear
-import cv2
-
-
-options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
-
-output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
-
-
-stream = ScreenGear(monitor=1, logging=True, **options).start() #Open Live Screencast on current monitor 
-
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
-
-# infinite loop
-while True:
-	
-	frame = stream.read()
-	# read frames
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-
-	# {do something with frame here}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-
-	# write a modified frame to writer
-        writer.write(gray) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.stop()
-# safely close video stream
-writer.close()
-# safely close writer
-``` 
-
-
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
-1. **`monitor`**(int): sets the Positions/Location of monitor where to grab frame from. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). It default value is `1` (*means current monitor will be used*).
+1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on mode it is working, 'localhost' for Send Mode and `*` for Receive Mode.
 
-2. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
+2. **port** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one sid of a connection between two devices on network. It is used determine to which process or application a message should be delivered. Its default value is `5555`.
 
-3. **`**options`**(dict): can be used to passed tweaked parameters to ScreenGear Class. This dict provides the flexibility to directly set the dimensions of the region to be cast of the given monitor(More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors)) and also supports various special parameter to tweak properties of ScreenGear Class itself. All these parameters can be passed using `**option` attribute as follows*:
-   ```python
-   options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
-   ```
-   * Currently supported valid parameters  for a given monitor(*default is 1*) are as follows: 
-     * **left:** the x-coordinate of the upper-left corner of the region
-     * **top:** the y-coordinate of the upper-left corner of the region
-     * **width:** the width of the region
-     * **height:** the height of the region
-     * :bulb: Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported.
+3. **protocol** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on network. It is used determine to which process or application a message should be delivered. Its default value is `5555`.
 
-4. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+4. **pattern** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are network oriented architectural pattern that describes the flow of communication between interconnecting systems.vidgear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. **The supported patterns are:**
+   * **`0` (zmq.PAIR)**: In this pattern, the communication is bidirectional. There is no specific state stored within the socket. There can only be one connected peer.The server listens on a certain port and a client connects to it.
+   * **`1` (zmq.REQ/zmq.REP)**: In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket zmq.REP will block on recv unless it has received a request. Its default value is `0`(_i.e zmq.PAIR_).
+
+5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore `recv()` function will only works when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only works when this flag is disabled(_i.e.`Send Mode`_). Its default value is False(_i.e. Send Mode is activated by default_).
+
+6. ****options** (_dict_): can be used to pass parameters to NetGear Class. This attribute provides the flexibility to manipulate ZeroMQ input parameters directly. **The supported attributes for `**option` dictionary are as follows:**
+      * 
+      *
+      *
+
+7. **logging** (boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
