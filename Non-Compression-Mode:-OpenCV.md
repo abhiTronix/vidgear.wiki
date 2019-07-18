@@ -1,13 +1,18 @@
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
 # Non-Compression Mode: Built upon OpenCV VideoWriter Class
 
-When [`compression_mode = False`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. This class also supports few parameters/properties available with OpenCV VideoWriter, but this mode lacks the ability to manipulate encoding parameters and other important features like video compression, audio encoding etc like one available with [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
+When [`compression_mode = False`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) in this mode. This class also supports parameters/properties supported OpenCV VideoWriter API, but this mode lacks the ability to control output quality and other important features like `lossless video compression, audio encoding, etc` which are available with [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
 
-**Warning: :warning:In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to this(Non-Compression) Mode.**
+**Warning: :warning:** *In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to this(Non-Compression) Mode.*
+
 
 &nbsp; 
 
 ## Output Parameters(Non-Compression-Mode Only):
-WriteGear provides us flexible control over its output, hence we can easily manipulate the properties (codecs, format, and size, etc.) of output video easily in Non-Compression Mode. To provide this functionality, `WriteGear` contains `output_param` dictionary attribute, in which the required [OpenCV VideoWriter Parameters](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) can be passed using this `**output_param` address, allows us to pass the keyworded variable length of arguments to WriteGear Class as follows:
+WriteGear provides us flexible control over its output, hence we can easily manipulate the properties (codecs, format, and size, etc.). To provide this functionality, WriteGear contains `**output_param` dictionary parameter, which accespts parameters supported by [OpenCV's VideoWriter API](https://docs.opencv.org/3.4.3/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) which can be passed as follows:
 
 #### 1. Usage:
    *For example, To use [`MJPG`](http://www.fourcc.org/mjpg/) as FOURCC within WriteGear, we can pass parameters as following to produce output video:*
@@ -15,15 +20,15 @@ WriteGear provides us flexible control over its output, hence we can easily mani
 ```python
 output_params = {"-fourcc":"MJPG", "-fps": 30} 
 ```
-and then pass this dictionary to WriteGear class as [this example](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#1-writegear-classnon-compression-mode-with-vidgear-classes).
+and then pass this dictionary to WriteGear as [this example](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#1-writegear-apinon-compression-mode-with-vidgear-gears).
 
 ----
 
 #### Important :warning:: 
 
-* **Read [FOURCC docs](http://www.fourcc.org/codecs.php) carefully, before passing any values to `output_param`, Otherwise wrong values may result in Error.**
+* *Read [FOURCC docs](http://www.fourcc.org/codecs.php) carefully, before passing any values to `output_param`, Otherwise wrong values may result in Error.*
 
-* **Furthermore, Remember not all the [FOURCC](http://www.fourcc.org/codecs.php) and extensions are supported by OpenCV VideoWriter Class. You’ll need to try different combinations of FourCC and file extensions. Furthermore, OpenCV does not return any helpful error messages regarding this problem, so it’s pretty much based on trial and error.**
+* *Furthermore, Remember not all the [FOURCC](http://www.fourcc.org/codecs.php) and extensions are supported by OpenCV VideoWriter Class. You’ll need to try different combinations of FourCC and file extensions. Furthermore, OpenCV does not return any helpful error messages regarding this problem, so it’s pretty much based on trial and error.*
 
 ----
 
@@ -41,8 +46,6 @@ and then pass this dictionary to WriteGear class as [this example](https://githu
      |`-color`|If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
 
      ***Note: `-height` and `-width` parameter are no longer supported and are automatically derived from the input data.*** 
-
-      
 
 &nbsp;
 
@@ -102,9 +105,8 @@ writer.close()
 
 ## Advanced Usage(Non-Compression Mode Only): :hammer_and_wrench: 
 
-
-### 1. WriteGear Class(Non-Compression Mode) with VidGear Classes: 
-WriteGear can be used in conjunction with any of Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) classes(Gears) without any problems. The complete example with `compression_mode = False` is as follows:
+### 1. WriteGear API(Non-Compression Mode) with VidGear Gears: 
+WriteGear can be used in conjunction with any of Video Capture Gears(APIs) without any problems. The complete example with `compression_mode = False` is as follows:
 
 ```python
 # import libraries
@@ -157,6 +159,8 @@ stream.stop()
 writer.close()
 # safely close writer
 ```
+&nbsp; 
+
 ### 2. WriteGear Class(Non-Compression Mode) with OpenCV directly: 
 You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = False` is as follows:
 
