@@ -1,7 +1,6 @@
 <h1 align="center">
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
-----
 
 ## Why is VidGear a thing?
 
