@@ -1,3 +1,7 @@
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
 # Threaded Queue Mode 
 
 **Threaded Queue Mode is provided exclusively for vidgear's VideoCapture Classes(_used with `CamGear`, `ScreenGear` and `VideoGear` common class too_) for high performance, synchronized and error-free frame handling.** This Mode is enabled by default for any input video stream - including Network Streams (_except any Live Hardware Camera Feed/devices_).
