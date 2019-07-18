@@ -10,7 +10,7 @@
 * [**NetGear**](https://github.com/abhiTronix/vidgear/wiki/NetGear)
 
 ### Auxiliary Class: 
-* [**Stabilizer**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
+* [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
 
 ### Advanced Topics
