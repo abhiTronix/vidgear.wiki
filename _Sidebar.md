@@ -13,7 +13,7 @@
 * [**Stabilizer**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
 
-### Advanced Topics <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+### Advanced Topics
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
 * [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
