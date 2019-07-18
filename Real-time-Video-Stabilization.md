@@ -106,22 +106,18 @@ stream.release()
 ```
 &nbsp;
 
-### 3. Using Stabilizer Class with VidGear Multi-Threaded Classes:
-You can also easily use the [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) with Vidgear's various Multi-Threaded Classes without any extra effort as follows: 
+### 3. Using Stabilizer Class with VidGear Multi-Threaded Gears:
+You can also easily use the [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) with Vidgear's various Gears without any extra effort as follows: 
 
 ```python
 # import libraries
-from vidgear.gears import CamGear
+from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
-from vidgear.gears.stabilizer import Stabilizer
-
 import cv2
 
-stream = CamGear(source='test.mp4').start() # To open any valid video stream 
+stream = VideoGear(source='test.mp4', stabilize = True).start() # To open any valid video stream 
 
 writer = WriteGear(output_filename = 'Output.mp4') #Define writer
-
-stab = Stabilizer() #initiate stabilizer object
 
 # infinite loop
 while True:
@@ -133,14 +129,6 @@ while True:
 	if frame is None:
 		#if True break the infinite loop
 		break
-
-        #send current frame to stabilizer for processing
-	stabilized_frame = stab.stabilize(frame)
-		
-	#hack for stabilizer which is still initializing
-	if stabilized_frame is None:
-		#wait till initialization is not completed
-		continue 
 	
 	# do something with stabilized frame here
 
@@ -165,6 +153,6 @@ writer.close()
 # safely close writer
 ```
 
-&nbsp;
+
 
 
