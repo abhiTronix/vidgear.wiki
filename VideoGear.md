@@ -5,9 +5,9 @@
 ## VideoGear API
 VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear)) and [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear) APIs separated by a special flag. Thereby, _this API holds the exclusive power for any incoming VideoStream from any source, whether it is live or not, to stabilize it directly with minimum latency and memory requirements._
 
-### Notes: :bulb:  
+### Tip: :bulb:  
 
-* **It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!**
+* *It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!*
 
 &nbsp; 
 
