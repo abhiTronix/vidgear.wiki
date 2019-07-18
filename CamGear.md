@@ -2,7 +2,7 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-## CamGear API 
+# CamGear API 
 
 CamGear supports a diverse range of video streams which can handle/control video stream almost any IP/USB Cameras, multimedia video file format, network stream URL such as `http(s), rtp, rstp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and YouTube video/livestreams URLs. CamGear provides a flexible, high-level multi-threaded wrapper around `OpenCV's` [VideoCapture API](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) with access almost all of its available [parameters](Supported-CamGear-Input-Parameters) and also employs `pafy's` APIs for [YouTube streaming](#2-camgear-api-with-live-youtube-piplineing-using-video-url). Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
 &nbsp; 
@@ -16,7 +16,7 @@ CamGear supports a diverse range of video streams which can handle/control video
 
 ## Importing:
 
-You can import this class as follows:
+You can import CamGear as follows:
 ```python
 from vidgear.gears import CamGear
 ```
