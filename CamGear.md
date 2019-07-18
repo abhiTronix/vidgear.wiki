@@ -4,7 +4,7 @@
 
 ## CamGear API 
 
-CamGear supports a diverse range of video streams which can handle/control video stream almost any IP/USB Cameras, multimedia video file format, network stream URL such as `http(s), rtp, rstp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and YouTube video/livestreams URLs. CamGear provides a flexible, high-level multi-threaded wrapper around `OpenCV's` [VideoCapture class](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) with access almost all of its available [parameters](Supported-CamGear-Input-Parameters) and also employs `pafy's` APIs for [YouTube streaming](CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url). Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
+CamGear supports a diverse range of video streams which can handle/control video stream almost any IP/USB Cameras, multimedia video file format, network stream URL such as `http(s), rtp, rstp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and YouTube video/livestreams URLs. CamGear provides a flexible, high-level multi-threaded wrapper around `OpenCV's` [VideoCapture API](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d) with access almost all of its available [parameters](Supported-CamGear-Input-Parameters) and also employs `pafy's` APIs for [YouTube streaming](#2-camgear-api-with-live-youtube-piplineing-using-video-url). Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
 &nbsp; 
 
 #### Tips: :bulb:  
@@ -36,7 +36,7 @@ from vidgear.gears import CamGear
 
 ### 1. CamGear API with Variable Properties:
 
-CamGear API supports various tweak [parameters and attributes](#attributes) available within OpenCV's [`VideoCapture class properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
+CamGear API supports various tweak [parameters and attributes](#attributes) available within OpenCV's [`VideoCapture API properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 ```python
 # import libraries
 from vidgear.gears import CamGear
@@ -77,7 +77,7 @@ stream.stop()
 
 &nbsp; 
 
-### 2. Camgear Class with Live Youtube Piplineing using Video URL:
+### 2. Camgear API with Live Youtube Piplineing using Video URL:
 
 CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](#parameters-and-attributes-wrench) parameter and enjoy direct YouTube Video Pipelining. Here's how you simply do it:
 
@@ -135,14 +135,14 @@ stream.stop()
      ```python
      stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True).start()
      ```
-     ***:eyes: See example code [above](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#2-camgear-class-with-live-youtube-piplineing-using-video-url)***
+     ***:eyes: See example code [above](#2-camgear-api-with-live-youtube-piplineing-using-video-url)***
 
   * **Network_Stream_Address(*string*):** _Valid incoming stream IP address. For e.g `'rtsp://192.168.31.163:554/'`as follows:_
      ```python
       stream = CamGear(source='rtsp://192.168.31.163:554/').start()
      ```
 
-  *  **GStreamer Support:** _CamGear Class also supports GStreamer Pipeline. Note ***that needs your OpenCV to have been built with GStreamer support***, you can check this with `print(cv2.getBuildInformation())` python command and check output if contains something similar as follows:_
+  *  **GStreamer Support:** _CamGear API also supports GStreamer Pipeline. Note ***that needs your OpenCV to have been built with GStreamer support***, you can check this with `print(cv2.getBuildInformation())` python command and check output if contains something similar as follows:_
 
        ```bash
      	 Video I/O:
@@ -158,7 +158,7 @@ stream.stop()
        ```python
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
-**2. `y_tube`**(_boolean_): enables YouTube Mode, i.e If enabled class will interpret the given source string as YouTube URL. Its default value is `False`.
+**2. `y_tube`**(_boolean_): enables YouTube Mode, i.e If enabled API will interpret the given source string as YouTube URL. Its default value is `False`.
 
 **3. `colorspace`**(_string_): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
@@ -166,7 +166,7 @@ stream.stop()
 
    :bulb: <a align="center"><b>All supported backends are listed [here](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d)</b></a>
 
-**5. `**options`**(_dict_)provides the ability to tweak properties supported by [OpenCV's VideoCapture Class properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear class using this dict as follows*:
+**5. `**options`**(_dict_)provides the ability to tweak properties supported by [OpenCV's VideoCapture API properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear API using this dict as follows*:
    ```python
      options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
