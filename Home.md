@@ -22,22 +22,22 @@ VidGear is built with multi-threaded **Gears** each with some unique function/me
 
 **A. VideoCapture Gears:**
 
-  * [**CamGear:**](#camgear) _Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL._
-  * [**PiGear:**](#pigear) _Targets various Raspberry Pi Camera Modules._
-  * [**ScreenGear:**](#screengear) _Enables ultra-fast Screen Casting._    
-  * [**VideoGear:**](#videogear) _A common API with Video Stabilizer wrapper._  
+  * [**CamGear:**](camgear) _Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL._
+  * [**PiGear:**](pigear) _Targets various Raspberry Pi Camera Modules._
+  * [**ScreenGear:**](screengear) _Enables ultra-fast Screen Casting._    
+  * [**VideoGear:**](videogear) _A common API with Video Stabilizer wrapper._  
 
 **B. VideoWriter Gear:**
 
-  * [**WriteGear:**](#writegear) _Handles easy Lossless Video Encoding and Compression._
+  * [**WriteGear:**](writegear) _Handles easy Lossless Video Encoding and Compression._
 
 **C. Network Gear:**
 
-  * [**NetGear:**](#netgear) _Targets synchronous video frames transferring between interconnecting systems over the network._
+  * [**NetGear:**](netgear) _Targets synchronous video frames transferring between interconnecting systems over the network._
 
 &nbsp;
 
 ## Need Help?
-* [Reporting Issue](#reporting-issue)
+* [Reporting Issue](reporting-issue)
 
 
