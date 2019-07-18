@@ -13,7 +13,7 @@ VideoGear API provides a special internal wrapper around VidGear's exclusive [**
 
 ## Importing:
 
-You can import this class as follows:
+You can import this API as follows:
 ```python
 from vidgear.gears import VideoGear
 ```
@@ -23,7 +23,7 @@ from vidgear.gears import VideoGear
 ## Usage: :hammer: 
 
 ### 1. Basic Usage:
-VideoGear Class contains [`enablePiCamera`](#attributes-and-parameters) flag that separates access to both VideoCapturing classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of this class are based on the class being accessed currently**_. Those parameters for PiGear API is discussed [here](PiGear#attributes-and-parameters) and CamGear API [here](CamGear#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
+VideoGear contains [`enablePiCamera`](#attributes-and-parameters) flag that separates access to both VideoCapturing classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of VideoGear are based on the API being accessed currently**_. Those parameters for PiGear API is discussed [here](PiGear#attributes-and-parameters) and CamGear API [here](CamGear#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
 ```python
 # import libraries
 from vidgear.gears import VideoGear
@@ -128,7 +128,7 @@ stream_stab.stop()
 
 * **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](PiGear) or [CamGear](CamGear) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`.
 
-* ***Plus any of parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which class is currently being accessed by the user.***
+* ***Plus any of parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user.***
 
 * ### Video Stabilizer specific flags:
 
