@@ -1,3 +1,7 @@
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
 # Compression Mode: Built upon FFmpeg
 
 When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) is set(*its default value is also `True`*), WriteGear utilizes various [**FFmpeg's**](https://ffmpeg.org/) tools that allow us to do almost anything you can imagine with multimedia files and with FFmpeg itself. For example, this mode can be used to reduce the output to a smaller size, without sacrificing the video quality, encoding audio and video together, etc. Furthermore, WriteGear allows us to exploit almost all available parameters(_`framerate, bitrate, codecs, format, and size, etc.`_) supported by FFmpeg, effortlessly and flexibly and while doing that it robustly handles errors/warnings all along very quietly.
