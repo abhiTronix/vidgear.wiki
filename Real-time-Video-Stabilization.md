@@ -116,7 +116,6 @@ from vidgear.gears import WriteGear
 import cv2
 
 stream = VideoGear(source='test.mp4', stabilize = True).start() # To open any valid video stream 
-
 writer = WriteGear(output_filename = 'Output.mp4') #Define writer
 
 # infinite loop
