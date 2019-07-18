@@ -2,7 +2,7 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-## VideoGear API
+# VideoGear API
 VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear)) and [PiGear](PiGear) APIs separated by a special flag. Thereby, _this API holds the exclusive power for any incoming VideoStream from any source, whether it is live or not, to stabilize it directly with minimum latency and memory requirements._
 
 ### Tip: :bulb:  
@@ -13,7 +13,7 @@ VideoGear API provides a special internal wrapper around VidGear's exclusive [**
 
 ## Importing:
 
-You can import this API as follows:
+You can import VideoGear as follows:
 ```python
 from vidgear.gears import VideoGear
 ```
