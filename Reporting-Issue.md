@@ -1,0 +1,15 @@
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
+## First Steps
+
+  * Search to see if the issue has already been reported. You may find information that may help to resolve the issue.
+  * Read [Contributing.md](https://github.com/abhiTronix/vidgear/blob/development/contributing.md).
+  
+## Report the Issue
+
+  * When reporting an issue, please follow the [Issue Template]().
+  * Attach Images/screenshots if you have one.
+
+Report your issue now [here](https://github.com/abhiTronix/vidgear/issues/new)
