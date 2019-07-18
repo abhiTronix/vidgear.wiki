@@ -15,7 +15,7 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 ---
 
-### :warning: Important:
+### Important:
 
 * **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
 * :warning: **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!** :warning:
