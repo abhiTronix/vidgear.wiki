@@ -39,7 +39,7 @@ from vidgear.gears import WriteGear
 2. **`close(self)`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
 
    ----
-   :warning: **Precaution:** ***Heavy resolution multimedia files take time to render which can last up to _~.1-to-3 secs_, Kindly wait till the function exit itself and DO NOT try to kill the process instead.***
+   :warning: **Precaution:** *Heavy resolution multimedia files take time to render which can last up to _~.1-to-3 secs_, Kindly wait till the function exit itself and **DO NOT** try to kill the process instead.*
 
    ----
 
