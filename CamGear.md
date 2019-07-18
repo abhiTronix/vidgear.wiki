@@ -168,7 +168,7 @@ stream.stop()
 
 **5. `**options`**(dict): providesthe ablitity to tweak properties supported by [OpenCV's VideoCapture Class properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear class using this dict as follows*:
    ```python
-   options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
+     options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
    :bulb: **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).**
 
