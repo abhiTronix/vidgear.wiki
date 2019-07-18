@@ -28,7 +28,7 @@ WriteGear is undoubtedly the most powerful Video Processing Gear of them all. It
 
 ## Importing:
 
-You can import this class as follows:
+You can import WriteGear as follows:
 ```python
 from vidgear.gears import WriteGear
 ```
