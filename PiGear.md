@@ -12,7 +12,7 @@ PiGear is similar to CamGear but made to support various Raspberry Pi Camera Mod
 &nbsp;
  
 ## Importing:
-You can import this class as follows:
+You can import PiGear as follows:
 ```python
 from vidgear.gears import PiGear
 ```
