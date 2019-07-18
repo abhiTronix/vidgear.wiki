@@ -20,6 +20,3 @@
 * [**Working with Audio in WriteGear**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
 * [**Supported CamGear Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
-
-### Contribute :bulb: <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-* [**VidGear v0.1.5: Suggest new features or devices**](https://github.com/abhiTronix/vidgear/pull/17#issue-282295517)
