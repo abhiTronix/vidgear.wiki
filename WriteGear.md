@@ -76,7 +76,7 @@ from vidgear.gears import WriteGear
 
    ---
 
-**4. `**output_params`**(_dict_): This parameter provides the flexibility to manipulate almost all parameters/properties which are supported by [FFmpeg(in Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only) / [OpenCV's VideoWriter(in Non-Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-encoders-and-parameters). In addition to these parameters, other [special parameters](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear API's internal properties are also supported. 
+**4. `**output_params`**(_dict_): This parameter provides the flexibility to manipulate almost all parameters/properties which are supported by [FFmpeg(in Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only) / [OpenCV's VideoWriter(in Non-Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-encoders-and-parameters) whichever being accessed. In addition to these parameters, other [special parameters](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear API's internal properties are also supported. 
 
    :eye_speech_bubble:  **All supported parameters details and their usage is depicted in the following links:**
 
