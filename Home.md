@@ -38,6 +38,6 @@ VidGear is built with multi-threaded **Gears** each with some unique function/me
 &nbsp;
 
 ## Need Help?
-* [Reporting Issue](#Reporting Issue)
+* [Reporting Issue](#reporting-issue)
 
 
