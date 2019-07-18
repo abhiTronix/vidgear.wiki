@@ -324,7 +324,7 @@ client.close()
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
-1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on the mode it is working, 'localhost' for Send Mode and `*` for Receive Mode.
+1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on the mode it is working, `localhost` for Send Mode and `*` for Receive Mode.
 
 2. **port** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one sid of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. Its default value is `5555`.
 
@@ -332,7 +332,7 @@ client.close()
 
 4. **pattern** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are the network-oriented architectural pattern that describes the flow of communication between interconnecting systems. NetGear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. Its default value is `0`(_i.e `zmq.PAIR`_). **The supported patterns are:**
    * **`0` (zmq.PAIR)**: In this pattern, the communication is bidirectional. There is no specific state stored within the socket. There can only be one connected peer. The server listens on a certain port and a client connects to it.
-   * **`1` (zmq.REQ/zmq.REP)**: In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket `zmq.REP` will block on recv unless it has received a request. 
+   * **`1` (zmq.REQ/zmq.REP)**: In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket `zmq.REP` will block on recv() unless it has received a request. 
 
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
