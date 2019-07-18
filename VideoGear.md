@@ -1,13 +1,13 @@
-# VideoGear :gear: 
-This a common class to access any of the `vidgear` primary VideoCapturing classes(i.e. [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) and [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class)), separated by **`enablePiCamera`** flag. This Class accepts different attributes and parameters based on the class that is being accessed currently. 
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
 
-Furthermore, this class now provides a complete wrapper around vidGear's [**Real-Time video Stabilizer**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) class that henceforth enables awesome multi-threaded stabilization for any video stream with just a single line. <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+## VideoGear API
+VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear)) and [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear) APIs separated by a special flag. Thereby, _this API holds the exclusive power for any incoming VideoStream from any source, whether it is live or not, to stabilize it directly with minimum latency and memory requirements._
 
 ### Notes: :bulb:  
 
 * **It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!**
-* **Use `framerate` class variable to retrieve framerate of input video stream.**
-
 
 &nbsp; 
 
@@ -64,15 +64,71 @@ stream.stop()
 &nbsp; 
 
 ### 2. Using Real-Time Video Stabilizer: <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-**You can find complete example and other related information for VideoGear usage with Stabilization Mode in this dedicated [Wiki](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-videogear-class-with-stabilization-activated-recommended)** 
+
+**Below is a snapshot of a VideoGear Stabilizer in action:**
+
+<p align="center">
+  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/stabilizer.gif" alt="VideoGear Stabilizer in action!" />
+  <br>
+  <sub><i>Original Video Courtesy<a href="http://liushuaicheng.org/SIGGRAPH2013/database.html" title="opensourced video samples database">@SIGGRAPH2013</a></i></sub>
+</p>
+
+
+Code to generate above VideoGear API Stabilized Video **(_See more detailed usage examples [here](Real-time-Video-Stabilization#usage)_)** : 
+
+```python
+# import libraries
+from vidgear.gears import VideoGear
+import numpy as np
+import cv2
+
+stream_stab = VideoGear(source='test.mp4', stabilize = True).start() # To open any valid video stream with `stabilize` flag set to True.
+stream_org = VideoGear(source='test.mp4').start() # open same stream without stabilization for comparison
+
+# infinite loop
+while True:
+  
+  frame_stab = stream_stab.read()
+  # read stabilized frames
+
+  # check if frame is None
+  if frame_stab is None:
+    #if True break the infinite loop
+    break
+  
+  #read original frame
+  frame_org = stream_org.read()
+
+  #concatenate both frames
+  output_frame = np.concatenate((frame_org, frame_stab), axis=1)
+
+  #put text
+  cv2.putText(output_frame, "Before", (10, output_frame.shape[0] - 10),cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255,0), 2)
+  cv2.putText(output_frame, "After", (output_frame.shape[1]//2+10, frame.shape[0] - 10),cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255,0), 2)
+  
+  cv2.imshow("Stabilized Frame", output_frame)
+  # Show output window
+
+  key = cv2.waitKey(1) & 0xFF
+  # check for 'q' key-press
+  if key == ord("q"):
+    #if 'q' key-pressed break out
+    break
+
+cv2.destroyAllWindows()
+# close output window
+stream_org.stop()
+stream_stab.stop()
+# safely close video streams.
+```
 
 &nbsp; 
 
 ## Attributes and Parameters: :wrench: 
 
-* **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) or [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) class respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` class will be accessed and if `False`, the `camGear` Class will be accessed._ Its default value is `False`.
+* **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class) or [CamGear](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`.
 
-* ***Plus any of parameters available with [PiGear Class](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and [CamGear Class](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) based on which class is currently being accessed by the user.***
+* ***Plus any of parameters available with [PiGear API](https://github.com/abhiTronix/vidgear/wiki/PiGear-Class#attributes-and-parameters) and [CamGear API](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#attributes) based on which class is currently being accessed by the user.***
 
 * ### Video Stabilizer specific flags:
 
