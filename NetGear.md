@@ -1,20 +1,26 @@
-# NetGear :gear: 
-This class enables real-time synchronous video frames transferring between interconnecting systems over the network in vidgear by implementing a high-level wrapper around [**PyZmQ**](https://github.com/zeromq/pyzmq) that contains python bindings for [**ZeroMQ**](http://zeromq.org/) - a high-performance asynchronous broker-less messaging library, aimed at use in distributed or concurrent applications.
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
+# NetGear API 
+
+NetGear is exclusively designed to transfer video frames synchronously between interconnecting systems over the network in real-time. This is achieved by implementing a high-level wrapper around [PyZmQ](https://github.com/zeromq/pyzmq) python library that contains python bindings for [ZeroMQ](http://zeromq.org/) - a high-performance asynchronous distributed messaging library that aim to be used in distributed or concurrent applications.  It provides a message queue, but unlike message-oriented middleware, a ZeroMQ system can run without a dedicated message broker. Furthermore, NetGear currently supports two ZeroMQ messaging patterns: i.e `zmq.PAIR` and `zmq.REQ and zmq.REP`.
+
 &nbsp; 
 
 ### Modes:
-**NetGear class have two mode of operations:**
-1) **Server End a.k.a `Send Mode`** which uses `send()` function to send data to the client(s).
-2) **Client End a.k.a `Receive Mode`** which uses `recv()` function to receive data sent by server.
+**NetGear API has two modes of operations:**
+  * **Send Mode:**(a.k.a Server configuration) which employs `send()` function to send frames to the client(s). You can use this function to send messages to client(s) too.
+  * **Receive Mode:**(a.k.a Client configuration) which employs `recv()` function to receive frames sent by server. Client send back confirmation when frame is received successfully.
 
-only one of the given modes/functions can be activated at initialization of Netgear class by using the `receive_mode` boolean parameter.
+out of which only one of the given modes/functions can be activated at initialization of Netgear API by using the `receive_mode` boolean parameter.
 
 &nbsp; 
 
 ---
 ### Important: :warning:  
 
-* **Remember: This feature/Class as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
+* **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
 
 * **When compiling pyzmq (e.g. installing with pip on Linux), it is generally recommended that zeromq be installed separately, via homebrew, apt, yum, etc:**
   ```shell
@@ -29,7 +35,7 @@ only one of the given modes/functions can be activated at initialization of Netg
 
 * **Settings/parameter at Server end must exactly match with Settings/parameters at Client(s) end(except `receive_mode` boolean parameter) and vice-versa, otherwise it may result in multiple errors or no output.**
 
-* **Only one of NetGear mode can be activated during Class Initialization. Thereby only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in another non-valid mode (_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
+* **Only one of NetGear mode can be activated during NetGear Initialization. Thereby only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in another non-valid mode (_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
 ---
 
 &nbsp; 
@@ -50,7 +56,7 @@ only one of the given modes/functions can be activated at initialization of Netg
 
 ## Importing:
 
-You can easily import this class into your python project as follows:
+You can easily import NetGear as follows:
 ```python
 from vidgear.gears import NetGear
 ```
@@ -153,7 +159,7 @@ client.close()
 
 ## 2. Advanced Usage: (flexible parameter control)
 
-## Usage with VidGear Classes:
+## Usage with other VidGear Gears:
 
 ### A. Server End:
 Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Server by executing the command: '`hostname -I`' and replace it in the following code:**   
@@ -318,23 +324,23 @@ client.close()
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
-1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on mode it is working, 'localhost' for Send Mode and `*` for Receive Mode.
+1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on the mode it is working, 'localhost' for Send Mode and `*` for Receive Mode.
 
-2. **port** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one sid of a connection between two devices on network. It is used determine to which process or application a message should be delivered. Its default value is `5555`.
+2. **port** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one sid of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. Its default value is `5555`.
 
 3. **protocol** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp', 'upd', 'pgm', 'inproc', 'ipc'`.** Its default value is `'tcp'`.
 
-4. **pattern** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are network oriented architectural pattern that describes the flow of communication between interconnecting systems.vidgear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. Its default value is `0`(_i.e `zmq.PAIR`_). **The supported patterns are:**
+4. **pattern** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are the network-oriented architectural pattern that describes the flow of communication between interconnecting systems. NetGear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. Its default value is `0`(_i.e `zmq.PAIR`_). **The supported patterns are:**
    * **`0` (zmq.PAIR)**: In this pattern, the communication is bidirectional. There is no specific state stored within the socket. There can only be one connected peer. The server listens on a certain port and a client connects to it.
    * **`1` (zmq.REQ/zmq.REP)**: In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket `zmq.REP` will block on recv unless it has received a request. 
 
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
-6. ****options** (_dict_): can be used to pass parameters to NetGear Class. This attribute provides the flexibility to manipulate ZeroMQ input parameters directly. **The supported attributes for `**option` dictionary are as follows:**
+6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters directly. **The supported attributes for `**option` dictionary are as follows:**
       * **flag(_string_):** 0 or NOBLOCK.
       * **copy(_bool_):** Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
       * **track(_bool_):** Should the message be tracked for notification that ZMQ has finished with it? (ignored if copy=True)
 
      **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
-7. **logging** (boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+7. **logging** (_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
