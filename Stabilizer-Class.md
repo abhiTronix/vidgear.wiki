@@ -1,6 +1,10 @@
-# Stabilizer 
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
 
-This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational power requirement. The basic idea behind it is to tracks and save the salient feature array for given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for error-free, ultrafast frame handling and it is enabled by default.
+# Stabilizer Class API
+
+This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational power requirement. The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for error-free, ultrafast frame handling and it is enabled by default.
 
 ### Features :
 - Real-time stabilization with low latency and no extra resources.
@@ -13,7 +17,7 @@ This is an auxiliary class that enables Real-time Video Stabilization for `vidge
 #### Notes: :bulb:  
 
 * **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
-* **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!**
+* :warning: **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!** :warning:
 ---
 
 &nbsp; 
@@ -49,8 +53,7 @@ cd
 
 ## Attributes and Parameters: :wrench: 
 
-
-- **smoothing_radius (int) :** to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. Its default value is `25`.
-- **border_size (int) :** to alter output border cropping. It's will crop the border to reduce the black borders from stabilization being too noticeable. Larger its value more will be cropping. Its default value is `0` (i.e. no cropping).			
-- **border_type (string) :** to change the border mode. Valid border types are `'black', 'reflect', 'reflect_101', 'replicate'` and `'wrap'`. Its default value is `'black'`
-logging: set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
+- **smoothing_radius:**(_int_) to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. Its default value is `25`.
+- **border_size:** (_int_) to alter output border cropping. It's will crop the border to reduce the black borders from stabilization being too noticeable. Larger its value more will be cropping. Its default value is `0` (i.e. no cropping).			
+- **border_type:**(_string_) to change the border mode. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`. Its default value is `'black'`
+- **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
