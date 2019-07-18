@@ -1,13 +1,13 @@
 # Compression Mode: Built upon FFmpeg
 
-When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear-Class#parameters-and-attributes-wrench) is set(*its default value is also `True`*), WriteGear utilizes various [**FFmpeg's**](https://ffmpeg.org/) tools that allow us to do almost anything you can imagine with multimedia files and with FFmpeg itself. For example, this class can be used to reduce the output to a smaller size, without sacrificing the video quality, encoding audio and video together, etc. Furthermore, WriteGear allows us to exploit almost all available parameters(_`framerate, bitrate, codecs, format, and size, etc.`_) supported by FFmpeg, effortlessly and flexibly and while doing that it robustly handles errors/warnings all along very quietly.
+When [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) is set(*its default value is also `True`*), WriteGear utilizes various [**FFmpeg's**](https://ffmpeg.org/) tools that allow us to do almost anything you can imagine with multimedia files and with FFmpeg itself. For example, this mode can be used to reduce the output to a smaller size, without sacrificing the video quality, encoding audio and video together, etc. Furthermore, WriteGear allows us to exploit almost all available parameters(_`framerate, bitrate, codecs, format, and size, etc.`_) supported by FFmpeg, effortlessly and flexibly and while doing that it robustly handles errors/warnings all along very quietly.
 
 &nbsp; 
 
 ## FFmpeg Installation:
 * *WriteGear must requires FFmpeg installation for Compression capabilities.* ***Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.***
 
-* **Warning: :warning:** In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).
+* **Warning: :warning:** In case WriteGear fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).
 
 &nbsp; 
 
@@ -20,7 +20,7 @@ WriteGear allows us to exploit almost all available parameters(_`framerate, bitr
   ```python
    output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast", "tune": "zerolatency"} 
   ```
-  and then pass this dictionary to WriteGear class as [**this example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-writegear-classcompression-mode-with-vidgear-classes)
+  and then pass this dictionary to WriteGear as [**this example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-writegear-apicompression-mode-with-vidgear-gears)
 
 ----
 
@@ -37,7 +37,7 @@ WriteGear allows us to exploit almost all available parameters(_`framerate, bitr
      ``` 
   2. **Parameters:**  These are of two types:
       * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
-      * **Special WriteGear parameters:** These are special parameters that `WriteGear` Class provides to manipulate its inbuilt properties:
+      * **Special WriteGear parameters:** These are special parameters to manipulate WriteGear's internal properties:
           * **`-ffmpeg_download_path`**: provide this parameter in `output_params`, in order to set a custom directory for downloaded FFmpeg Static Binaries(_in Windows Only_). Otherwise, binaries will autosave to the default Temporary directory(i.e C:/User/temp). 
           For example: 
             ```python
@@ -152,9 +152,9 @@ writer.close()
 &nbsp; 
 
 ### 3. WriteGear(Compression Mode) control FrameRate: 
-The `WriteGear` class contains [`-input_framerate`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) **Special WriteGear parameter** which allow us to control/set contstant framerate of output video. Here's an example:
+The WriteGear contains [`-input_framerate`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) **Special WriteGear parameter** which allow us to control/set contstant framerate of output video. Here's an example:
 
-*In this code, we will [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/CamGear-Class#notes-bulb) from `VideoGear` class and set it as `-input_framerate` parameter on `WriteGear` class*
+*In this code, we will [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/CamGear#notes-bulb) from VideoGear  and set it as `-input_framerate` parameter on WriteGear*
 
 ```python
 from vidgear.gears import VideoGear
@@ -206,7 +206,7 @@ writer.close()
 
 ---
 ### Important Note: :warning: 
-* **In Compression Mode, you can speed up the execution time of WriteGear class by disabling logging (`logging = False`) and tweaking output FFmpeg parameters(i.e. `output_params`). For e.g Using `'-preset: ultrafast' in output_params in case of 'libx264'` encoder. Look at [FFmpeg docs.](https://ffmpeg.org/documentation.html) for such HACKS!**
+* **In Compression Mode, you can speed up the execution time of WriteGear by disabling logging (`logging = False`) and tweaking output FFmpeg parameters(i.e. `output_params`). For e.g Using `'-preset: ultrafast' in output_params in case of 'libx264'` encoder. Look at [FFmpeg docs.](https://ffmpeg.org/documentation.html) for such HACKS!**
 
 * **Always use `writer.close()` at the end of the main code. NEVER USE IT INBETWEEN CODE to avoid undesired behavior.**
 ---
@@ -216,8 +216,8 @@ writer.close()
 ## Advanced Usage(Compression-Mode Only): :hammer_and_wrench: 
 
 
-### 1. WriteGear Class(Compression Mode) with VidGear Classes: 
-WriteGear can be used in conjunction with any of Video Capture Gears(like `CamGear`, `PiGear`, `VideoGear`) classes(Gears) without any problems. The complete example with `compression_mode = True` is as follows:
+### 1. WriteGear API(Compression Mode) with VidGear Gears: 
+WriteGear can be used in conjunction with any of Video Capture Gears(API's) without any problems. The complete example with `compression_mode = True` is as follows:
 
 ```python
 # import libraries
@@ -272,7 +272,7 @@ writer.close()
 ```
 &nbsp; 
 
-### 2. WriteGear Class(Compression Mode) with OpenCV directly: 
+### 2. WriteGear API(Compression Mode) with OpenCV directly: 
 You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = True` is as follows:
 
 ```python
