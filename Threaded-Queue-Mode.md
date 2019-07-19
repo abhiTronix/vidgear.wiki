@@ -20,7 +20,7 @@ Threaded Queue Mode is designed exclusively for some VidGear APIs(_i.e CamGear, 
 ### Important:
 
 * *Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!*
-* :warning: *[Direct Colorspace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation) may result in delayed results, only when this mode is activated* :warning: 
+* :warning: *[**Direct Colorspace conversion**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation/_edit#b-by-using-direct-colorspace-conversion) may result in delayed results, only when this mode is activated* :warning: 
 *  *This mode **CANNOT** be applied to Live Hardware Camera Feed/Devices.*
 
 ---
