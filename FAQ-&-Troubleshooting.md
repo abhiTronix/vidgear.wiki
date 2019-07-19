@@ -6,7 +6,7 @@ Frequently Asked Questions:
 
 0. [What is VidGear?](#0-what-is-vidgear)
 1. [Gears, What are these?](#1-gears-what-are-these)
-2. ["VidGear is ultrafast". How does that works?](#2-vidgear-is-ultrafast-how-does-that-work)
+2. ["VidGear is ultrafast". But How?](#2-vidgear-is-ultrafast-but-how)
 3. [How to synchronize between two cameras?](#3-how-to-synchronize-between-two-cameras)
 4. [How to set webcam resolution?](#4-how-to-set-webcam-resolution)
 5. [How to add live audio to WriteGear?](#5-how-to-add-live-audio-to-writegear)
@@ -32,7 +32,7 @@ Frequently Asked Questions:
 **Answer:** See [What is VidGear?](https://github.com/abhiTronix/vidgear/wiki#what-is-vidgear)
 ### 1. Gears, What are these?
 **Answer:** See [Gears, What are these?](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
-### 2. "VidGear is ultrafast". How does that work?
+### 2. "VidGear is ultrafast". But How?
 **Answer:** 
 > VidGear is ultrafast
 
