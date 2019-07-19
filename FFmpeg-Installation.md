@@ -6,7 +6,7 @@
 
    ---
 
-   **Warning: :warning:** *If binaries were not found at the manually specified path, `WriteGear` class will disable the Compression Mode!*
+   **Warning: :warning:** *If FFmpeg binaries were not found, `WriteGear` class will disable the Compression Mode!*
 
    ---
 
