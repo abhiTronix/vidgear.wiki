@@ -85,20 +85,20 @@ If still it doesn't work for you then [report an issue](https://github.com/abhiT
 
 **MacOS(OSX)** is not tested yet, and therefore may not work. 
 
-_If you've decent knowledge about python language or you're a python developer by profession and also have knowlege of working with macOS machines, Kindly contribute to VidGear. You can go through our [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/development/contributing.md) before opening pull request._
+_If you've decent knowledge about python language or you're a python developer by profession and also have knowlege of working with macOS machines, Kindly contribute to VidGear. You can go through our [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md) before opening pull request._
 
 ### 14. What python version supported by VidGear?
-**Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/development/README.md#supported-python-legacies)
+**Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/testing/README.md#supported-python-legacies)
 ### 15. Why VidGear APIs not working for me?
-**Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/development/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/development/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
+**Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/testing/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/testing/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
 If still, it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
 
 ### 16. How to contribute to VidGear?
-**Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/development/contributing.md)
+**Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)
 ### 17. How do I report an issue?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
 ### 18. How to install VidGear Python Library?
-**Answer** See [here in readme.md](https://github.com/abhiTronix/vidgear/tree/development#installation)
+**Answer** See [here in readme.md](https://github.com/abhiTronix/vidgear/tree/testing#installation)
 ### 19. Can I use VidGear API in my project commercially?
 **Answer:** Yes, **but make sure to follow all the Term and Condition given in the [VidGear License](https://github.com/abhiTronix/vidgear/blob/master/LICENSE)**
 ### 20. Why is VidGear a thing?
