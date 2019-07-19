@@ -47,17 +47,50 @@ Frequently Asked Questions:
 ### 9. How to use real-time Video Stabilization?
 **Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-real-time-stabilization-with-other-vidgear-multi-threaded-gears)
 ### 10. What FFmpeg features are supported by WriteGear?
+**Answer:** WriteGear allows us to exploit almost all available parameters(`framerate, bitrate, codecs, format, and size, etc.`) supported by FFmpeg, effortlessly and flexibly. To provide this functionality, WriteGear contains `**output_param` dictionary parameter, [see its usage here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
+
+If an FFmpeg feature/parameter doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
 ### 11. How to install OpenCV and FFmpeg correctly? 
+**Answer:** 
+* **OpenCV:** For OpenCV installation, you can follow these online tutorials for [linux][OpenCV-linux] and [raspberry pi][OpenCV-pi], otherwise, install it via pip:
+ ```sh
+    pip install opencv-python
+ ```
+
+* **FFmpeg:** Follow this [dedicated Wiki Page](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.
+
 ### 12. Why NetGear API not working correctly?
+
+**Answer:** To Use NetGear API correctly:
+
+* Follow this [Dedicated NetGear Wiki](https://github.com/abhiTronix/vidgear/wiki/NetGear#netgear-api)
+* Checkout [PyZmq Docs](https://zeromq.github.io/pyzmq/)
+* Check if settings/parameter at Server end exactly match with settings/parameters at Client(s) end(_except `receive_mode` boolean parameter_) and vice-versa.
+* Check if only either of two functions (_i.e. `send()` and `recv()`_) is being accessed at any given instance in your application code, based on mode currently activated. 
+
+If still it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+
 ### 13. What OS are supported by VidGear?
+**Answer:** VidGear tested & **supposed to work on all Linux Distros and Windows OSes** with `Python (2.7 or 3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
+
+**MacOS(OSX)** is not tested yet, and therefore may not work. 
+
+_If you've decent knowledge about python language or you're a python developer by profession and also have knowlege of working with macOS machines, Kindly contribute to VidGear. You can go through our [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/development/contributing.md) before opening pull request._
+
 ### 14. What python version supported by VidGear?
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/development/README.md#supported-python-legacies)
 ### 15. Why VidGear APIs not working for me?
+**Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/development/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/development/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
+If still it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
 
 ### 16. How to contribute to VidGear?
 **Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/development/contributing.md)
 ### 17. How do I report an issue?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
 ### 18. Can I use VidGear API in my project commercially?
+**Answer:** Yes, **but make sure to follow all the Term and Condition given in the [VidGear License](https://github.com/abhiTronix/vidgear/blob/master/LICENSE)**
 ### 19. Why is VidGear a thing?
 **Answer:** See [Why is VidGear a thing?](https://github.com/abhiTronix/vidgear/wiki/Project-Motivation#why-is-vidgear-a-thing)
+
+[OpenCV-linux]:https://www.pyimagesearch.com/2018/05/28/ubuntu-18-04-how-to-install-opencv/
+[OpenCV-pi]:https://www.pyimagesearch.com/2018/09/26/install-opencv-4-on-your-raspberry-pi/
