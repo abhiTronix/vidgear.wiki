@@ -47,7 +47,7 @@ cd
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/screengear.gif" alt="ScreenGear in action!" />
 </p>
 
-Code to generate above result:
+Code to generate the above result:
 
 ```python
 # import libraries
@@ -85,7 +85,7 @@ stream.stop()
 &nbsp; 
 
 ### 2. ScreenGear with flexible parameter control:
-ScreenGear contains certain [parameters](#parameters-and-attributes-wrench) which allow us to directly control/set the input dimensions of screen and monitor to grab screen from. In addition to this, _special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported._ Here's an example:
+ScreenGear contains certain [parameters](#parameters-and-attributes-wrench) which allow us to directly control/set the input dimensions of screen and monitor to grab screen from. In addition to this, a _special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported._ Here's an example:
 ```python
 # import libraries
 from vidgear.gears import ScreenGear
@@ -183,7 +183,7 @@ writer.close()
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
-1. **`monitor`**(_int_): sets the Positions/Location of monitor where to grab frame from. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). It default value is `1` (*means current monitor will be used*).
+1. **`monitor`**(_int_): sets the index of the monitor where to grab a frame from. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). Its default value is `1` (*means the current monitor will be used*).
 
 2. **`colorspace`**(_string_): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
