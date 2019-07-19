@@ -106,8 +106,8 @@ stream.release()
 ```
 &nbsp;
 
-### 3. Using Stabilizer Class with VidGear Multi-Threaded Gears:
-You can also easily use the [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) with Vidgear's various Gears without any extra effort as follows: 
+### 3. Using Real-Time Stabilization with other VidGear Multi-Threaded Gears:
+You can also easily use the real-time [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) with Vidgear's various Gears without any extra effort as follows: 
 
 ```python
 # import libraries
@@ -115,7 +115,7 @@ from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
 
-stream = VideoGear(source='test.mp4', stabilize = True).start() # To open any valid video stream 
+stream = VideoGear(source=0, stabilize = True).start() # To open any valid video stream(for e.g device at 0 index)
 writer = WriteGear(output_filename = 'Output.mp4') #Define writer
 
 # infinite loop
