@@ -4,14 +4,14 @@
 
 # Colorspace Manipulation for Video Source
 
-All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly manual Video Source ColorSpace conversion/manuplation.* 
+All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly manual Video Source ColorSpace conversion/manipulation.* 
 
 ### There are two ways to activate Colorspace Manipulation Feature:
 
 #### A. By using colorspace parameter:
-  This feature can be controlled easily by the `colorspace` parameter of the respective Gear for setting default input videostream colorspace
+  This feature can be controlled easily by the `colorspace` parameter of the respective Gear for setting default input video stream colorspace
 
-#### B. By using Direct Colorspace Conversion:
+#### B. By using Direct Colorspace conversions parameter:
   At any instance, a global `color_space` variable is available for direct colorspace conversion. 
 
 _Usage example is given [below](#basic-usage-hammer)._
@@ -60,7 +60,7 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 ## Basic Usage: :hammer: 
 
-A basic example of **`colorspace`** parameter for setting default input videostream colorspace and the global **`color_space`** variable for [direct colorspace conversion](b-by-using-direct-colorspace-conversion) in `CamGear` Class(_similiar usage in other Gears too_) is as follows:
+A basic example of `colorspace` parameter for setting default input video stream colorspace and the global **`color_space`** variable for [direct colorspace conversion](b-by-using-direct-colorspace-conversion) in CamGear (_similiar usage in other Gears too_) is as follows:
 
 _In this code we will start an HSV video and then we want to display grayscale video when `w` key is pressed, and display LAB (a.k.a CieLAB) colorspace when `e` key is pressed, finally default colorspace when `s` key is pressed and quit when `q` key is pressed._
 
