@@ -6,7 +6,7 @@ Frequently Asked Questions:
 
 0. [What is VidGear?](#0-what-is-vidgear)
 1. [Gears, What are these?](#1-gears-what-are-these)
-2. ["VidGear is ultrafast". How does that works?](#2-vidgear-is-ultrafast-how-does-that-works)
+2. ["VidGear is ultrafast". How does that works?](#2-vidgear-is-ultrafast-how-does-that-work)
 3. [How to synchronize between two cameras?](#3-how-to-synchronize-between-two-cameras)
 4. [How to set webcam resolution?](#4-how-to-set-webcam-resolution)
 5. [How to add live audio to WriteGear?](#5-how-to-add-live-audio-to-writegear)
@@ -28,22 +28,36 @@ Frequently Asked Questions:
 ----
 
 ### 0. What is VidGear?
+**Answer:** See [What is VidGear?](https://github.com/abhiTronix/vidgear/wiki#what-is-vidgear)
 ### 1. Gears, What are these?
-### 2. "VidGear is ultrafast". How does that works? 
+**Answer:** See [Gears, What are these?](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
+### 2. "VidGear is ultrafast". How does that work? 
 ### 3. How to synchronize between two cameras?
+**Answer:** See [this comment](https://github.com/abhiTronix/vidgear/issues/1#issuecomment-473943037)
 ### 4. How to set webcam resolution?
+**Answer:** See [this comment](https://github.com/abhiTronix/vidgear/pull/4#issuecomment-476534659)
 ### 5. How to add live audio to WriteGear?
-### 6. How to use specific hardware encoder in WriteGear?
+**Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio#a-live-audio-input-to-writegear-class)
+### 6. How to use specific Hardware Encoder in WriteGear?
+**Answer:** See [this comment](https://github.com/abhiTronix/vidgear/issues/19#issuecomment-498704605)
 ### 7. How to play YouTube Live Stream with CamGear?
+**Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/CamGear#2-camgear-api-with-live-youtube-piplineing-using-video-url) and just replace the URL with yours.
 ### 8. How to use Color Manipulation in CamGear?
+**Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation-for-video-source)
 ### 9. How to use real-time Video Stabilization?
+**Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-real-time-stabilization-with-other-vidgear-multi-threaded-gears)
 ### 10. What FFmpeg features are supported by WriteGear?
 ### 11. How to install OpenCV and FFmpeg correctly? 
 ### 12. Why NetGear API not working correctly?
 ### 13. What OS are supported by VidGear?
 ### 14. What python version supported by VidGear?
+**Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/development/README.md#supported-python-legacies)
 ### 15. Why VidGear APIs not working for me?
+
 ### 16. How to contribute to VidGear?
+**Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/development/contributing.md)
 ### 17. How do I report an issue?
+**Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
 ### 18. Can I use VidGear API in my project commercially?
 ### 19. Why is VidGear a thing?
+**Answer:** See [Why is VidGear a thing?](https://github.com/abhiTronix/vidgear/wiki/Project-Motivation#why-is-vidgear-a-thing)
