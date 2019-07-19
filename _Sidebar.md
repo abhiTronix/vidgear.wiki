@@ -1,4 +1,4 @@
-## [VidGear Docs](https://github.com/abhiTronix/vidgear/wiki#vidgear)
+# [VidGear Docs](https://github.com/abhiTronix/vidgear/wiki#vidgear)
 ### [Gears](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
 * [**CamGear**](https://github.com/abhiTronix/vidgear/wiki/CamGear) 
 * [**PiGear**](https://github.com/abhiTronix/vidgear/wiki/PiGear)
@@ -12,6 +12,9 @@
 ### Auxiliary Class: 
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
+### Help: 
+* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
+* [**Reporting Issue**](reporting-issue)
 
 ### Advanced Topics
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
