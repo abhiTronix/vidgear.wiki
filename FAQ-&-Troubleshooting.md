@@ -38,7 +38,7 @@ Frequently Asked Questions:
 
 **Yes, but in the sense that it does video processing operation in a well-organized and most competent way possible.** Depending on your video file type, codecs, the physical hardware of your machine, much of your video processing is actually being consumed by reading and decoding the next frame in the video file by [OpenCV VideoCapture API's `.read()`](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a473055e77dd7faa4d26d686226b292c1) function to poll another frame from your video file.
 
-> But How VidGear APIs actually does it?
+> But How VidGear APIs actually solves it?
 
 VidGear APIs in simple words utilizes multi-threading to separate the video processing operation(_reading and decoding frames_) to a completely separate thread! In this way, APIs keeps on processing frames in background regardless of how sluggish is your main python thread is. This approach may have a downside too and may result in undesired effects like frame-skipping, So I introduced [Thread-Queue-Mode](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size `deque` with approximately the same O(1) performance in either direction. This monitored `deque` keeps a fixed length of a frame buffer in the memory, and blocks the thread if the queue is full or otherwise pops out the frames synchronously and efficiently without any obstruction.
 
