@@ -22,8 +22,9 @@ Frequently Asked Questions:
 15. [Why VidGear APIs not working for me?](#15-why-vidgear-apis-not-working-for-me)
 16. [How to contribute to VidGear?](#16-how-to-contribute-to-vidgear)
 17. [How do I report an issue?](#17-how-do-i-report-an-issue)
-18. [Can I use VidGear API in my project commercially?](#18-can-i-use-vidgear-api-in-my-project-commercially)
-19. [Why is VidGear a thing?](#19-why-is-vidgear-a-thing)  
+18. [How to install VidGear Python Library?]()
+19. [Can I use VidGear API in my project commercially?](#20-can-i-use-vidgear-api-in-my-project-commercially)
+20. [Why is VidGear a thing?](#20-why-is-vidgear-a-thing)  
 
 ----
 
@@ -90,15 +91,17 @@ _If you've decent knowledge about python language or you're a python developer b
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/development/README.md#supported-python-legacies)
 ### 15. Why VidGear APIs not working for me?
 **Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/development/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/development/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
-If still it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+If still, it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
 
 ### 16. How to contribute to VidGear?
 **Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/development/contributing.md)
 ### 17. How do I report an issue?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
-### 18. Can I use VidGear API in my project commercially?
+### 18. How to install VidGear Python Library?
+**Answer** See [here in readme.md](https://github.com/abhiTronix/vidgear/tree/development#installation)
+### 19. Can I use VidGear API in my project commercially?
 **Answer:** Yes, **but make sure to follow all the Term and Condition given in the [VidGear License](https://github.com/abhiTronix/vidgear/blob/master/LICENSE)**
-### 19. Why is VidGear a thing?
+### 20. Why is VidGear a thing?
 **Answer:** See [Why is VidGear a thing?](https://github.com/abhiTronix/vidgear/wiki/Project-Motivation#why-is-vidgear-a-thing)
 
 [OpenCV-linux]:https://www.pyimagesearch.com/2018/05/28/ubuntu-18-04-how-to-install-opencv/
