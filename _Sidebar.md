@@ -9,10 +9,10 @@
 * [**ScreenGear**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear) 
 * [**NetGear**](https://github.com/abhiTronix/vidgear/wiki/NetGear)
 
-### Auxiliary Class: 
+### Auxiliary Classes
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
-### Help: 
+### Help
 * [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
 * [**Reporting Issue**](reporting-issue)
 
