@@ -4,7 +4,7 @@
 
 # Threaded Queue Mode 
 
-**Threaded Queue Mode is provided exclusively for vidgear's VideoCapture Classes(_used with `CamGear`, `ScreenGear` and `VideoGear` common class too_) for high performance, synchronized and error-free frame handling.** This Mode is enabled by default for any input video stream - including Network Streams (_except any Live Hardware Camera Feed/devices_).
+Threaded Queue Mode is designed exclusively for some VidGear APIs(_i.e CamGear, ScreenGear, VideoGear, and NetGear(Client's end) too_) for high performance, synchronized and error-free frame handling. This Mode is enabled by default for any input video stream - including Network Streams (_except any Camera Feed/devices_).
 
 ### Features:
 
@@ -17,11 +17,11 @@
 
 ---
 
-### :warning: Important:
+### Important:
 
-* **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
-* **[Direct Colorspace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation) may result in delayed/incorrect results, only when this mode is activated**
-*  **This mode CANNOT be applied to Live Hardware Camera Feed/Devices.**
+* *Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!*
+* :warning: *[Direct Colorspace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation) may result in delayed results, only when this mode is activated* :warning: 
+*  *This mode **CANNOT** be applied to Live Hardware Camera Feed/Devices.*
 
 ---
 &nbsp;
@@ -42,21 +42,27 @@ cd
 
 ### 2. Manually Disabling/Enabling of Threaded Queue Mode:
 
-To manually alter this mode, CamGear Class now provides **`THREADED_QUEUE_MODE`** user-defined flag. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode by passing this parameter to [**options]() dict of CamGear class as follows:
+Threaded Queue Mode is enabled by default for any input video stream - including Network Streams (_except any Camera Feed/devices_). To manually alter this mode, VidGear now provides **`THREADED_QUEUE_MODE`** user-defined attribute. But using this attribute one can be easily override it to `False`(_to disable_) or back to `True`(_to enable_) this mode by passing this parameter to [**options]() dict of the given API as follows:
 ```python
-options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. Default value is True.
+options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. 
 ```
   **Note::bulb: This flag does not works for Live Hardware Camera Feed/Devices**
 
 &nbsp;
 
 ### 3. Example:
+
+---
+:warning: Disabling  Threaded Queue Mode may result in various undesired behavior such as _Non-Blocking frame handling, frame-skipping, etc._ Therefore,**Use it at Your Own Risk!** [More Insight here](https://github.com/abhiTronix/vidgear/issues/20#issue-452339596)
+
+---
+
 ```python
 # import libraries
 from vidgear.gears import CamGear
 import cv2
 
-options = {'THREADED_QUEUE_MODE': False} #change here to enable/disable Threaded Queue Mode. Default value is True.
+options = {'THREADED_QUEUE_MODE': False} #change here to enable/disable Threaded Queue Mode. Default value is `True`.
 
 stream = CamGear(source='test.mp4', **options).start() # To open any valid video file stream/network stream. In this case 'test.mp4' file.
 
