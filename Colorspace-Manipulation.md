@@ -1,8 +1,20 @@
-# Colorspace Manipulation for Video Source.
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
 
-All videocapture classes namely `CamGear` and `PiGear` and `ScreenGear`(*works on common `VideoGear` Class too*) now **supports On-the-fly manual Video Source ColorSpace conversion/change.** 
+# Colorspace Manipulation for Video Source
 
-This feature is controlled by the **`colorspace` attribute of the respective videocapture classes for setting default input videostream colorspace and for direct colorspace conversions at any instance, a global `color_space` variable is available.** Usage example is given [below](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#basic-usage-hammer).
+All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly manual Video Source ColorSpace conversion/manuplation.* 
+
+### There are two ways to activate Colorspace Manipulation Feature:
+
+#### A. By using colorspace parameter:
+  This feature can be controlled easily by the `colorspace` parameter of the respective Gear for setting default input videostream colorspace
+
+#### B. By using Direct Colorspace Conversion:
+  At any instance, a global `color_space` variable is available for direct colorspace conversion. 
+
+_Usage example is given [below](#basic-usage-hammer)._
 
 &nbsp; 
 
@@ -11,11 +23,10 @@ This feature is controlled by the **`colorspace` attribute of the respective vid
 Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See [below table](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#list-of-supported-conversion-values-for-a-video-sourcewith-default-bgr-colorspace) for **conversion-values for a default BGR-colorspace videosource**. 
 
 
-### Important Note :warning: 
+### Important Note
  
-  * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for direct colorspace conversions, otherwise it may result in delayed/incorrect results.**
-  * **Incorrect colorspace value will change to `color_space = None` (i.e revert to default colorspace**)
-  * **`color_space = None`** means that colorspace is set to default colorspace (_i.e BGR in case of OpenCV_)
+  * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for [**direct colorspace conversions**](#b-by-using-direct-colorspace-conversion) only, otherwise it may result in delayed/incorrect results.**
+  * **Incorrect `colorspace` value will change to `color_space = None` (i.e revert to default BGR**)
 
 &nbsp;
 
@@ -43,13 +54,13 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 | COLOR_BGR2YUV_YV12 | BGR to YUV_YV12 |
 | None | Back to default colorspace i.e. BGR |
 
-**:bulb: All valid OpenCV Colorspace Conversion Codes are listed [here](https://docs.opencv.org/master/d8/d01/group__imgproc__color__conversions.html#ga4e0972be5de079fed4e3a10e24ef5ef0).**
+**:bulb: You can check other OpenCV Colorspace Conversion Codes [here](https://docs.opencv.org/master/d8/d01/group__imgproc__color__conversions.html#ga4e0972be5de079fed4e3a10e24ef5ef0).**
 
 &nbsp; 
 
 ## Basic Usage: :hammer: 
 
-A basic example of **`colorspace`** parameter for setting default input videostream colorspace and the global **`color_space`** variable for direct colorspace conversion in `CamGear` Class(_similiar usage in `PiGear`, 'ScreenGear' & `VideoGear` Class_) is as follows:
+A basic example of **`colorspace`** parameter for setting default input videostream colorspace and the global **`color_space`** variable for [direct colorspace conversion](b-by-using-direct-colorspace-conversion) in `CamGear` Class(_similiar usage in other Gears too_) is as follows:
 
 _In this code we will start an HSV video and then we want to display grayscale video when `w` key is pressed, and display LAB (a.k.a CieLAB) colorspace when `e` key is pressed, finally default colorspace when `s` key is pressed and quit when `q` key is pressed._
 
