@@ -185,6 +185,8 @@ writer.close()
 ## Parameters and Attributes: :wrench: 
 1. **`monitor`**(_int_): sets the index of the monitor where to grab a frame from. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). Its default value is `1` (*means the current monitor will be used*).
 
+   **:warning: `monitor` value cannot be negative, Otherwise it will throw ValueError**
+
 2. **`colorspace`**(_string_): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
 3. **`**options`**(_dict_): can be used to pass tweaked parameters to ScreenGear API. This dictionary parameter provides us flexibility to directly set the dimensions of the given monitor's region which is going to be casted(More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors)) and also supports various special parameter to tweak internal properties of ScreenGear. All these parameters can be passed using `**option` attribute as follows*:
