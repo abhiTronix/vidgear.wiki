@@ -106,8 +106,8 @@ stream.release()
 ```
 &nbsp;
 
-### 3. Using Real-Time Stabilization with other VidGear Multi-Threaded Gears:
-You can also easily use the real-time [Stabilizer class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) with Vidgear's various Gears without any extra effort as follows: 
+### 3. Real-Time Stabilization with other VidGear Multi-Threaded Gears:
+You can easily use the real-time Video Stabilization with Vidgear's various Gears without any extra effort as follows: 
 
 ```python
 # import libraries
