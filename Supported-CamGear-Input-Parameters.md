@@ -4,21 +4,15 @@
 
 # Supported CamGear Input Parameters Values
 
-The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined values to Camgear class and manually sets all parameters supported by OpenCV's VideoCapture API to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle.
- 
-&nbsp;
-
-## Supported dictionary Attributes:
+The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined values to Camgear class and manually sets all parameters supported by OpenCV's VideoCapture API to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. **The supported dictionary Attributes are as follows:**
 
 :bulb: Special parameter such as [**`THREADED_QUEUE_MODE`**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported.
 
 
-**Important Note:** :warning: 
-Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works. ***To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values.***
+### Important Note: 
+_Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works. ***To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values.***_
 
----
 
-&nbsp; 
 
 |Values|Description|
 |--------------------------------------	|--------------------------------------------------------------------------------------------------------------------	|
