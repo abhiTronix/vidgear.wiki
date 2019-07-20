@@ -158,7 +158,7 @@ stream.stop()
        ```python
        stream = CamGear(source='udpsrc port=5000 ! application/x-rtp,media=video,payload=96,clock-rate=90000,encoding-name=H264, ! rtph264depay ! decodebin ! videoconvert ! video/x-raw, format=BGR ! appsink').start()
        ```
-**2. `y_tube`**(_boolean_): enables YouTube Mode, i.e If enabled API will interpret the given source string as YouTube URL. Its default value is `False`.
+**2. `y_tube`**(_boolean_): enables YouTube Mode, i.e If enabled(`y_tube=True`) API will interpret the given source string as YouTube URL. Its default value is `False`.
 
 **3. `colorspace`**(_string_): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
