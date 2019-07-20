@@ -4,7 +4,7 @@
 
 # PiGear API
 
-PiGear is similar to CamGear but made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module)). To interface with these modules correctly, PiGear provide a flexible multi-threaded wrapper around complete [picamera](https://github.com/waveform80/picamera) python library, and provides us the ability to exploit its various features like `brightness, saturation, sensor_mode, etc.` effortlessly. 
+PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module)). To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [picamera](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various features like `brightness, saturation, sensor_mode, etc.` effortlessly. 
 
 ### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this library.***
@@ -70,7 +70,7 @@ stream.stop()
 
 5. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
-6. **`**options`**(dict): can be used to tweak any parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API to the input raspicam video stream. These attribute provides the flexibility to manipulate raspicam video stream various properties `like brightness, saturation, senor_mode, resolution etc.` easily. **These parameters can be passed using this `**option` dict as follows:**
+6. **`**options`**(dict): can be used to tweak any parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API to the input raspicam video stream. These attributes provide the flexibility to manipulate raspicam video stream various properties `like brightness, saturation, senor_mode, resolution, etc.` easily. **These parameters can be passed using this `**option` dict as follows:**
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
