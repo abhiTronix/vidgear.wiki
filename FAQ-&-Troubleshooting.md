@@ -22,8 +22,8 @@ Frequently Asked Questions:
 15. [Why VidGear APIs not working for me?](#15-why-vidgear-apis-not-working-for-me)
 16. [How to contribute to VidGear?](#16-how-to-contribute-to-vidgear)
 17. [How do I report an issue?](#17-how-do-i-report-an-issue)
-18. [How to install VidGear Python Library?]()
-19. [Can I use VidGear API in my project commercially?](#20-can-i-use-vidgear-api-in-my-project-commercially)
+18. [How to install VidGear Python Library?](#18-how-to-install-vidgear-python-library)
+19. [Can I use VidGear API in my project commercially?](#19-can-i-use-vidgear-api-in-my-project-commercially)
 20. [Why is VidGear a thing?](#20-why-is-vidgear-a-thing)  
 
 ----
