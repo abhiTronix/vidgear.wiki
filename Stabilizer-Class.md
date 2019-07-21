@@ -43,7 +43,7 @@ sudo pip install .
 cd
 ```
 
-### 1. Using VideoGear Class with stabilization activated:
+### 1. Using VideoGear Class with stabilization activated
 [**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer-)
 ### 2. Using Stabilizer Class Directly with OpenCV
 [**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-stabilizer-class-directly-with-opencv)
