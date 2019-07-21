@@ -36,7 +36,7 @@ Frequently Asked Questions:
 **Answer:** 
 > VidGear is ultrafast
 
-**Yes, but in the sense that it does video processing operation in a well-organized and most competent way possible.** Depending on your video file type, codecs, the physical hardware of your machine, much of your video processing is actually being consumed by reading and decoding the next frame in the video file by [OpenCV VideoCapture API's `.read()`](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a473055e77dd7faa4d26d686226b292c1) function to poll another frame from your video file.
+**Yes, but in the sense that it does video processing operation in a well-organized and most competent way possible.** Depending on your video file type, codecs, and the physical hardware of your machine, much of your video processing is actually being consumed by reading and decoding the next frame in the video file by [OpenCV VideoCapture API's `.read()`](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a473055e77dd7faa4d26d686226b292c1) function to poll another frame from your video file.
 
 > But How VidGear APIs actually solves it?
 
