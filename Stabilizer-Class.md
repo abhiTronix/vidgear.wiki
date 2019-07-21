@@ -43,10 +43,12 @@ sudo pip install .
 cd
 ```
 
-### 1. Using Stabilizer Class Directly with OpenCV
-[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-using-stabilizer-class-directly-with-opencv)
-### 2. Using Stabilizer Class with VidGear Multi-Threaded Classes
-[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#4-using-stabilizer-class-with-vidgear-multi-threaded-classes)
+### 1. Using VideoGear Class with stabilization activated:
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer-)
+### 2. Using Stabilizer Class Directly with OpenCV
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-stabilizer-class-directly-with-opencv)
+### 2. Real-Time Stabilization with other VidGear Multi-Threaded Gears
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-real-time-stabilization-with-other-vidgear-multi-threaded-gears)
 
 
 &nbsp; 
