@@ -7,5 +7,4 @@ There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/bl
 
 Be sure to read the [FAQ & Troubleshooting](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting) and [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)  before opening a bug report or pull request to VidGear.
 
-If you think this library is helpful and would like to help - **then you can be a :star2:stargazer:star2:**. _By starring this project, you're making the project easier to find & trust for others._
-
+If you think VidGear library is helpful and would like to help in return - then you can be a 🌟stargazer🌟. By starring this project, you're making it easier for others to find & trust this library._
