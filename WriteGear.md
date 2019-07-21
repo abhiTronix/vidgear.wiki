@@ -51,10 +51,10 @@ from vidgear.gears import WriteGear
 
 ## Usage: :hammer: 
 ### 1. WriteGear API(Compression Mode: FFmpeg):
-[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#basic-usagecompression-mode-only-hammer)
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#compression-mode-built-upon-ffmpeg)
 
 ### 2. WriteGear API(Non-Compression Mode: OpenCV):
-[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#basic-usagenon-compression-mode-only-hammer)
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#non-compression-mode-built-upon-opencv-videowriter-class)
 
 &nbsp; 
 
