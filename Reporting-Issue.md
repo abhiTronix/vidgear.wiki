@@ -5,11 +5,11 @@
 ## First Steps
 
   * Search to see if the issue has already been reported. You may find information that may help to resolve the issue.
-  * Read [Contributing.md](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md).
+  * Read [Contributing Guidlines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md).
   
 ## Report the Issue
 
-  * When reporting an issue, please follow the **Issue Templates**.
-  * Attach **Images/screenshots** if you have one.
+  * When reporting an issue, please follow the *Issue Templates*.
+  * Attach *Images/screenshots* if you have one.
 
-Report your issue now [here](https://github.com/abhiTronix/vidgear/issues/new)
+**Report your issue now [here](https://github.com/abhiTronix/vidgear/issues/new)**
