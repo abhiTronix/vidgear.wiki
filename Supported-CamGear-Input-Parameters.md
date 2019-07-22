@@ -4,7 +4,7 @@
 
 # Supported CamGear Input Parameters Values
 
-The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined values to Camgear class and manually sets all parameters supported by OpenCV's VideoCapture API to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. **The supported dictionary Attributes are as follows:**
+The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined values to Camgear class and manually sets all parameters supported by [OpenCV's VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. **The supported dictionary Attributes are as follows:**
 
 :bulb: Special parameter such as [**`THREADED_QUEUE_MODE`**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported.
 
