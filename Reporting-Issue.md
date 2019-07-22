@@ -9,7 +9,7 @@
   
 ## Report the Issue
 
-  * When reporting an issue, please follow the [Issue Template]().
-  * Attach Images/screenshots if you have one.
+  * When reporting an issue, please follow the **Issue Templates**.
+  * Attach **Images/screenshots** if you have one.
 
 Report your issue now [here](https://github.com/abhiTronix/vidgear/issues/new)
