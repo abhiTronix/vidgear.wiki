@@ -1,7 +1,7 @@
 
 This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/testing/README.md) contains a lot of detailed information, please take your time to read the information.
 
-If you run into any trouble or have any questions, or want to share some information, or you've come up with some new feature, then do not hesitate to raise an [Report an Issue](https://github.com/abhiTronix/vidgear/wiki/reporting-issue).
+If you run into any trouble or have any questions, or want to share some information, or you've come up with some new feature, then do not hesitate to report an [Issue](https://github.com/abhiTronix/vidgear/wiki/reporting-issue).
 
 There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/testing/changelog.md) and [Release changes](https://github.com/abhiTronix/vidgear/releases).
 
