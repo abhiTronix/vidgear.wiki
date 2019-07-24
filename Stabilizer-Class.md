@@ -16,7 +16,6 @@ This is an auxiliary class that enables Real-time Video Stabilization for `vidge
 ---
 #### Notes: :bulb:  
 
-* **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
 * :warning: **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!** :warning:
 ---
 
@@ -32,16 +31,6 @@ from vidgear.stabilizer import Stabilizer
 &nbsp; 
 
 ## Usage: :hammer: 
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone git clone https://github.com/abhiTronix/vidgear.git
-cd testing
-git checkout testing
-sudo pip install .
-cd
-```
 
 ### 1. Using VideoGear Class with stabilization activated
 [**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer-)
