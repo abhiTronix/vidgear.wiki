@@ -10,8 +10,6 @@ With ScreenGear, we can easily define an area on the computer screen or an open 
 
 ### Important: :warning:  
 
-* **Remember: This feature/Class as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
-
 * **Python-mss dropped support for legacy `Python 2.7` in the latest release** _(Related [PR](https://github.com/BoboTiG/python-mss/pull/99#issue-248984666)_). Therefore latest Python-mss/ScreenGear may not work with python 2.7 builds, but you can surely try older versions of mss instead at your own risk!
 
 ---
@@ -28,16 +26,6 @@ from vidgear.gears import ScreenGear
 &nbsp; 
 
 ## Usage: :hammer: 
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone git clone https://github.com/abhiTronix/vidgear.git
-cd testing
-git checkout testing
-sudo pip install .
-cd
-```
 
 ### 1. Basic Usage:
 
