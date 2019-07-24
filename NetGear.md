@@ -20,8 +20,6 @@ out of which only one of the given modes/functions can be activated at initializ
 ---
 ### Important: :warning:  
 
-* **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
-
 * **When compiling pyzmq (e.g. installing with pip on Linux), it is generally recommended that zeromq be installed separately, via homebrew, apt, yum, etc:**
   ```shell
    # Debian-based
@@ -64,16 +62,6 @@ from vidgear.gears import NetGear
 &nbsp; 
 
 # Usage: :hammer: 
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone git clone https://github.com/abhiTronix/vidgear.git
-cd testing
-git checkout testing
-sudo pip install .
-cd
-```
 
 ## 1. Basic Usage:
 
