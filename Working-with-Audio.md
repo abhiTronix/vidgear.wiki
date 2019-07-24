@@ -14,23 +14,13 @@ _This wiki page is just an example of what can be done with powerful WriteGear C
 ---
 
 ### :warning: Important:
-* **Remember: This feature as of now is available with [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
+
 * **This feature MUST require FFmpeg installation. Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.**
 
 ---
 &nbsp;
 
-### 1. Firstly, Kindly clone and install the `testing` branch as follows:
-```sh
-git clone git clone https://github.com/abhiTronix/vidgear.git
-cd testing
-git checkout testing
-sudo pip install .
-cd
-```
-&nbsp;
-
-### 2. Then, Locate your webcam device sound card using `arecord -L` command using the terminal. 
+### 1. Then, Locate your webcam device sound card using `arecord -L` command using the terminal. 
 * Note down the Sound card value, it may be similar to this  `plughw:CARD=CAMERA,DEV=0`
 &nbsp;
 
