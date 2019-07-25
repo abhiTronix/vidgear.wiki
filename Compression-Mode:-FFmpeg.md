@@ -156,7 +156,7 @@ writer.close()
 &nbsp; 
 
 ### 3. WriteGear(Compression Mode) control FrameRate: 
-The WriteGear contains [`-input_framerate`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) **Special WriteGear parameter** which allow us to control/set contstant framerate of output video. Here's an example:
+The WriteGear contains [`-input_framerate`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) **Special WriteGear parameter** which allow us to control/set constant framerate of output video. Here's an example:
 
 *In this code, we will [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/CamGear#tips-bulb) from CamGear API and set it as `-input_framerate` parameter on WriteGear*
 
@@ -168,7 +168,7 @@ import cv2
 
 stream = CamGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
 
-# retrieve framerate from input stream and set it as `-input_framerate` output parameter
+# retrieve framerate from input stream and pass it to `-input_framerate` output parameter
 output_params = {"-input_framerate":stream.framerate}
 
 writer = WriteGear(output_filename = 'Output.mp4', **output_params) #Define writer 
