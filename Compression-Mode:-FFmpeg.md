@@ -168,6 +168,7 @@ import cv2
 
 stream = CamGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
 
+# retrieve framerate from input stream and set it as `-input_framerate` output parameter
 output_params = {"-input_framerate":stream.framerate}
 
 writer = WriteGear(output_filename = 'Output.mp4', **output_params) #Define writer 
