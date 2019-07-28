@@ -83,7 +83,7 @@ If still it doesn't work for you then [report an issue](https://github.com/abhiT
 ### 13. What OS are supported by VidGear?
 **Answer:** VidGear tested & **supposed to work on all Linux Distros and Windows OSes** with `Python (2.7 or 3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
 
-**MacOS(OSX)** is not tested yet, and therefore may not work. 
+**MacOS(OSX)** is not tested yet, and therefore may/may not work. 
 
 _If you've decent knowledge about python language or you're a python developer by profession and also have knowlege of working with macOS machines, Kindly contribute to VidGear. You can go through our [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md) before opening pull request._
 
