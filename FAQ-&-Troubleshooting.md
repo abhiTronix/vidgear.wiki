@@ -85,7 +85,7 @@ If still it doesn't work for you then [report an issue](https://github.com/abhiT
 
 **MacOS(OSX)** is not tested yet, and therefore may/may not work. 
 
-_If you've decent knowledge about python language or you're a python developer by profession and also have knowlege of working with macOS machines, Kindly contribute to VidGear. You can go through our [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md) before opening pull request._
+_**Help: If you've decent knowledge about python language or you're a python developer by profession and also have knowledge of working with macOS systems, Kindly contribute to VidGear by testing source-code and providing fixes if necessary.** You can go through our [Contributing Guidelines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md) before contributing._
 
 ### 14. What python version supported by VidGear?
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/testing/README.md#supported-python-legacies)
