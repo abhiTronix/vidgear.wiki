@@ -17,7 +17,7 @@
 
 The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ methods on a Linux machine.
 
-### A. Auto-Detection: (Recommended)
+### A. Auto-Detection: (_Recommended Approach_)
 
 * If WriteGear API fils to receives any input from user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Linux system, it tries to auto-detects the required FFmpeg installed binaries through validation test that employs `subprocess` python module.
 
