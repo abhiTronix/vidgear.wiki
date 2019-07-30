@@ -19,7 +19,7 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 
 ### A. Auto-Detection: (_Recommended Approach_)
 
-* If WriteGear API fils to receives any input from user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Linux system, it tries to auto-detects the required FFmpeg installed binaries through validation test that employs `subprocess` python module.
+* If WriteGear API fils to receives any input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Linux system, it tries to auto-detects the required FFmpeg installed binaries through validation test that employs `subprocess` python module.
 
 **Tip::bulb: You can install easily install official FFmpeg according to your Linux Distro by following [this latest Blog post](https://www.tecmint.com/install-ffmpeg-in-linux/)**
 
@@ -28,7 +28,7 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 * You can also manually download the latest Linux Static Binaries(*based on your machine arch(x86/x64)*) from the link below:
   * **Linux Static Binaries:** [*http://johnvansickle.com/ffmpeg/*](http://johnvansickle.com/ffmpeg/)
 
-* Then, you can easily specify the custom path to the folder containing ffmpeg executables or path of `ffmpeg` executable(`for e.g ffmpeg/bin`) itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
+* Then, you can easily specify the custom path to the folder containing FFmpeg executables or path of `ffmpeg` executable(`for e.g ffmpeg/bin`) itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
 
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!***
 
@@ -44,7 +44,7 @@ The WriteGear API supports ffmpeg's _Auto-Installation_ and _Manual Configuratio
 
 ### Important: :warning:
 
-* *The files downloaded to Temp directory (i.e. `C:\TEMP`), may get deleted if your machine shutsdown or restarts.*
+* *The files downloaded to Temp directory (i.e. `C:\TEMP`), may get deleted if your machine shuts down or restarts.*
 
 * *You can also provide a custom save path for auto-downloading **FFmpeg Static Binaries** through [`-ffmpeg_download_path`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) parameter.*
 
@@ -57,27 +57,27 @@ The WriteGear API supports ffmpeg's _Auto-Installation_ and _Manual Configuratio
 * You can also manually download the latest Windows Static Binaries(*based on your machine arch(x86/x64)*) from the link below:
    * **Windows Static Binaries:** [*http://ffmpeg.zeranoe.com/builds/*](http://ffmpeg.zeranoe.com/builds/)
 
-* Then, you can easily provide the custom path to the folder containing ffmpeg executables or path of `ffmpeg.exe` executable(`for e.g ffmpeg/bin`) itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
+* Then, you can easily provide the custom path to the folder containing FFmpeg executables or path of `ffmpeg.exe` executable(`for e.g ffmpeg/bin`) itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
 
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!*** 
 
 &nbsp;
 
 ## MacOS FFmpeg Installation
-The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ methods on a MacOS machine.
+The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ methods on a macOS machine.
 
 ### A. Auto-Detection: (_Recommended Approach_)
 
-* If WriteGear API fils to receives any input from user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on MacOS system, it tries to auto-detects the required FFmpeg installed binaries through validation test that employs `subprocess` python module.
+* If WriteGear API fils to receives any input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on macOS system, it tries to auto-detects the required FFmpeg installed binaries through validation test that employs `subprocess` python module.
 
-**Tip::bulb: You can learn about installing FFmpeg on your MacOS machine from [here](https://trac.ffmpeg.org/wiki/CompilationGuide/macOS)**
+**Tip::bulb: You can learn about installing FFmpeg on your macOS machine from [here](https://trac.ffmpeg.org/wiki/CompilationGuide/macOS)**
 
 ### B. Manual Configuration:
 
-* You can also manually download the latest MacOS Static Binaries(*only x64 Binaries*) from the link below:
+* You can also manually download the latest macOS Static Binaries(*only x64 Binaries*) from the link below:
   * **MacOS Static Binaries:** [*http://johnvansickle.com/ffmpeg/*](http://johnvansickle.com/ffmpeg/)
 
-* Then, you can easily provide the custom path to the folder containing ffmpeg executables or path of `ffmpeg` executable(`for e.g ffmpeg/bin`) itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
+* Then, you can easily provide the custom path to the folder containing FFmpeg executables or path of `ffmpeg` executable(`for e.g ffmpeg/bin`) itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
 
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!***
 
