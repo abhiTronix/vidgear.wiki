@@ -60,7 +60,7 @@ from vidgear.gears import WriteGear
 
 ## Parameters and Attributes: :wrench: 
 
-**1. `output_filename`**(_string_): sets the output Video filename. It's Valid Inputs are:
+**1. output_filename**(_string_): sets the output Video filename. It's Valid Inputs are:
   * **path**: Valid path of the directory to save the output video file. In this case, the `WriteGear` API will automatically assign a unique filename (_with a default extension i.e.`.mp4`_).  
   * **filename**(*with/without path*): Valid filename(_with valid extension_) of the output video file. 
 
@@ -70,9 +70,9 @@ from vidgear.gears import WriteGear
 
     ----
 
-**2. `compression_mode`**(_boolean_): enables/disables Video Compression Mode. If enabled(`compression=True`) WriteGear API will utilize the FFmpeg executables to encode output video and if disabled(`compression=False`) OpenCV's VideoWriter API will be used. Its default value is `True`.
+**2. compression_mode**(_boolean_): enables/disables Video Compression Mode. If enabled(`compression=True`) WriteGear API will utilize the FFmpeg executables to encode output video and if disabled(`compression=False`) OpenCV's VideoWriter API will be used. Its default value is `True`.
 
-**3. `custom_ffmpeg`**(string): (if specified) sets the custom path/directory where the `Custom FFmpeg executables` are located and works only in Compression Mode.
+**3. custom_ffmpeg**(_string_): if specified, it sets the custom path/directory where the `Custom FFmpeg executables` are located and works only in Compression Mode.
 
    ---
 
@@ -80,14 +80,14 @@ from vidgear.gears import WriteGear
 
    ---
 
-**4. `**output_params`**(_dict_): This parameter provides the flexibility to manipulate almost all parameters/properties which are supported by [FFmpeg(in Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only) or [OpenCV's VideoWriter(in Non-Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-encoders-and-parameters) whichever being accessed. In addition to these parameters, other [special parameters](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear API's internal properties are also supported. 
+**4. **output_params**(_dict_): This parameter provides the flexibility to manipulate almost all parameters/properties which are supported by [FFmpeg(in Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only) or [OpenCV's VideoWriter(in Non-Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-encoders-and-parameters) whichever being accessed. In addition to these parameters, other [special parameters](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear API's internal properties are also supported. 
 
    :eye_speech_bubble:  **All supported parameters details and their usage is depicted in the following links:**
 
    * [**For Compression Mode**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
    * [**For Non-Compression Mode**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#output-parametersnon-compression-mode-only)
 
-**5. `logging`**(_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+**5. logging**(_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
 
 
