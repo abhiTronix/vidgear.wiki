@@ -2,12 +2,14 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-## First Steps
+## Reporting an Issue
+
+### 1. First Steps
 
   * Search to see if the issue has already been reported. You may find information that may help to resolve the issue.
   * Read [Contributing Guidlines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md).
   
-## Report the Issue
+### 2. Report the Issue
 
   * When reporting an issue, please follow the *Issue Templates*.
   * Attach *Images/screenshots* if you have one.
