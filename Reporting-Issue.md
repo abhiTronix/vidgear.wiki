@@ -7,7 +7,7 @@
 ### 1. First Steps
 
   * Search to see if the issue has already been reported. You may find information that may help to resolve the issue.
-  * Read [Contributing Guidlines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md).
+  * Read [Contributing Guidlines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#report-bug-or-feature-request).
   
 ### 2. Report the Issue
 
