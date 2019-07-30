@@ -81,11 +81,7 @@ If an FFmpeg feature/parameter doesn't work for you then [report an issue](https
 If still it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
 
 ### 13. What OS are supported by VidGear?
-**Answer:** VidGear tested & **supposed to work on all Linux Distros and Windows OSes** with `Python (2.7 or 3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
-
-**MacOS(OSX)** is not tested yet, and therefore may/may not work. 
-
-_**(Help: If you've decent knowledge about python language or you're a python developer by profession and also have knowledge of working with macOS systems and own one, Kindly contribute to VidGear by testing source-code and providing fixes if necessary.** You can go through our [Contributing Guidelines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md) before contributing.)_
+**Answer:** VidGear tested & **supposed to work on all Linux Distros, Windows, and [MacOS(OSX)](https://github.com/abhiTronix/vidgear/pull/42#issuecomment-516296185) OSes** with `Python(3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
 
 ### 14. What python version supported by VidGear?
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/testing/README.md#supported-python-legacies)
