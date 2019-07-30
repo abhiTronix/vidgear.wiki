@@ -123,7 +123,7 @@ stream.stop()
 
 ## Parameters and Attributes: :wrench: 
 **1. `source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input can be one of the following:
-  * **Index(*integer*):** _Valid index of the video device. For e.g `0` or `1` as follows:_
+  * **Index(*integer*):** _Valid index of the connected video device. For e.g `0`, or `1`, or `2` etc. as follows:_
      ```python
      stream = CamGear(source=0).start()
      ```
