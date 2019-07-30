@@ -39,7 +39,7 @@
 
 ## Windows FFmpeg Installation
 
-WriteGear supports both **FFmpeg Auto-Installation and Manual Configuration on Windows systems.
+**The WriteGear API supports ffmpeg's `Auto-Installation` and `Manual Configuration` methods on Windows systems only.**
  
 ### A. Auto-Installation: (_Recommended Approach_)
   * If `WriteGear` receives no input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Windows system, WriteGear auto-installs the required FFmpeg Static Binaries according to your system requirements into the temp directory(i.e. `C:\TEMP`).
@@ -64,7 +64,7 @@ WriteGear supports both **FFmpeg Auto-Installation and Manual Configuration on W
 &nbsp;
 
 ## MacOS FFmpeg Installation
-The WriteGear supports both **FFmpeg Manual Configuration and Auto-Detection on a MacOS machine.
+**The WriteGear API supports ffmpeg's Manual Configuration and Auto-Detection methods on a MacOS machine.**
 
 ### A. Auto-Detection: (_Recommended Approach_)
   * If WriteGear API fils to receives any input from user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on MacOS system, it tries to auto-detects the required FFmpeg installed binaries through validation test that employs `subprocess` python module.
