@@ -13,4 +13,4 @@
 
   * When reporting an issue, please follow the *Issue Templates*.
   * Attach *Images/screenshots* if you have one.
-  * Finally, Report your issue [here](https://github.com/abhiTronix/vidgear/issues/new/choose)*
+  * Finally, Report your issue [here ➶](https://github.com/abhiTronix/vidgear/issues/new/choose)
