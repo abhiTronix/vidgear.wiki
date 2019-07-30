@@ -7,7 +7,7 @@
 PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module)). To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [picamera](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various features like `brightness, saturation, sensor_mode, etc.` effortlessly. 
 
 ### Important: :warning:  
-* ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this library.***
+* ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
 
 &nbsp;
  
