@@ -40,7 +40,7 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 The WriteGear API supports ffmpeg's _Auto-Installation_ and _Manual Configuration_ methods on Windows systems only.
 
 ### A. Auto-Installation: (_Recommended Approach_)
-  * If `WriteGear` receives no input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Windows system, WriteGear auto-installs the required FFmpeg Static Binaries according to your system requirements into the temp directory(i.e. `C:\TEMP`).
+  * If `WriteGear` receives no input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Windows system, WriteGear auto-installs the required FFmpeg Static Binaries according to your system requirements into the temp directory(_for e.g. `C:\Temp`_).
 
 ### Important: :warning:
 
