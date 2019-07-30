@@ -67,7 +67,7 @@ from vidgear.gears import WriteGear
     :stop_button: **Note: _Make sure to provide valid _filename_ with valid _file-extension_ based on the encoder(_in case of FFmpeg_) & FOURCC(_in case of OpenCV_) whichever being currently in use._**
 
 
-**2. compression_mode**(_boolean_): enables/disables Video Compression Mode. If enabled(`compression=True`) WriteGear API will utilize the FFmpeg executables to encode output video and if disabled(`compression=False`) OpenCV's VideoWriter API will be used. Its default value is `True`.
+**2. compression_mode**(_boolean_): if enabled(`compression=True`) WriteGear API will utilize the FFmpeg executables to encode output video and if disabled(`compression=False`) the OpenCV's VideoWriter API will be used. Its default value is `True`.
 
 **3. custom_ffmpeg**(_string_): if specified, it specify the custom path/directory where the custom FFmpeg executables are located and works only in Compression Mode.
 
