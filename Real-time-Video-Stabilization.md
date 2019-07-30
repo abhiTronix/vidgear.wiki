@@ -88,9 +88,10 @@ while True:
 
 cv2.destroyAllWindows()
 # close output window
-
-stream.release()
+#clear stabilizer resources
+stab.clean()
 # safely close video stream
+stream.release()
 
 ```
 &nbsp;
