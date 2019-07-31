@@ -3,7 +3,7 @@
 </h1>
 
 # VideoGear API
-VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs separated by a special flag. Thereby, _this API holds the exclusive power for any incoming VideoStream from any source, whether it is live or not, to stabilize it directly with minimum latency and memory requirements._
+VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs separated by a special [**`enablePiCamera`**](#1-basic-usage) flag. Thereby, _this API holds the exclusive power for any incoming VideoStream from any source, whether it is live or not, to stabilize it directly with minimum latency and memory requirements._
 
 ### Tip: :bulb:  
 
@@ -23,7 +23,10 @@ from vidgear.gears import VideoGear
 ## Usage: :hammer: 
 
 ### 1. Basic Usage:
-VideoGear contains [`enablePiCamera`](#attributes-and-parameters) flag that separates access to both VideoCapturing classes and therefore only one of them can be accessed at a time. _**The additional Attributes and parameters of VideoGear are based on the API being accessed currently**_. Those parameters for PiGear API is discussed [here](PiGear#attributes-and-parameters) and CamGear API [here](CamGear#attributes). The complete example(with `enablePiCamera` flag enabled) is as follows:
+VideoGear contains special [**`enablePiCamera`**](#attributes-and-parameters-wrench) flag that provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs and thereby only one of them can be accessed at a given instance. _**Also, the additional attributes and parameters of VideoGear are based on one of the API currently being accessed**_. Those parameters for PiGear API is discussed [here](PiGear#attributes-and-parameters) and CamGear API [here](CamGear#attributes) can be substituted directly as shown below:
+
+_In this example code we are accessing Raspberry Pi camera module stream through VideoGear API directly by using `enablePiCamera` flag._ 
+
 ```python
 # import libraries
 from vidgear.gears import VideoGear
@@ -126,9 +129,9 @@ stream_stab.stop()
 
 ## Attributes and Parameters: :wrench: 
 
-* **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](PiGear) or [CamGear](CamGear) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`.
+* **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](PiGear) or [CamGear](CamGear) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`. See usage example [above](#1-basic-usage)
 
-* ***Plus any of parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user.***
+* ***Plus any of parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user. See usage example [above](#1-basic-usage)*** 
 
 * ### Video Stabilizer specific flags:
 
