@@ -4,16 +4,24 @@
 
 # NetGear API 
 
-NetGear is exclusively designed to transfer video frames synchronously between interconnecting systems over the network in real-time. This is achieved by implementing a high-level wrapper around [PyZmQ](https://github.com/zeromq/pyzmq) python library that contains python bindings for [ZeroMQ](http://zeromq.org/) - a high-performance asynchronous distributed messaging library that aim to be used in distributed or concurrent applications.  It provides a message queue, but unlike message-oriented middleware, a ZeroMQ system can run without a dedicated message broker. Furthermore, NetGear currently supports two ZeroMQ messaging patterns: i.e `zmq.PAIR` and `zmq.REQ and zmq.REP` and the supported protocol are: [`'tcp', 'upd', 'pgm', 'inproc', 'ipc'`](#parameters-and-attributes-wrench).
+NetGear is exclusively designed to transfer video frames synchronously between interconnecting systems over the network in real-time. This is achieved by implementing a high-level wrapper around [PyZmQ](https://github.com/zeromq/pyzmq) python library that contains python bindings for [ZeroMQ](http://zeromq.org/) - a high-performance asynchronous distributed messaging library that aim to be used in distributed or concurrent applications.  It provides a message queue, but unlike message-oriented middleware, a ZeroMQ system can run without a dedicated message broker. 
+
+Furthermore, NetGear currently **supports three ZeroMQ messaging patterns:** i.e `zmq.PAIR`, `zmq.REQ/zmq.REP` , and `zmq.PUB/zmq.SUB`(_ideal for live streaming_). Whereas the **supported protocol are:** [`'tcp', 'upd', 'pgm', 'inproc', 'ipc'`](#parameters-and-attributes-wrench).
 
 &nbsp; 
 
 ### Modes:
-**NetGear API has two modes of operations:**
+
+**1. PRIMARY MODES:**
+**NetGear API primarily has two modes of operations:**
   * **Send Mode:**(a.k.a Server configuration) which employs `send()` function to send frames to the client(s). You can use this function to send messages to client(s) too.
   * **Receive Mode:**(a.k.a Client configuration) which employs `recv()` function to receive frames sent by server. Client send back confirmation when frame is received successfully.
 
-out of which only one of the given modes/functions can be activated at initialization of Netgear API by using the `receive_mode` boolean parameter.
+  out of which only one of the given modes/functions can be activated at initialization of Netgear API by using the `receive_mode` boolean parameter.
+
+**2. EXCLUSIVE MODE:**
+**NetGear API in-addition to these primary modes offer a exclusive Multi-Server Mode:**
+ * **Multi-Server Mode:** In this exclusive mode, NetGear API can robustly handle multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across various device in a network at the same time. The each new device/server on network is identified on the client's end using its unique port address. Also, it exhibit a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. This mode can be activated through`multiserver_mode` option boolean attribute during Netgear API initialization. **You can learn about this mode [here]().**
 
 &nbsp; 
 
