@@ -339,8 +339,6 @@ client.close()
       * **filter(_string_):** A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode.
       * **flag(_string_):** 0 or NOBLOCK.
       * **copy(_bool_):** Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
-      * **track(_bool_):** Should the message be tracked for notification that ZMQ has finished with it? (ignored if copy=True)
-
-     **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
+      * **track(_bool_):** Should the message be tracked for notification that ZMQ has finished with it? (ignored if copy=True) **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
 7. **logging** (_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
