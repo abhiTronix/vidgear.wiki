@@ -186,6 +186,5 @@ writer.close()
      * **top:** the y-coordinate of the upper-left corner of the region
      * **width:** the width of the region
      * **height:** the height of the region
-     * :bulb: Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported.
 
 4. **`logging`**(_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
