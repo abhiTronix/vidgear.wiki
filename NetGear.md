@@ -321,17 +321,22 @@ client.close()
 ## Parameters and Attributes: :wrench: 
 1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on the mode it is working, `localhost` for Send Mode and `*` for Receive Mode.
 
-2. **port** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one sid of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. Its default value is `5555`.
+2. **port** (_string/list/port_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on network. It is used determine to which process or application a message should be delivered. 
+
+   **:warning: In Multi-Server Mode**, a unique port number must required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here]()
 
 3. **protocol** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp', 'upd', 'pgm', 'inproc', 'ipc'`.** Its default value is `'tcp'`.
 
 4. **pattern** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are the network-oriented architectural pattern that describes the flow of communication between interconnecting systems. NetGear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. Its default value is `0`(_i.e `zmq.PAIR`_). **The supported patterns are:**
    * **`0` (zmq.PAIR)**: In this pattern, the communication is bidirectional. There is no specific state stored within the socket. There can only be one connected peer. The server listens on a certain port and a client connects to it.
-   * **`1` (zmq.REQ/zmq.REP)**: In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket `zmq.REP` will block on recv() unless it has received a request. 
+   * **`1` (zmq.REQ/zmq.REP)**: In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket `zmq.REP` will block on recv() unless it has received a request.
+   * **`2` (zmq.PUB,zmq.SUB):** Publish/Subscribe is another classic pattern where senders of messages, called _publishers_, do not program the messages to be sent directly to specific receivers, called _subscribers_. Messages are published without the knowledge of what or if any subscriber of that knowledge exists. A `ZMQ.SUB` can connect to multiple `ZMQ.PUB` (publishers). No single publisher overwhelms the subscriber. The messages from both publishers are interleaved. **Tip::bulb:** _This mode is best suited for Live Streaming._
 
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
 6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters directly. **The supported attributes for `**option` dictionary are as follows:**
+      * **multiserver_mode(_bool_):** Activates exclusive [Multi-Server Mode]() if it is set to `True`.
+      * **filter(_string_):** A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode.
       * **flag(_string_):** 0 or NOBLOCK.
       * **copy(_bool_):** Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
       * **track(_bool_):** Should the message be tracked for notification that ZMQ has finished with it? (ignored if copy=True)
