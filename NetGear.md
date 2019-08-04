@@ -20,7 +20,9 @@ Furthermore, NetGear currently **supports three ZeroMQ messaging patterns:** i.e
 
 **2. EXCLUSIVE MODE:** NetGear API in-addition to these primary modes offer an exclusive Multi-Server Mode:
 
- * **Multi-Server Mode:** In this exclusive mode, NetGear API can robustly handle multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time. Each new Server on the network can be identified on the client's end by using its unique port address. Also, it exhibits a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. This mode can be activated through `multiserver_mode` boolean attribute of the [**option](#parameters-and-attributes-wrench) dictionary parameter during Netgear API initialization. **You can learn about this mode [here]().**
+ * **Multi-Server Mode:** In this exclusive mode, NetGear API can robustly handle multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time. Each new Server on the network can be identified on the client's end by using its unique port address. Also, it exhibits a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. 
+   
+    This mode can be activated through `multiserver_mode` boolean attribute of the [**option](#parameters-and-attributes-wrench) dictionary parameter during Netgear API initialization. **You can learn about this mode [here]().**
 
 &nbsp; 
 
@@ -339,6 +341,6 @@ client.close()
       * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode.
       * **flag**(_string_): 0 or NOBLOCK.
       * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
-      * **track**(_bool_): Should the message be tracked for notification that ZMQ has finished with it? (ignored if copy=True) **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
+      * **track**(_bool_): check if the message be tracked for notification that ZMQ has finished with it. (ignored if copy=True). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
 7. **logging** (_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
