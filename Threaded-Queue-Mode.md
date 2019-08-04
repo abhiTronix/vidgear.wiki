@@ -36,8 +36,8 @@ To manually alter this mode, VidGear now provides **`THREADED_QUEUE_MODE`** user
 options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. 
 ```
 #### Important::warning: 
-* This flag is not supported by ScreenGear & NetGear API's as Threaded Queue Mode is compulsory for them. 
-* This flag does not work with Live Hardware Camera Feed/Devices
+* **This flag is NOT supported by ScreenGear & NetGear API's as Threaded Queue Mode is compulsory for them.**
+* **This flag DOES NOT work with Live Hardware Camera Feed/Devices**
 
 &nbsp;
 
