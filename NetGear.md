@@ -20,7 +20,7 @@ Furthermore, NetGear currently **supports three ZeroMQ messaging patterns:** i.e
 
 **2. EXCLUSIVE MODE:** NetGear API in-addition to these primary modes offer an exclusive Multi-Server Mode:
 
- * **Multi-Server Mode:** In this exclusive mode, NetGear API can robustly handle multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across various device in a network at the same time. The each new device/server on network is identified on the client's end using its unique port address. Also, it exhibit a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. This mode can be activated through `multiserver_mode` [**option](#parameters-and-attributes-wrench) parameter boolean attribute during Netgear API initialization. **You can learn about this mode [here]().**
+ * **Multi-Server Mode:** In this exclusive mode, NetGear API can robustly handle multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time. Each new Server on the network can be identified on the client's end by using its unique port address. Also, it exhibits a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. This mode can be activated through `multiserver_mode` [**option](#parameters-and-attributes-wrench) parameter boolean attribute during Netgear API initialization. **You can learn about this mode [here]().**
 
 &nbsp; 
 
