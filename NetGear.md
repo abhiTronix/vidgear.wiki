@@ -334,7 +334,7 @@ client.close()
 
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
-6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters directly. **The supported attributes for `**option` dictionary are as follows:**
+6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters and NetGear API's internal properties directly. **The supported attributes for `**option` dictionary are as follows:**
       * **multiserver_mode(_bool_):** Activates exclusive [Multi-Server Mode]() if it is set to `True`.
       * **filter(_string_):** A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode.
       * **flag(_string_):** 0 or NOBLOCK.
