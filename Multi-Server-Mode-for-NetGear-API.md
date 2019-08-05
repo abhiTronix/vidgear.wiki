@@ -47,7 +47,8 @@ To manipulate this exclusive Multi-Server Mode, NetGear API currently provide fo
 
 ## Usage:
 
+### Important::bulb:
 
- 
+* _With this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam and then pipe them over the network to another system(a.k.a Client) at same time with insignificant latency. These frames will be transfer through NetGear API using its Multi-Server Mode through Publisher/Subscriber Messaging pattern._ 
 
-
+* _For sake of simplicity, **We will use only two unique Servers, but number of these Servers can be extended to several 100s depending upon your requirements.** All of these Servers will be transferring frames to a distant Single Client that will display it as a montage(multiple frames concatenated together)._
