@@ -19,6 +19,7 @@
 
 ### Advanced Topics
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
+* [**Multi-Server Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 * [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
 * [**Working with Audio in WriteGear**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
