@@ -66,10 +66,10 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 ## 1. Implementation using OpenCV with NetGear API:
 
 ### A. Client Code:
-Open a terminal on the remote System(_a Client, where you want to display the input frames recieved from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command: _'`hostname -I`'_** and also replace it in the following code: 
+Open a terminal on the remote System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command: _'`hostname -I`'_** and also replace it in the following code: 
 
 
-**Note::bulb: For sake of simplicity, For this example, We are using `imutils` python library API to build montages with output frames recieved from different servers(_as seen above_), Kindly install this libray with `pip install imutils`.**
+**Note::bulb: For sake of simplicity, For this example, We are using `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
 
 ```python
 # import libraries
@@ -126,6 +126,7 @@ while True:
 cv2.destroyAllWindows()
 client.close()
 ```
+&nbsp;
 
 ### B1. Server-1 Code:
 
@@ -170,6 +171,7 @@ stream.release()
 # safely close server-1
 server.close()
 ```
+&nbsp;
 
 ### B2. Server-2 Code:
 
