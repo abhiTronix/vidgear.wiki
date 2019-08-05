@@ -78,7 +78,7 @@ from vidgear.gears import NetGear
 
 Open your favorite terminal and execute the following python code:
 
-**Note::bulb:** _You can end streaming anytime on both server and client side by pressing [Ctrl+c] on your keyboard!_ 
+**Note::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
 
 ```python
 # import libraries
@@ -246,6 +246,7 @@ Open the terminal on System-1 (Server) and execute the following python code. **
 ```python
 # import libraries
 from vidgear.gears import NetGear
+import cv2
 
 stream = cv2.VideoCapture('test.mp4') #Open any video stream
 
