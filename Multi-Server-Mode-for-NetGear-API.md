@@ -58,9 +58,8 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 &nbsp;
 
-### Output:
+### Output: 🖼 
 **After executing code given below, the resulting Output video at Client's end will look something like this:**
-
 
 &nbsp;
 
