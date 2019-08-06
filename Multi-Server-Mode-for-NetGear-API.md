@@ -74,11 +74,176 @@ Open a terminal on the remote System(_a Client, where you want to display the in
 ```python
 # import libraries
 from vidgear.gears import NetGear
+from vidgear.gears import WriteGear
 from imutils import build_montages
 import cv2
 
 #activate multiserver_mode
 options = {'multiserver_mode': True}
+
+#Change the Client with your system IP address and port address of each unique Server((5566,5567) in our case), plus activate pattern Pub/Sub(`2`), `recieve_mode`, and `logging` for debugging
+client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, logging = True, **options) 
+
+#define data received dict
+data_dict = {}
+
+#Define writer with a valid name
+writer = WriteGear(output_filename = 'Output.mp4')
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try:
+		# receive data
+		data = client.recv()
+
+		# check if data received isn't None
+		if data is None:
+			break
+
+		# extract unique port address and its respective frame
+		unique_address, frame = data
+
+
+                # do something with extracted frame here
+
+
+		#get extracted frame's shape
+		(h, w) = frame.shape[:2]
+
+		# update the extracted frame in the data dictionary
+		data_dict[unique_address] = frame
+	 
+		# build a montage using data dictionary
+		montages = build_montages(data_dict.values(), (w, h), (2, 1))
+	 
+		# display the montage(s) on the screen
+		for (i, montage) in enumerate(montages):
+			cv2.imshow("Monitor at port ({})".format(i), montage)
+
+                # Write montage to writer 
+                if montage[0] == 0:
+                        writer.write(montage[1])
+
+		# detect any keypress
+		cv2.waitKey(1) & 0xFF
+
+	except KeyboardInterrupt:
+		break
+
+# finally safely close client and release resources
+cv2.destroyAllWindows()
+writer.close()
+client.close()
+```
+&nbsp;
+
+### B1. Server-1 Code:
+
+Open the terminal on System-1 (Server-1)  with a webcam connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_required by Client to identify this system_) and replace the IP address with Client's IP address copied earlier**   
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+#Open live video stream from device at index 0
+stream = cv2.VideoCapture(0) 
+
+#activate multiserver_mode
+options = {'multiserver_mode': True}
+
+#change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5566).
+server = NetGear(address = '192.168.1.xxx', port = '5566', protocol = 'tcp',  pattern = 2, receive_mode = False, logging = True, **options) # and keep rest of settings similar to Client
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		(grabbed, frame) = stream.read()
+		# read frames
+
+		# check if frame is not grabbed
+		if not grabbed:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
+stream.release()
+# safely close server-1
+server.close()
+```
+&nbsp;
+
+### B2. Server-2 Code:
+
+Similarily, Open the terminal on System-2 (Server-2) also with a webcam connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_different from System-1_) and replace the IP address with Client's IP address copied earlier**   
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+#Open live video stream from device at index 1
+stream = cv2.VideoCapture(1) 
+
+#activate multiserver_mode
+options = {'multiserver_mode': True}
+
+#change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5567) which is different from server-1.
+server = NetGear(address = '192.168.1.xxx', port = '5567', protocol = 'tcp',  pattern = 2, receive_mode = False, logging = True, **options) # and keep rest of settings similar to Client
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		(grabbed, frame) = stream.read()
+		# read frames
+
+		# check if frame is not grabbed
+		if not grabbed:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
+stream.release()
+# safely close server-2
+server.close()
+```
+
+&nbsp; 
+
+## 2. Implementation using various VidGear APIs with NetGear API:
+
+### A. Client Code:
+Open a terminal on the remote System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command _'`hostname -I`'_** and also replace it in the following code: 
+
+
+**Note::bulb: For sake of simplicity, For this example, We are using `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+from imutils import build_montages
+import cv2
+
+#activate multiserver_mode and filter `5567` port
+options = {'multiserver_mode': True, filter = '5567'}
 
 #Change the Client with your system IP address and port address of each unique Server((5566,5567) in our case), plus activate pattern Pub/Sub(`2`), `recieve_mode`, and `logging` for debugging
 client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, logging = True, **options) 
@@ -175,15 +340,16 @@ server.close()
 
 ### B2. Server-2 Code:
 
-Similarily, Open the terminal on System-2 (Server-2) also with a webcam connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_different from System-1_) and replace the IP address with Client's IP address copied earlier**   
+Now, Open the terminal on System-2 (Server-2) on a Raspberry Pi with Raspi-Camera Module connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_different from System-1_) and replace the IP address with Client's IP address copied earlier**   
 
 ```python
 # import libraries
 from vidgear.gears import NetGear
+from vidgear.gears import VideoGear
 import cv2
 
-#Open live video stream from device at index 1
-stream = cv2.VideoCapture(1) 
+#Open live video stream on Raspberry Pi Camera Module
+stream = VideoGear(enablePiCamera = True, resolution=(640, 480), framerate=60).start()
 
 #activate multiserver_mode
 options = {'multiserver_mode': True}
@@ -194,7 +360,7 @@ server = NetGear(address = '192.168.1.xxx', port = '5567', protocol = 'tcp',  pa
 # infinite loop until [Ctrl+C] is pressed
 while True:
 	try: 
-		(grabbed, frame) = stream.read()
+		frame = stream.read()
 		# read frames
 
 		# check if frame is not grabbed
@@ -213,6 +379,8 @@ while True:
 
 # safely close video stream
 stream.release()
+# safely close video stream.
+stream.stop()
 # safely close server-2
 server.close()
 ```
