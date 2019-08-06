@@ -74,7 +74,6 @@ Open a terminal on the remote System(_a Client, where you want to display the in
 ```python
 # import libraries
 from vidgear.gears import NetGear
-from vidgear.gears import WriteGear
 from imutils import build_montages
 import cv2
 
@@ -86,9 +85,6 @@ client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pa
 
 #define data received dict
 data_dict = {}
-
-#Define writer with a valid name
-writer = WriteGear(output_filename = 'Output.mp4')
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -120,10 +116,6 @@ while True:
 		for (i, montage) in enumerate(montages):
 			cv2.imshow("Monitor at port ({})".format(i), montage)
 
-                # Write montage to writer 
-                if montage[0] == 0:
-                        writer.write(montage[1])
-
 		# detect any keypress
 		cv2.waitKey(1) & 0xFF
 
@@ -132,7 +124,6 @@ while True:
 
 # finally safely close client and release resources
 cv2.destroyAllWindows()
-writer.close()
 client.close()
 ```
 &nbsp;
@@ -239,6 +230,7 @@ Open a terminal on the remote System(_a Client, where you want to display the in
 ```python
 # import libraries
 from vidgear.gears import NetGear
+from vidgear.gears import WriteGear
 from imutils import build_montages
 import cv2
 
@@ -247,6 +239,9 @@ options = {'multiserver_mode': True, filter = '5567'}
 
 #Change the Client with your system IP address and port address of each unique Server((5566,5567) in our case), plus activate pattern Pub/Sub(`2`), `recieve_mode`, and `logging` for debugging
 client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, logging = True, **options) 
+
+#Define writer with a valid name
+writer = WriteGear(output_filename = 'Output.mp4')
 
 #define data received dict
 data_dict = {}
@@ -265,7 +260,7 @@ while True:
 		unique_address, frame = data
 
 
-                # do something with extracted frame here
+		# do something with extracted frame here
 
 
 		#get extracted frame's shape
@@ -280,6 +275,9 @@ while True:
 		# display the montage(s) on the screen
 		for (i, montage) in enumerate(montages):
 			cv2.imshow("Monitor at port ({})".format(i), montage)
+			# Write montage to writer 
+			if i == 0:
+				writer.write(montage)
 
 		# detect any keypress
 		cv2.waitKey(1) & 0xFF
@@ -289,6 +287,7 @@ while True:
 
 # finally safely close client and release resources
 cv2.destroyAllWindows()
+writer.close()
 client.close()
 ```
 &nbsp;
