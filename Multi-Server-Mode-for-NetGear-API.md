@@ -7,11 +7,11 @@
 _This mode is exclusive designed NetGear API for robustly handles Multiple Servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time._ This mode can be easily be activated through `multiserver_mode` boolean attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of Netgear API during initialization.
 
 ### Key Points
-* Enables Multiple Servers messaging support with single client.
-* Number of Servers can be extended to several 100s depending upon your System Hardwares and requirements.
+* Enables Multiple Servers messaging support with a single client.
+* Number of Servers can be extended to several 100s depending upon your System Hardware and requirements.
 * Employs non-blocking Publish/Subscribe messaging pattern only.
 * Each new Server on the network can be identified on the single Client's end by using its **unique port address**.
-* API actively tracks current state of each connected Server. 
+* API actively tracks the current state of each connected Server. 
 * If all the connected servers on the network get disconnected, the client itself automatically exits to save resources. 
 
 &nbsp;
@@ -39,7 +39,7 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
   options = {multiserver_mode:True} #activates Multi-Server Mode
   ```
 
-* `filter(string)`: A custom user-defined filter to allow only specific Server port at the Clients-End in Multi-Server Mode. Therefore only Server port for certain signature/value will be allowed to send data to the client.  It usage is as follows:
+* `filter(string)`: A custom user-defined filter to allow only specific Server port at the Clients-End in Multi-Server Mode. Therefore only Server port for certain signature/value will be allowed to send data to the client.  It can be used as follows:
   ```python
   options = {multiserver_mode:True, filter:'5565'} #activate Multi-Server Mode and set filter to allow data from port 5565 only
   ```
@@ -48,15 +48,8 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 # Usage:
 
-### Important::bulb:
+_For sake of simplicity in these examples, **We will use only two unique Servers, but the number of these Servers can be extended to several 100s depending upon your requirements.** All of these Servers will be transferring frames to a sole Client that will display received outputs as a montage(multiple frames concatenated together)._
 
-* _In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam and then pipe them over the network to another system(a.k.a Client) at same time with insignificant latency. These frames will be transfer through NetGear API using its Multi-Server Mode through Publisher/Subscriber Messaging pattern._ 
-
-* _For sake of simplicity, **We will use only two unique Servers, but number of these Servers can be extended to several 100s depending upon your requirements.** All of these Servers will be transferring frames to a distant Single Client that will display it as a montage(multiple frames concatenated together)._
-
-* _If all the connected servers on the network get disconnected, the Client itself automatically exits too._
-
-&nbsp;
 
 ### Output: 🖼 
 **After executing code given below, the resulting Output video at Client's end will look something like this:**
@@ -65,11 +58,13 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 ## 1. Implementation using OpenCV with NetGear API:
 
+_In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then pipe them over the network to another system(a.k.a Client) at the same time with insignificant latency. These frames will be transferred through NetGear API using its Multi-Server Mode through Publisher/Subscriber Messaging pattern. If all the connected servers on the network get disconnected, the Client itself automatically exits too._
+
 ### A. Client Code:
 Open a terminal on the System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command: _'`hostname -I`'_** and also replace it in the following code: 
 
 
-**Note::bulb: For sake of simplicity, For this example, We are using `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
+**Note::bulb: For building montages with simplicity, We are going to use `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
 
 ```python
 # import libraries
@@ -225,7 +220,7 @@ server.close()
 Open a terminal on the remote System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command _'`hostname -I`'_** and also replace it in the following code: 
 
 
-**Note::bulb: For sake of simplicity, For this example, We are using `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
+**Note::bulb: Again, for building montages with simplicity, We are going to use `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
 
 ```python
 # import libraries
