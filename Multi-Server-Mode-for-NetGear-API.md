@@ -60,7 +60,7 @@ _For sake of simplicity in these examples, **We will use only two unique Servers
 
 ## 1. Implementation using OpenCV with NetGear API:
 
-_In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then pipe them over the network to another system(a.k.a Client) at the same time with insignificant latency. These frames will be transferred through NetGear API using its Multi-Server Mode through Publisher/Subscriber Messaging pattern._
+_In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then transferred over the network to another system(a.k.a Client) at the same time through NetGear API using its Multi-Server Mode through **Publisher/Subscriber** Messaging pattern with insignificant latency.._
 
 ### A. Client's End Code:
 Open a terminal on the System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command: _'`hostname -I`'_** and also replace it in the following code: 
