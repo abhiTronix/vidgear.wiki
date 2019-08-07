@@ -337,7 +337,7 @@ client.close()
 
 6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters and NetGear API's internal properties directly. **The supported attributes for `**option` dictionary are as follows:**
       * **multiserver_mode**(_bool_): Activates exclusive [Multi-Server Mode](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`.
-      * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API/parameters).
+      * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#parameters).
       * **flag**(_string_): 0 or NOBLOCK.
       * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
       * **track**(_bool_): check if the message is tracked for notification that ZMQ has finished with it. (ignored if copy=True). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
