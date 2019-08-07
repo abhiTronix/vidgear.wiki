@@ -18,11 +18,9 @@ Furthermore, NetGear currently **supports three ZeroMQ messaging patterns:** i.e
 
     out of which only one of the given modes/functions can be activated at initialization of Netgear API by using the `receive_mode` boolean parameter.
 
-**2. EXCLUSIVE MODE:** NetGear API in-addition to these primary modes offer an exclusive Multi-Server Mode:
+**2. EXCLUSIVE MODE:** In addition to these primary modes, NetGear API offers an exclusive Multi-Server Mode:
 
- * **Multi-Server Mode:** In this exclusive mode, NetGear API robustly handles multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time. Each new Server on the network can be identified on the client's end by using its unique port address. Also, it exhibits a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. 
-   
-    This mode can be activated through `multiserver_mode` boolean attribute of the [**option](#parameters-and-attributes-wrench) dictionary parameter during Netgear API initialization. **You can learn about this mode [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API).**
+ * **Multi-Server Mode:** In this exclusive mode, NetGear API robustly handles multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time. Each new Server on the network can be identified on the client's end by using its unique port address. Also, it exhibits a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. This mode can be activated through `multiserver_mode` boolean attribute of the [**option](#parameters-and-attributes-wrench) dictionary parameter during Netgear API initialization. **You can learn about this mode [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API).**
 
 &nbsp; 
 
@@ -324,9 +322,9 @@ client.close()
 ## Parameters and Attributes: :wrench: 
 1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on the mode it is working, `localhost` for Send Mode and `*` for Receive Mode.
 
-2. **port** (_string/list/port_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on network. It is used determine to which process or application a message should be delivered. 
+2. **port** (_string/list/port_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. 
 
-   **:warning: In Multi-Server Mode**, a unique port number must required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here]()
+   **:warning: In Multi-Server Mode**, a unique port number must be required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here]()
 
 3. **protocol** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp', 'upd', 'pgm', 'inproc', 'ipc'`.** Its default value is `'tcp'`.
 
@@ -338,10 +336,10 @@ client.close()
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
 6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters and NetGear API's internal properties directly. **The supported attributes for `**option` dictionary are as follows:**
-      * **multiserver_mode**(_bool_): Activates exclusive [Multi-Server Mode]() if it is set to `True`.
-      * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode.
+      * **multiserver_mode**(_bool_): Activates exclusive [Multi-Server Mode](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`.
+      * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API/parameters).
       * **flag**(_string_): 0 or NOBLOCK.
       * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
-      * **track**(_bool_): check if the message be tracked for notification that ZMQ has finished with it. (ignored if copy=True). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
+      * **track**(_bool_): check if the message is tracked for notification that ZMQ has finished with it. (ignored if copy=True). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
 7. **logging** (_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
