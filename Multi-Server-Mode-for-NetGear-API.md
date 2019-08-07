@@ -58,9 +58,9 @@ _For sake of simplicity in these examples, **We will use only two unique Servers
 
 ## 1. Implementation using OpenCV with NetGear API:
 
-_In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then pipe them over the network to another system(a.k.a Client) at the same time with insignificant latency. These frames will be transferred through NetGear API using its Multi-Server Mode through Publisher/Subscriber Messaging pattern. If all the connected servers on the network get disconnected, the Client itself automatically exits too._
+_In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then pipe them over the network to another system(a.k.a Client) at the same time with insignificant latency. These frames will be transferred through NetGear API using its Multi-Server Mode through Publisher/Subscriber Messaging pattern._
 
-### A. Client Code:
+### A. Client's End Code:
 Open a terminal on the System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command: _'`hostname -I`'_** and also replace it in the following code: 
 
 
@@ -123,7 +123,7 @@ client.close()
 ```
 &nbsp;
 
-### B1. Server-1 Code:
+### B1. Server-1's End Code:
 
 Open the terminal on System-1 (Server-1)  with a webcam connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_required by Client to identify this system_) and replace the IP address with Client's IP address copied earlier**   
 
@@ -168,7 +168,7 @@ server.close()
 ```
 &nbsp;
 
-### B2. Server-2 Code:
+### B2. Server-2's End Code:
 
 Similarily, Open the terminal on System-2 (Server-2) also with a webcam connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_different from System-1_) and replace the IP address with Client's IP address copied earlier**   
 
@@ -216,7 +216,9 @@ server.close()
 
 ## 2. Implementation using various VidGear APIs with NetGear API:
 
-### A. Client Code:
+_In this example, we will capture live frames from different Servers(consisting of a Raspberry Pi with RaspiCamera Module and a computer system with webcam) using various VidGear APIs(such as **CamGear** and **PiGear**) and then pipe them over the network through NetGear API to another system(a.k.a Client) at the same time where it will be stored as a valid video file using **WriteGear** API. **Also, we are going to implement a [`filter`](#parameters) at Client's end to filter out input data from only one of the give Servers**_
+
+### A. Client's End Code:
 Open a terminal on the remote System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command _'`hostname -I`'_** and also replace it in the following code: 
 
 
@@ -287,17 +289,18 @@ client.close()
 ```
 &nbsp;
 
-### B1. Server-1 Code:
+### B1. Server-1's End Code:
 
 Open the terminal on System-1 (Server-1)  with a webcam connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_required by Client to identify this system_) and replace the IP address with Client's IP address copied earlier**   
 
 ```python
 # import libraries
 from vidgear.gears import NetGear
+from vidgear.gears import CamGear
 import cv2
 
 #Open live video stream from device at index 0
-stream = cv2.VideoCapture(0) 
+stream = CamGear(source=0).start()
 
 #activate multiserver_mode
 options = {'multiserver_mode': True}
@@ -308,7 +311,7 @@ server = NetGear(address = '192.168.1.xxx', port = '5566', protocol = 'tcp',  pa
 # infinite loop until [Ctrl+C] is pressed
 while True:
 	try: 
-		(grabbed, frame) = stream.read()
+		frame = stream.read()
 		# read frames
 
 		# check if frame is not grabbed
@@ -325,25 +328,25 @@ while True:
 		#break the infinite loop
 		break
 
-# safely close video stream
-stream.release()
+# safely close video stream.
+stream.stop()
 # safely close server-1
 server.close()
 ```
 &nbsp;
 
-### B2. Server-2 Code:
+### B2. Server-2's End Code:
 
 Now, Open the terminal on System-2 (Server-2) on a Raspberry Pi with Raspi-Camera Module connected to it and execute the following python code. **Also, remember to assign and write down a unique port address(_different from System-1_) and replace the IP address with Client's IP address copied earlier**   
 
 ```python
 # import libraries
 from vidgear.gears import NetGear
-from vidgear.gears import VideoGear
+from vidgear.gears import PiGear
 import cv2
 
 #Open live video stream on Raspberry Pi Camera Module
-stream = VideoGear(enablePiCamera = True, resolution=(640, 480), framerate=60).start()
+stream = PiGear(resolution=(640, 480), framerate=60).start()
 
 #activate multiserver_mode
 options = {'multiserver_mode': True}
@@ -371,8 +374,6 @@ while True:
 		#break the infinite loop
 		break
 
-# safely close video stream
-stream.release()
 # safely close video stream.
 stream.stop()
 # safely close server-2
