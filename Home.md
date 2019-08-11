@@ -38,7 +38,7 @@ VidGear is built with multi-threaded **Gears** each with some unique function/me
 &nbsp;
 
 ## Need Help?
-* [FAQ & Troubleshooting](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
-* [Reporting Issue](reporting-issue)
+* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
+* [**Reporting Issue**](reporting-issue)
 
 
