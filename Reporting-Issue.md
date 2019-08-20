@@ -11,6 +11,6 @@
   
 ### 2. Report the Issue
 
-  * When reporting an issue, please follow the *Issue Templates*.
+  * When reporting an issue, **please follow the _Issue Templates_**
   * Attach *Images/screenshots* if you have one.
   * Finally, Report your issue [here ➶](https://github.com/abhiTronix/vidgear/issues/new/choose)
