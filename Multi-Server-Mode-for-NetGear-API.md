@@ -58,7 +58,7 @@ _For sake of simplicity in these examples, **We will use only two unique Servers
 
 &nbsp;
 
-## 1. Bare-Minimum Multi-Server Mode implementation using OpenCV with NetGear API:
+## 1. Multi-Server Mode implementation using OpenCV with NetGear API:
 
 _In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then transferred over the network to another system(a.k.a Client) at the same time through NetGear API using its Multi-Server Mode through **Publisher/Subscriber** Messaging pattern with insignificant latency.._
 
@@ -70,6 +70,7 @@ Open a terminal on the System(_a Client, where you want to display the input fra
 
 ```python
 # import libraries
+# import libraries
 from vidgear.gears import NetGear
 from imutils import build_montages
 import cv2
@@ -78,10 +79,10 @@ import cv2
 options = {'multiserver_mode': True}
 
 #Change the Client with your system IP address and port address of each unique Server((5566,5567) in our case), plus activate pattern Pub/Sub(`2`), `recieve_mode`, and `logging` for debugging
-client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, logging = True, **options) 
+client = NetGear(port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, **options) 
 
-#define data received dict
-data_dict = {}
+#define frame received dict
+frame_dict = {}
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -97,21 +98,22 @@ while True:
 		unique_address, frame = data
 
 
-                # do something with extracted frame here
+		# do something with extracted frame here
 
 
 		#get extracted frame's shape
 		(h, w) = frame.shape[:2]
 
-		# update the extracted frame in the data dictionary
-		data_dict[unique_address] = frame
+		# update the extracted frame in the frame dictionary
+		frame_dict[unique_address] = frame
 	 
 		# build a montage using data dictionary
-		montages = build_montages(data_dict.values(), (w, h), (2, 1))
+		montages = build_montages(frame_dict.values(), (w, h), (2, 1))
 	 
 		# display the montage(s) on the screen
 		for (i, montage) in enumerate(montages):
-			cv2.imshow("Monitor at port ({})".format(i), montage)
+
+			cv2.imshow("Montage Footage {}".format(i), montage)
 
 		# detect any keypress
 		cv2.waitKey(1) & 0xFF
@@ -122,6 +124,7 @@ while True:
 # finally safely close client and release resources
 cv2.destroyAllWindows()
 client.close()
+
 ```
 &nbsp;
 
@@ -141,7 +144,7 @@ stream = cv2.VideoCapture(0)
 options = {'multiserver_mode': True}
 
 #change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5566).
-server = NetGear(address = '192.168.1.xxx', port = '5566', protocol = 'tcp',  pattern = 2, receive_mode = False, logging = True, **options) # and keep rest of settings similar to Client
+server = NetGear(address = 192.168.x.x, port = '5566', protocol = 'tcp',  pattern = 2, receive_mode = False, **options) # and keep rest of settings similar to Client
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -163,7 +166,7 @@ while True:
 		#break the infinite loop
 		break
 
-# safely close video stream
+# safely close video stream.
 stream.release()
 # safely close server-1
 server.close()
@@ -185,8 +188,8 @@ stream = cv2.VideoCapture(1)
 #activate multiserver_mode
 options = {'multiserver_mode': True}
 
-#change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5567) which is different from server-1.
-server = NetGear(address = '192.168.1.xxx', port = '5567', protocol = 'tcp',  pattern = 2, receive_mode = False, logging = True, **options) # and keep rest of settings similar to Client
+#change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5566).
+server = NetGear(address = 192.168.x.x, port = '5567', protocol = 'tcp',  pattern = 2, receive_mode = False, **options) # and keep rest of settings similar to Client
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -208,11 +211,12 @@ while True:
 		#break the infinite loop
 		break
 
-# safely close video stream
+# safely close video stream.
 stream.release()
-# safely close server-2
+# safely close server-1
 server.close()
 ```
+
 
 &nbsp; 
 
