@@ -166,7 +166,8 @@ from vidgear.gears import NetGear
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
 
-options = {flag = 0, copy = False, track = False}
+options = {flag : 0, copy : False, track : False}
+
 #change following IP address '192.168.1.xxx' with yours
 server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
@@ -204,7 +205,8 @@ writer.close()
 from vidgear.gears import NetGear
 import cv2
 
-options = {flag = 0, copy = False, track = False}
+options = {flag : 0, copy : False, track : False}
+
 #change following IP address '192.168.1.xxx' with yours
 client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
 
@@ -248,7 +250,8 @@ import cv2
 
 stream = cv2.VideoCapture('test.mp4') #Open any video stream
 
-options = {flag = 0, copy = False, track = False}
+options = {flag : 0, copy : False, track : False}
+
 #change following IP address '192.168.1.xxx' with yours
 server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
@@ -286,7 +289,8 @@ writer.close()
 from vidgear.gears import NetGear
 import cv2
 
-options = {flag = 0, copy = False, track = False}
+options = {flag : 0, copy : False, track : False}
+
 #change following IP address '192.168.1.xxx' with yours
 client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
 
