@@ -19,7 +19,7 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 ---
 
 ### Important :warning:
-
+* **AVOID using NetGear API with other VidGear's Video Capture API's (such as CamGear & PiGear) directly in Multi-Server Mode, instead stick to simple OpenCV methods(_usage given below_) to avoid undesired LATENCY.**
 * **In Multi-Server Mode:**
     * _A unique [`port`](netgear#parameters-and-attributes-wrench) address MUST be assigned to each Server on the network. **NOT a single port address must match!**_
     * _A list/tuple of [`port`](netgear#parameters-and-attributes-wrench) addresses of each connected Server must be provided at Client's end._
@@ -58,7 +58,7 @@ _For sake of simplicity in these examples, **We will use only two unique Servers
 
 &nbsp;
 
-## 1. Implementation using OpenCV with NetGear API:
+## Bare-Minimum Multi-Server Mode implementation using OpenCV with NetGear API:
 
 _In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then transferred over the network to another system(a.k.a Client) at the same time through NetGear API using its Multi-Server Mode through **Publisher/Subscriber** Messaging pattern with insignificant latency.._
 
@@ -216,7 +216,9 @@ server.close()
 
 &nbsp; 
 
-## 2. Implementation using various VidGear APIs with NetGear API:
+
+
+## 2. Advanced Multi-Server Mode implementation with Message Transfer Support:
 
 _In this example, we will capture live frames from different Servers(consisting of a Raspberry Pi with RaspiCamera Module and a computer system with webcam) using various VidGear APIs(such as **CamGear** and **PiGear**) and then pipe them over the network through NetGear API to another system(a.k.a Client) at the same time where it will be stored as a valid video file using **WriteGear** API. **Also, we are going to implement a [`filter`](#parameters) at Client's end to filter out input data from only one of the give Servers**_
 
