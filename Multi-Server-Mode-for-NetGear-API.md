@@ -34,7 +34,7 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 ## Parameters:
 
-**1. To manipulate this exclusive Multi-Server Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
+**To manipulate this exclusive Multi-Server Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
 * `multiserver_mode` (_bool_): This attribute activates Multi-Server Mode if it is set to `True`. It usage is as follows:
     ```python
