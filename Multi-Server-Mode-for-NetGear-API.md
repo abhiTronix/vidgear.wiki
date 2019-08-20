@@ -58,7 +58,7 @@ _For sake of simplicity in these examples, **We will use only two unique Servers
 
 &nbsp;
 
-## Bare-Minimum Multi-Server Mode implementation using OpenCV with NetGear API:
+## 1. Bare-Minimum Multi-Server Mode implementation using OpenCV with NetGear API:
 
 _In this example, we will capture live frames from Multiple Systems(a.k.a Servers) with a webcam using **OpenCV computer vision library** and then transferred over the network to another system(a.k.a Client) at the same time through NetGear API using its Multi-Server Mode through **Publisher/Subscriber** Messaging pattern with insignificant latency.._
 
