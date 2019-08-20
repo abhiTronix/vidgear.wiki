@@ -367,14 +367,18 @@ while True:
 		# read frames
 
 		# check if frame is not grabbed
-		if not grabbed:
+		if frame is None:
 			#if True break the infinite loop
 			break
 
+
 		# do something with frame here
 
-		# send frame to server
-		server.send(frame)
+
+		text = "Hello, I'm Server-2 at Port Address: 5567."
+
+		# send frame and data through server
+		server.send(frame, message = text)
 	
 	except KeyboardInterrupt:
 		#break the infinite loop
