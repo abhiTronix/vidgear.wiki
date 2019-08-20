@@ -166,7 +166,7 @@ from vidgear.gears import NetGear
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
 
-options = {flag = '0', copy = False, track = False}
+options = {flag = 0, copy = False, track = False}
 #change following IP address '192.168.1.xxx' with yours
 server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
@@ -204,7 +204,7 @@ writer.close()
 from vidgear.gears import NetGear
 import cv2
 
-options = {flag = '0', copy = False, track = False}
+options = {flag = 0, copy = False, track = False}
 #change following IP address '192.168.1.xxx' with yours
 client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
 
@@ -248,7 +248,7 @@ import cv2
 
 stream = cv2.VideoCapture('test.mp4') #Open any video stream
 
-options = {flag = '0', copy = False, track = False}
+options = {flag = 0, copy = False, track = False}
 #change following IP address '192.168.1.xxx' with yours
 server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
@@ -286,7 +286,7 @@ writer.close()
 from vidgear.gears import NetGear
 import cv2
 
-options = {flag = '0', copy = False, track = False}
+options = {flag = 0, copy = False, track = False}
 #change following IP address '192.168.1.xxx' with yours
 client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
 
@@ -338,7 +338,7 @@ client.close()
 6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters and NetGear API's internal properties directly. **The supported attributes for `**option` dictionary are as follows:**
       * **multiserver_mode**(_bool_): Activates exclusive [Multi-Server Mode](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`.
       * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#parameters).
-      * **flag**(_string_): 0 or NOBLOCK.
+      * **flag**(_int_): It can be either `0` or `zmq.NOBLOCK`_( i.e. 1)_.
       * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
       * **track**(_bool_): check if the message is tracked for notification that ZMQ has finished with it. (ignored if copy=True). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
