@@ -235,21 +235,17 @@ Open a terminal on the remote System(_a Client, where you want to display the in
 ```python
 # import libraries
 from vidgear.gears import NetGear
-from vidgear.gears import WriteGear
 from imutils import build_montages
 import cv2
 
-#activate multiserver_mode and filter `5567` port
-options = {'multiserver_mode': True, filter = '5567'}
+#activate multiserver_mode
+options = {'multiserver_mode': True, flag : 0, copy : False, track : False}
 
 #Change the Client with your system IP address and port address of each unique Server((5566,5567) in our case), plus activate pattern Pub/Sub(`2`), `recieve_mode`, and `logging` for debugging
-client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, logging = True, **options) 
+client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, **options) 
 
-#Define writer with a valid name
-writer = WriteGear(output_filename = 'Output.mp4')
-
-#define data received dict
-data_dict = {}
+#define frame received dict
+frame_dict = {}
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -261,28 +257,28 @@ while True:
 		if data is None:
 			break
 
-		# extract unique port address and its respective frame
-		unique_address, frame = data
+		# extract unique port address and its respective frame and data
+		unique_address, received_data, frame = data
 
 
-		# do something with extracted frame here
+		# do something with extracted frame and data here
+
+		cv2.putText(frame, received_data, (10, frame.shape[0] - 10),cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255,0),2)
 
 
 		#get extracted frame's shape
 		(h, w) = frame.shape[:2]
 
-		# update the extracted frame in the data dictionary
-		data_dict[unique_address] = frame
+		# update the extracted frame in the frame dictionary
+		frame_dict[unique_address] = frame
 	 
 		# build a montage using data dictionary
-		montages = build_montages(data_dict.values(), (w, h), (2, 1))
+		montages = build_montages(frame_dict.values(), (w, h), (2, 1))
 	 
 		# display the montage(s) on the screen
 		for (i, montage) in enumerate(montages):
-			cv2.imshow("Monitor at port ({})".format(i), montage)
-			# Write montage to writer 
-			if i == 0:
-				writer.write(montage)
+
+			cv2.imshow("Montage Footage {}".format(i), montage)
 
 		# detect any keypress
 		cv2.waitKey(1) & 0xFF
@@ -292,7 +288,6 @@ while True:
 
 # finally safely close client and release resources
 cv2.destroyAllWindows()
-writer.close()
 client.close()
 ```
 &nbsp;
@@ -308,10 +303,10 @@ from vidgear.gears import CamGear
 import cv2
 
 #Open live video stream from device at index 0
-stream = cv2.VideoCapture(1) 
+stream = cv2.VideoCapture(0) 
 
 #activate multiserver_mode
-options = {'multiserver_mode': True}
+options = {'multiserver_mode': True, flag : 0, copy : False, track : False}
 
 #change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5566).
 server = NetGear(address = 192.168.x.x, port = '5566', protocol = 'tcp',  pattern = 2, receive_mode = False, **options) # and keep rest of settings similar to Client
