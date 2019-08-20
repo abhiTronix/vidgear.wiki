@@ -8,6 +8,7 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 ### Key Points
 * Enables Multiple Servers messaging support with a single client.
+* Ability to [send any additional data](#2-advanced-multi-server-mode-implementation-with-message-transfer-and-custom-filter-support) along with frames in real-time.
 * Number of Servers can be extended to several 100s depending upon your System Hardware and requirements.
 * Employs non-blocking Publish/Subscribe messaging pattern only.
 * Each new Server on the network can be identified on the single Client's end by using its **unique port address**.
@@ -33,18 +34,18 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 ## Parameters:
 
-**To manipulate this exclusive Multi-Server Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
+**1. To manipulate this exclusive Multi-Server Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
 * `multiserver_mode` (_bool_): This attribute activates Multi-Server Mode if it is set to `True`. It usage is as follows:
-  ```python
-  options = {multiserver_mode:True} #activates Multi-Server Mode
-  ```
-  **:bulb: See its usage example [below](#1-implementation-using-opencv-with-netgear-api)**
+    ```python
+    options = {multiserver_mode:True} #activates Multi-Server Mode
+    ```
+    **:bulb: See its usage example [below](#1-implementation-using-opencv-with-netgear-api)**
 
 * `filter` (_string_): A custom user-defined filter to allow only specific Server port at the Clients-End in Multi-Server Mode. Therefore only Server port for certain signature/value will be allowed to send data to the client.  It can be used as follows:
   ```python
   options = {multiserver_mode:True, filter:'5565'} #activate Multi-Server Mode and set filter to allow data from port 5565 only
-  ```
+
   **:bulb: See its usage example [below](#2-implementation-using-various-vidgear-apis-with-netgear-api)**
 
 &nbsp;
@@ -223,12 +224,14 @@ server.close()
 
 
 
-## 2. Advanced Multi-Server Mode implementation with Message Transfer Support:
+## 2. Advanced Multi-Server Mode implementation with Message Transfer and Custom Filter Support:
 
-_In this example, we will capture live frames from different Servers(consisting of a Raspberry Pi with RaspiCamera Module and a computer system with webcam) using various VidGear APIs(such as **CamGear** and **PiGear**) and then pipe them over the network through NetGear API to another system(a.k.a Client) at the same time where it will be stored as a valid video file using **WriteGear** API. **Also, we are going to implement a [`filter`](#parameters) at Client's end to filter out input data from only one of the give Servers**_
+#### In this example we will perform following tasks:
+* _**We will capture live frames and additional data(text message in this example) using [`message` parameter in `send()` function](https://github.com/abhiTronix/vidgear/blob/8f7153cbd822da9a669cd292dc46ae4cdb8e457d/vidgear/gears/netgear.py#L423) of NetGear API**, from different Servers(consisting of a Raspberry Pi with RaspiCamera Module and a PC with webcam) and then pipe them over the network to another remote system(a.k.a Client) at the realtime._
+* _**We are going to implement a [`filter`](#parameters)** at Client's end to filter out input data from only one of the give Servers_
 
 ### A. Client's End Code:
-Open a terminal on the remote System(_a Client, where you want to display the input frames received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command _'`hostname -I`'_** and also replace it in the following code: 
+Open a terminal on the remote System(_a Client, where you want to display the input frames and additional data received from Multiple Servers_) and execute the following python code. **Remember the IP-address of this system(_required at Server's end_) by executing the command _'`hostname -I`'_** and also replace it in the following code: 
 
 
 **Note::bulb: Again, for building montages with simplicity, We are going to use `imutils` python library function to build montages with output frames received from different servers(_as has seen above_), Kindly install this library with `pip install imutils`.**
@@ -239,8 +242,8 @@ from vidgear.gears import NetGear
 from imutils import build_montages
 import cv2
 
-#activate multiserver_mode
-options = {'multiserver_mode': True, flag : 0, copy : False, track : False}
+#activate multiserver_mode and filter 5567
+options = {'multiserver_mode': True, filter: 5567, flag : 0, copy : False, track : False}
 
 #Change the Client with your system IP address and port address of each unique Server((5566,5567) in our case), plus activate pattern Pub/Sub(`2`), `recieve_mode`, and `logging` for debugging
 client = NetGear(address = 192.168.x.x, port = (5566,5567), protocol = 'tcp', pattern = 2, receive_mode = True, **options) 
@@ -258,7 +261,7 @@ while True:
 		if data is None:
 			break
 
-		# extract unique port address and its respective frame and data
+		# extract unique port address and its respective frame and received data
 		unique_address, received_data, frame = data
 
 
@@ -323,7 +326,7 @@ while True:
 			#if True break the infinite loop
 			break
 
-		# do something with frame here
+		# do something with frame and data(to be sent) here
 
 		text = "Hello, I'm Server-1 at Port Address: 5566."
 
@@ -355,7 +358,7 @@ import cv2
 stream = PiGear(resolution=(640, 480), framerate=60).start()
 
 #activate multiserver_mode
-options = {'multiserver_mode': True}
+options = {'multiserver_mode': True, flag : 0, copy : False, track : False}
 
 #change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5567) which is different from server-1.
 server = NetGear(address = '192.168.1.xxx', port = '5567', protocol = 'tcp',  pattern = 2, receive_mode = False, logging = True, **options) # and keep rest of settings similar to Client
@@ -372,8 +375,7 @@ while True:
 			break
 
 
-		# do something with frame here
-
+		# do something with frame and data(to be sent) here
 
 		text = "Hello, I'm Server-2 at Port Address: 5567."
 
