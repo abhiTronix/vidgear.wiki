@@ -159,7 +159,7 @@ while True:
 
 		# do something with frame here
 
-		# send frame to server
+		# send frame through server
 		server.send(frame)
 	
 	except KeyboardInterrupt:
@@ -204,7 +204,7 @@ while True:
 
 		# do something with frame here
 
-		# send frame to server
+		# send frame through server
 		server.send(frame)
 	
 	except KeyboardInterrupt:
