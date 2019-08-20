@@ -8,7 +8,7 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 
 ### Key Points
 * Enables Multiple Servers messaging support with a single client.
-* Ability to [send any additional data](#2-advanced-multi-server-mode-implementation-with-message-transfer-and-custom-filter-support) along with frames in real-time.
+* Ability to [send any additional data](#2-advanced-multi-server-mode-implementation-with-custom-message-transfer-and-filter-support) along with frames in real-time.
 * Number of Servers can be extended to several 100s depending upon your System Hardware and requirements.
 * Employs non-blocking Publish/Subscribe messaging pattern only.
 * Each new Server on the network can be identified on the single Client's end by using its **unique port address**.
@@ -236,7 +236,7 @@ server.close()
 
 
 
-## 2. Advanced Multi-Server Mode implementation with Message Transfer and Custom Filter Support:
+## 2. Advanced Multi-Server Mode implementation with Custom Message Transfer and Filter Support:
 
 #### In this example we will perform following tasks:
 * _**We will capture live frames and additional data(text message in this example) using [`message` parameter in `send()` function](https://github.com/abhiTronix/vidgear/blob/8f7153cbd822da9a669cd292dc46ae4cdb8e457d/vidgear/gears/netgear.py#L423) of NetGear API**, from different Servers(consisting of a Raspberry Pi with RaspiCamera Module and a PC with webcam) and then pipe them over the network to another remote system(a.k.a Client) at the realtime._
