@@ -19,13 +19,14 @@ _This mode is exclusive designed NetGear API for robustly handles Multiple Serve
 ---
 
 ### Important :warning:
-* **AVOID using NetGear API with other VidGear's Video Capture API's (such as CamGear & PiGear) directly in Multi-Server Mode, instead stick to simple OpenCV methods(_usage given below_) to avoid undesired LATENCY.**
+
 * **In Multi-Server Mode:**
     * _A unique [`port`](netgear#parameters-and-attributes-wrench) address MUST be assigned to each Server on the network. **NOT a single port address must match!**_
     * _A list/tuple of [`port`](netgear#parameters-and-attributes-wrench) addresses of each connected Server must be provided at Client's end._
     * _The network IP [`address`](netgear#parameters-and-attributes-wrench) value of each Server MUST exactly match the Client._ 
     * _If all the connected servers on the network get disconnected, the Client itself automatically exits to save resources._
 * **This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
+* **In Multi-Server Mode, When running both servers and client on the same local machine on the different commandline windows, Try to avoid using NetGear API with other VidGear's Video Capture API's (such as CamGear/PiGear), instead stick to simple OpenCV methods(_usage given below_) to avoid undesired latency.**
 ---
 
 &nbsp;
