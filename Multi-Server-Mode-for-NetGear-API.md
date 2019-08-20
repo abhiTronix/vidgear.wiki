@@ -308,18 +308,18 @@ from vidgear.gears import CamGear
 import cv2
 
 #Open live video stream from device at index 0
-stream = CamGear(source=0).start()
+stream = cv2.VideoCapture(1) 
 
 #activate multiserver_mode
 options = {'multiserver_mode': True}
 
 #change following IP address '192.168.1.xxx' with Client's IP address and assign unique port address(for e.g 5566).
-server = NetGear(address = '192.168.1.xxx', port = '5566', protocol = 'tcp',  pattern = 2, receive_mode = False, logging = True, **options) # and keep rest of settings similar to Client
+server = NetGear(address = 192.168.x.x, port = '5566', protocol = 'tcp',  pattern = 2, receive_mode = False, **options) # and keep rest of settings similar to Client
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
 	try: 
-		frame = stream.read()
+		(grabbed, frame) = stream.read()
 		# read frames
 
 		# check if frame is not grabbed
@@ -329,15 +329,17 @@ while True:
 
 		# do something with frame here
 
-		# send frame to server
-		server.send(frame)
+		text = "Hello, I'm Server-1 at Port Address: 5566."
+
+		# send frame and data through server
+		server.send(frame, message = text)
 	
 	except KeyboardInterrupt:
 		#break the infinite loop
 		break
 
 # safely close video stream.
-stream.stop()
+stream.release()
 # safely close server-1
 server.close()
 ```
