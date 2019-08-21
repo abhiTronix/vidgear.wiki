@@ -25,7 +25,6 @@ Frequently Asked Questions:
 18. [How do I report an issue?](#18-how-do-i-report-an-issue)
 19. [How to install VidGear Python Library?](#19-how-to-install-vidgear-python-library)
 20. [Can I use VidGear API in my project commercially?](#20-can-i-use-vidgear-api-in-my-project-commercially)
-21. [Why is VidGear a thing?](#21-why-is-vidgear-a-thing)  
 
 ----
 
@@ -35,11 +34,11 @@ Frequently Asked Questions:
 
 ### 1. Gears, What are these?
 **Answer:** See [Gears, What are these?](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
+&nbsp;
 
 ### 2. "VidGear is ultrafast". But How?
 
 **Answer:** 
-
 > VidGear is ultrafast
 **Yes, but in the sense that it does video processing operation in a well-organized and most competent way possible.** Depending on your video file type, codecs, and the physical hardware of your machine, much of your video processing is actually being consumed by reading and decoding the next frame in the video file by [OpenCV VideoCapture API's `.read()`](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a473055e77dd7faa4d26d686226b292c1) function to poll another frame from your video file.
 
@@ -67,14 +66,19 @@ VidGear APIs in simple words utilizes multi-threading to switch the video proces
 ### 7. How to play YouTube Live Stream with CamGear?
 **Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/CamGear#2-camgear-api-with-live-youtube-piplineing-using-video-url) and just replace the URL with yours.
 &nbsp;
+
 ### 8. How to use Color Manipulation in CamGear?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation-for-video-source)
+&nbsp;
+
 ### 9. How to use real-time Video Stabilization?
 **Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-real-time-stabilization-with-other-vidgear-multi-threaded-gears)
 ### 10. What FFmpeg features are supported by WriteGear?
 **Answer:** WriteGear allows us to exploit almost all available parameters(`framerate, bitrate, codecs, format, and size, etc.`) supported by FFmpeg, effortlessly and flexibly. To provide this functionality, WriteGear contains `**output_param` dictionary parameter, [see its usage here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
 
 If an FFmpeg feature/parameter doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+&nbsp;
+
 ### 11. How to install OpenCV and FFmpeg correctly? 
 **Answer:** 
 * **OpenCV:** For OpenCV installation, you can follow these online tutorials for [linux][OpenCV-linux] and [raspberry pi][OpenCV-pi], otherwise, install it via pip:
@@ -83,10 +87,12 @@ If an FFmpeg feature/parameter doesn't work for you then [report an issue](https
  ```
 
 * **FFmpeg:** Follow this [dedicated Wiki Page](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.
+&nbsp;
 
 ### 12. How to receive frames & data from multiple Servers at the same time through NetGear API?
 
 **Answer:** See exclusive [**Multi Server Mode** for NetGear API](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#multi-server-mode-for-netgear-api).
+&nbsp;
 
 ### 13. Why NetGear API not working correctly?
 
@@ -98,26 +104,36 @@ If an FFmpeg feature/parameter doesn't work for you then [report an issue](https
 * Check if only either of two functions (_i.e. `send()` and `recv()`_) is being accessed at any given instance in your application code, based on mode currently activated. 
 
 If still it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+&nbsp;
 
 ### 14. What OS are supported by VidGear?
 **Answer:** VidGear tested & **supposed to work on all Linux Distros, Windows, and [MacOS(OSX)](https://github.com/abhiTronix/vidgear/pull/42#issuecomment-516296185) OSes** with `Python(3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
+&nbsp;
 
 ### 15. What python version supported by VidGear?
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/testing/README.md#supported-python-legacies)
+&nbsp;
+
 ### 16. Why VidGear APIs not working for me?
 **Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/testing/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/testing/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
 If still, it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+&nbsp;
 
 ### 17. How to contribute to VidGear?
 **Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)
+&nbsp;
+
 ### 18. How do I report an issue?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
+&nbsp;
+
 ### 19. How to install VidGear Python Library?
 **Answer** See [here in readme.md](https://github.com/abhiTronix/vidgear/tree/testing#installation)
+&nbsp;
+
 ### 20. Can I use VidGear API in my project commercially?
 **Answer:** Yes, **but make sure to follow all the Term and Condition given in the [VidGear License](https://github.com/abhiTronix/vidgear/blob/master/LICENSE)**
-### 21. Why is VidGear a thing?
-**Answer:** See [Why is VidGear a thing?](https://github.com/abhiTronix/vidgear/wiki/Project-Motivation#why-is-vidgear-a-thing)
+&nbsp;
 
 [OpenCV-linux]:https://www.pyimagesearch.com/2018/05/28/ubuntu-18-04-how-to-install-opencv/
 [OpenCV-pi]:https://www.pyimagesearch.com/2018/09/26/install-opencv-4-on-your-raspberry-pi/
