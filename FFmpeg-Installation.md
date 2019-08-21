@@ -50,7 +50,7 @@ The WriteGear API supports ffmpeg's _Auto-Installation_ and _Manual Configuratio
 
 * *If binaries were found at the specified path, WriteGear automatically skips the auto-installation step.*
 
-* *If binaries fail to download or extract the required FFmpeg binaries during auto-installation, WriteGear API will auto-disable the Compression Mode!*
+* *If binaries fail to download or extract the required FFmpeg binaries during auto-installation, WriteGear API will auto-disable the Compression Mode and switches to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)!*
 
 
 ### B. Manual Configuration:   
