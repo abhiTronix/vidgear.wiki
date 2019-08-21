@@ -30,10 +30,12 @@ Frequently Asked Questions:
 
 ### 0. What is VidGear?
 **Answer:** See [What is VidGear?](https://github.com/abhiTronix/vidgear/wiki#what-is-vidgear)
+
 &nbsp;
 
 ### 1. Gears, What are these?
 **Answer:** See [Gears, What are these?](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
+
 &nbsp;
 
 ### 2. "VidGear is ultrafast". But How?
@@ -45,38 +47,49 @@ Frequently Asked Questions:
 > But How VidGear APIs actually solves it?
 
 VidGear APIs in simple words utilizes multi-threading to switch the video processing operations (_such as reading and decoding frames_) to a completely separate thread! In this way, APIs keeps on processing frames in background regardless of how sluggish is your main python thread is. This approach may have a downside too and may result in undesired effects like _frame-skipping_, So I introduced [Thread-Queue-Mode](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size `deque` with approximately the same O(1) performance in either direction. This monitored `deque` maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions.
+
 &nbsp;
 
 ### 3. How to synchronize between two cameras?
 **Answer:** See [this comment](https://github.com/abhiTronix/vidgear/issues/1#issuecomment-473943037)
+
 &nbsp;
 
 ### 4. How to set webcam resolution?
 **Answer:** See [this comment](https://github.com/abhiTronix/vidgear/pull/4#issuecomment-476534659)
+
 &nbsp;
 
 ### 5. How to add live audio to WriteGear?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio#a-live-audio-input-to-writegear-class)
+
 &nbsp;
 
 ### 6. How to use specific Hardware Encoder in WriteGear?
 **Answer:** See [this comment](https://github.com/abhiTronix/vidgear/issues/19#issuecomment-498704605)
+
 &nbsp;
 
 ### 7. How to play YouTube Live Stream with CamGear?
 **Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/CamGear#2-camgear-api-with-live-youtube-piplineing-using-video-url) and just replace the URL with yours.
+
 &nbsp;
 
 ### 8. How to use Color Manipulation in CamGear?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation-for-video-source)
+
 &nbsp;
 
 ### 9. How to use real-time Video Stabilization?
 **Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-real-time-stabilization-with-other-vidgear-multi-threaded-gears)
+
+&nbsp;
+
 ### 10. What FFmpeg features are supported by WriteGear?
 **Answer:** WriteGear allows us to exploit almost all available parameters(`framerate, bitrate, codecs, format, and size, etc.`) supported by FFmpeg, effortlessly and flexibly. To provide this functionality, WriteGear contains `**output_param` dictionary parameter, [see its usage here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
 
 If an FFmpeg feature/parameter doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+
 &nbsp;
 
 ### 11. How to install OpenCV and FFmpeg correctly? 
@@ -87,11 +100,13 @@ If an FFmpeg feature/parameter doesn't work for you then [report an issue](https
  ```
 
 * **FFmpeg:** Follow this [dedicated Wiki Page](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.
+
 &nbsp;
 
 ### 12. How to receive frames & data from multiple Servers at the same time through NetGear API?
 
 **Answer:** See exclusive [**Multi Server Mode** for NetGear API](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#multi-server-mode-for-netgear-api).
+
 &nbsp;
 
 ### 13. Why NetGear API not working correctly?
@@ -104,35 +119,43 @@ If an FFmpeg feature/parameter doesn't work for you then [report an issue](https
 * Check if only either of two functions (_i.e. `send()` and `recv()`_) is being accessed at any given instance in your application code, based on mode currently activated. 
 
 If still it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+
 &nbsp;
 
 ### 14. What OS are supported by VidGear?
 **Answer:** VidGear tested & **supposed to work on all Linux Distros, Windows, and [MacOS(OSX)](https://github.com/abhiTronix/vidgear/pull/42#issuecomment-516296185) OSes** with `Python(3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
+
 &nbsp;
 
 ### 15. What python version supported by VidGear?
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/testing/README.md#supported-python-legacies)
+
 &nbsp;
 
 ### 16. Why VidGear APIs not working for me?
 **Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/testing/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/testing/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
 If still, it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+
 &nbsp;
 
 ### 17. How to contribute to VidGear?
 **Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)
+
 &nbsp;
 
 ### 18. How do I report an issue?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
+
 &nbsp;
 
 ### 19. How to install VidGear Python Library?
 **Answer** See [here in readme.md](https://github.com/abhiTronix/vidgear/tree/testing#installation)
+
 &nbsp;
 
 ### 20. Can I use VidGear API in my project commercially?
 **Answer:** Yes, **but make sure to follow all the Term and Condition given in the [VidGear License](https://github.com/abhiTronix/vidgear/blob/master/LICENSE)**
+
 &nbsp;
 
 [OpenCV-linux]:https://www.pyimagesearch.com/2018/05/28/ubuntu-18-04-how-to-install-opencv/
