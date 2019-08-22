@@ -6,7 +6,7 @@
 
 NetGear is exclusively designed to transfer video frames synchronously between interconnecting systems over the network in real-time. This is achieved by implementing a high-level wrapper around [PyZmQ](https://github.com/zeromq/pyzmq) python library that contains python bindings for [ZeroMQ](http://zeromq.org/) - a high-performance asynchronous distributed messaging library that aim to be used in distributed or concurrent applications.  It provides a message queue, but unlike message-oriented middleware, a ZeroMQ system can run without a dedicated message broker. 
 
-Furthermore, NetGear currently **supports three ZeroMQ messaging patterns:** i.e `zmq.PAIR`, `zmq.REQ/zmq.REP` , and `zmq.PUB/zmq.SUB`(_ideal for live streaming_). Whereas the **supported protocol are:** [`'tcp', 'upd', 'pgm', 'inproc', 'ipc'`](#parameters-and-attributes-wrench).
+Furthermore, NetGear as of now **seamlessly supports three ZeroMQ messaging patterns:** i.e [`zmq.PAIR`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html), [`zmq.REQ/zmq.REP`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html), and [`zmq.PUB/zmq.SUB`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html)(_ideal for live streaming_), whereas the **supported protocol are:** `tcp, upd, pgm, inproc, ipc`.
 
 &nbsp; 
 
@@ -328,7 +328,7 @@ client.close()
 
 2. **port** (_string/list/port_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. 
 
-   **:warning: In Multi-Server Mode**, a unique port number must be required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here]()
+   **:warning: In Multi-Server Mode**, a unique port number must be required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 
 3. **protocol** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp', 'upd', 'pgm', 'inproc', 'ipc'`.** Its default value is `'tcp'`.
 
