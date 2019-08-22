@@ -6,7 +6,7 @@
 
 NetGear is exclusively designed to transfer video frames & data synchronously _(Pair & Client/Server)_ as well as asynchronously _(Publish/Subscribe)_ between various interconnecting systems over the network in real-time. This is achieved by implementing a high-level wrapper around [PyZmQ](https://github.com/zeromq/pyzmq) python library that contains python bindings for [ZeroMQ](http://zeromq.org/) - a high-performance asynchronous distributed messaging library that aim to be used in distributed or concurrent applications.  It provides a message queue, but unlike message-oriented middleware, a ZeroMQ system can run without a dedicated message broker. 
 
-Furthermore, NetGear as of now **seamlessly supports three ZeroMQ messaging patterns:** i.e [`zmq.PAIR`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html), [`zmq.REQ/zmq.REP`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html), and [`zmq.PUB/zmq.SUB`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html)(_ideal for live streaming_), whereas the **supported protocol are:** `tcp, upd, pgm, inproc, ipc`.
+Furthermore, NetGear as of now **seamlessly supports three ZeroMQ messaging patterns:** _i.e [**`zmq.PAIR`**](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html) (Pair)_, _[**`zmq.REQ/zmq.REP`**](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html) (Client/Server)_, and _[**`zmq.PUB/zmq.SUB`**](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html) (Publish/Subscribe)_, whereas the **supported protocol are:** _**`tcp, upd, pgm, inproc, ipc`**_.
 
 &nbsp; 
 
