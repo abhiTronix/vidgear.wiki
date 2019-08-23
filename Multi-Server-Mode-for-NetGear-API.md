@@ -61,7 +61,7 @@ _**:bulb:NOTE:** For sake of simplicity in these examples, **We will use only tw
 
 ```sh
 git clone git clone https://github.com/abhiTronix/vidgear.git
-cd testing
+cd vidgear
 git checkout testing
 sudo pip install .
 cd
