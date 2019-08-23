@@ -109,7 +109,7 @@ while True:
 # safely close video stream
 stream.stop()
 # safely close server
-writer.close()
+server.close()
 ```
 ### B. Client End:(Bare-Minimum example)
 
@@ -194,7 +194,7 @@ while True:
 # safely close video stream
 stream.stop()
 # safely close server
-writer.close()
+server.close()
 ```
 ### B. Client End:
 
@@ -278,7 +278,7 @@ while True:
 # safely close video stream
 stream.release()
 # safely close server
-writer.close()
+server.close()
 ```
 ### B. Client End:
 
