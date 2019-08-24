@@ -4,7 +4,7 @@
 
 # Threaded Queue Mode 
 
-Threaded Queue Mode is designed exclusively for some VidGear APIs(_i.e CamGear, ScreenGear, VideoGear, and NetGear(Client's end) too_) for high performance, synchronized and error-free frame handling. This Mode is enabled by default for any input video stream - including Network Streams (_except any Camera Feed/devices_).
+Threaded Queue Mode is designed exclusively for some VidGear APIs(_i.e CamGear, ScreenGear, VideoGear, and NetGear(Client's end) too_) for high performance, synchronized and error-free frame handling. This Mode is enabled by default for any input video stream - including Network Streams (_except any realtime Camera Feed/devices_).
 
 ### Features:
 
