@@ -4,7 +4,7 @@
 
 # Multi-Server Mode for NetGear API 
 
-_This mode is exclusive designed NetGear API for robustly handles Multiple Servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time._ This mode can be easily be activated through `multiserver_mode` boolean attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of Netgear API during initialization.
+_This mode is exclusive designed NetGear API for robustly handles Multiple Servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time._ T**his mode can be easily activated through `multiserver_mode` boolean attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of Netgear API during initialization.**
 
 ### Key Points
 * Enables Multiple Servers messaging support with a single client.
