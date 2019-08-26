@@ -34,7 +34,45 @@ from vidgear.gears import CamGear
 
 ## Usage: :hammer: 
 
-### 1. CamGear API with Variable Properties:
+### 1. Bare-Minimum Example:
+
+```python
+# import libraries
+from vidgear.gears import CamGear
+import cv2
+
+stream = CamGear(source='myvideo.avi').start() # open any valid video stream.
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+	
+	# do something with frame here
+	
+	cv2.imshow("Output Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+# close output window
+cv2.destroyAllWindows()
+# safely close video stream.
+stream.stop()
+```
+
+&nbsp; 
+
+### 2. CamGear API with Variable Properties:
 
 CamGear API supports various tweak [parameters and attributes](#attributes) available within OpenCV's [`VideoCapture API properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 ```python
