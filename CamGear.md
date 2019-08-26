@@ -45,7 +45,6 @@ stream = CamGear(source='myvideo.avi').start() # open any valid video stream.
 
 # infinite loop
 while True:
-	
 	frame = stream.read()
 	# read frames
 
@@ -115,7 +114,7 @@ stream.stop()
 
 &nbsp; 
 
-### 2. Camgear API with Live Youtube Piplineing using Video URL:
+### 3. Camgear API with Live Youtube Piplineing using Video URL:
 
 CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](#parameters-and-attributes-wrench) parameter and enjoy direct YouTube Video Pipelining. Here's how you simply do it:
 
@@ -156,6 +155,13 @@ cv2.destroyAllWindows()
 stream.stop()
 # safely close video stream.
 ```
+&nbsp; 
+
+### 4. Camgear API with Colorspace Manipulation for Video Source:
+CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation-for-video-source). 
+
+- **[See here for its details and complete example](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#basic-usage-hammer)**
+
 
 &nbsp; 
 
