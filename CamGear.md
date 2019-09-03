@@ -118,7 +118,16 @@ stream.stop()
 
 CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](#parameters-and-attributes-wrench) parameter and enjoy direct YouTube Video Pipelining. Here's how you simply do it:
 
-***:warning: To run this code, OpenCV installed from scratch is required otherwise this algorithm won't work, see issue [#14](https://github.com/abhiTronix/vidgear/issues/14)***
+---
+
+**:warning: This code must requires latest `opencv-python` or `opencv-contrib-python` binaries (v4.1.1.26+)
+installed on your machine. Install it from pypi as follows:**
+```sh
+pip install --user opencv-python                                 #or install opencv-contrib-python similarily
+```
+***For more info. related to this bug, see issue [#14](https://github.com/abhiTronix/vidgear/issues/14) :warning:***
+
+---
 
 ```python
 # import libraries
