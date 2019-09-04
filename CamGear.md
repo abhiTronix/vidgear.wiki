@@ -176,7 +176,7 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
 
 ## Parameters and Attributes: :wrench: 
 **1. `source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input can be one of the following:
-  * **Index(*integer*):** _Valid index of the connected video device. For e.g `0`, or `1`, or `2` etc. as follows:_
+  * **Index (*integer*):** _Valid index of the connected video device. For e.g `0`, or `1`, or `2` etc. as follows:_
      ```python
      stream = CamGear(source=0).start()
      ```
@@ -213,27 +213,27 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
        ```
 
 
-**2. `y_tube`**(_boolean_): enables YouTube Mode, i.e If enabled(`y_tube=True`) API will interpret the given source string as YouTube URL. Its default value is `False`.
+**2. `y_tube`** (_boolean_) : enables YouTube Mode, i.e If enabled(`y_tube=True`) API will interpret the given source string as YouTube URL. Its default value is `False`.
 
 
-**3. `colorspace`**(_string_): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
+**3. `colorspace`** (_string_) : set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
 
 
-**4. `backend`**(_int_): set the [backend of the OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d) (*only if specified*). Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. Its default value is `0` 
+**4. `backend`** (_int_) : set the [backend of the OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d) (*only if specified*). Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. Its default value is `0` 
 
    :bulb: <a align="center"><b>All supported backends are listed [here](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d)</b></a>
 
 
-**5. `**options`**(_dict_)provides the ability to tweak properties supported by [OpenCV's VideoCapture API properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear API using this `dict` as follows:
+**5. `**options`** (_dict_) : provides the ability to tweak properties supported by [OpenCV's VideoCapture API properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear API using this `dict` as follows:
 
    ```python
-      options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
+   options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
 
    :bulb: **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).**
 
 
-**6. `logging`**(_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+**6. `logging`** (_boolean_) : set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
 
-**7. `time_delay`**(_integer_): set the time delay(in seconds) before start reading the frames. This delay is essentially required for the camera to warm-up. Its default value is `0`.
+**7. `time_delay`** (_integer_) : set the time delay(in seconds) before start reading the frames. This delay is essentially required for the camera to warm-up. Its default value is `0`.
