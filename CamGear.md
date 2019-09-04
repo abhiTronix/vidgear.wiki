@@ -237,3 +237,5 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
 
 
 **7. `time_delay`** (_integer_) : set the time delay(in seconds) before start reading the frames. This delay is essentially required for the camera to warm-up. Its default value is `0`.
+
+&nbsp; 
