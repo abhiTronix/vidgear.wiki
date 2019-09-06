@@ -38,7 +38,7 @@ from vidgear.gears import WriteGear
 ## Important WriteGear Functions: :chains: 
 1. **`write(self, frame, rgb_mode = False)`** : pipelines ndarray frames to valid Video File. 
    #### Parameters:
-   * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)***. Its default value is `False`. This flag only works in Compression Mode.
+   * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)*** in Compression Mode. Its default value is `False`. See its usage example [here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-writegearcompression-mode-with-rgb-mode).
 
 2. **`close(self)`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
 
