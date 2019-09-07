@@ -38,24 +38,10 @@ Furthermore, NetGear as of now **seamlessly supports three ZeroMQ messaging patt
 
    **If this is not available, pyzmq will try to build libzmq as a Python Extension, though this is not guaranteed to work.**
 
-* **Settings/parameter at Server end must exactly match with Settings/parameters at Client(s) end(except `receive_mode` boolean parameter) and vice-versa, otherwise it may result in multiple errors or no output.**
+* **Kindly go through each given [Usage Examples](#usage-hammer) thoroughly before using NetGear API. Incorrect settings/parameters may result in multiple errors or no output.**
 
 * **Only one of NetGear mode can be activated during NetGear Initialization. Thereby only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in another non-valid mode (_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
 ---
-
-&nbsp; 
-
-### Features
-- enables synchronous video frames transferring between interconnecting systems over the network
-- a high-level wrapper around PyZmQ that contains python bindings for ZeroMQ
-- operates either in **Server/`Send Mode` or Client/`Receive Mode`**
-- robust high-speed frame capturing with minimum latency and memory constraints.
-- by default enabled Threading and threaded Queue Mode for `recv()` function
-- the server can remotely terminate all client(s) streams at once.
-- can communicate bidirectionally, even when frame transferring is occurring
-- support two messaging patterns: **`zmq.PAIR` and `zmq.REQ/zmq.REP`**.
-
-
 
 &nbsp; 
 
