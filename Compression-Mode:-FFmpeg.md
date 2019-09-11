@@ -222,8 +222,8 @@ writer.close()
 ## Advanced Usage(Compression-Mode Only): :hammer_and_wrench: 
 
 
-### 1. WriteGear API(Compression Mode) with VidGear Gears: 
-WriteGear can be used in conjunction with any of Video Capture Gears(API's) without any problems. The complete example with `compression_mode = True` is as follows:
+### 1. WriteGear API(Compression Mode) with other Gears: 
+WriteGear can be used in conjunction with any Gears easily. The example with `compression_mode = True` is as follows:
 
 ```python
 # import libraries
@@ -279,7 +279,7 @@ writer.close()
 &nbsp; 
 
 ### 2. WriteGear API(Compression Mode) with OpenCV directly: 
-You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = True` is as follows:
+You can use WriterGear directly with any Video Processing library (_For e.g OpenCV itself_). The example with `compression_mode = True` is as follows:
 
 ```python
 # import libraries
