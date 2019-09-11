@@ -28,9 +28,9 @@ and then pass this dictionary to WriteGear as [this example](https://github.com/
 
 #### Important :warning:: 
 
-* *Read [FOURCC docs](http://www.fourcc.org/codecs.php) carefully, before passing any values to `output_param`, Otherwise wrong values may result in Error.*
+* *Read [FOURCC docs](http://www.fourcc.org/codecs.php) carefully, before passing any values to `output_param`, Otherwise wrong values may result in Error or no output at all.*
 
-* *Furthermore, Remember not all the [FOURCC](http://www.fourcc.org/codecs.php) and extensions are supported by OpenCV VideoWriter Class. You’ll need to try different combinations of FourCC and file extensions. Furthermore, OpenCV does not return any helpful error messages regarding this problem, so it’s pretty much based on trial and error.*
+* *Furthermore, Remember not all the [FOURCC](http://www.fourcc.org/codecs.php) and extensions are compatible and supported by OpenCV VideoWriter Class. You’ll need to try different combinations of FourCC and file extensions. Furthermore, OpenCV does not return any helpful error messages regarding this problem, so it’s pretty much based on trial and error.*
 
 ----
 
