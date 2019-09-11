@@ -120,8 +120,8 @@ CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provid
 
 ---
 
-**:warning: This code must requires latest `opencv-python` or `opencv-contrib-python` binaries ([v4.1.1.26](https://github.com/skvark/opencv-python/releases/latest))
-installed on your machine. Install it from pypi as follows:**
+**:warning: If you're using [`opencv-python`](https://pypi.org/project/opencv-python/) instead of [official OpenCV](https://github.com/opencv/opencv), then you must need to install the latest `opencv-python` or `opencv-contrib-python` binaries ([v4.1.1.26](https://github.com/skvark/opencv-python/releases/latest))
+installed on your machine. Install/Update it from pypi as follows:**
 ```sh
 sudo pip install -U opencv-python       #or install opencv-contrib-python similarily
 ```
