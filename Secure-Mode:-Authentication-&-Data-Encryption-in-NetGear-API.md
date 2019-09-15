@@ -56,7 +56,7 @@
 
 **To manipulate this exclusive Secure Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
-* `secure_mode` (_integer_): This attribute activates and sets the Secure Mode(a.k.a ZMQ security Mechanism). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
+* `secure_mode` (_integer_): This attribute activates and sets the ZMQ security Mechanism. **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
     ```python
     options = {secure_mode:2} #activates IronHouse Security Mechanism
     ```
