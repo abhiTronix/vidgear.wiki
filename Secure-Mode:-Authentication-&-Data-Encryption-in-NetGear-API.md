@@ -4,7 +4,7 @@
 
 # Secure Mode: Authentication & Data Encryption in NetGear API
 
-**Secure Mode** _provides easy access to powerful, smart & secure ZeroMQ's Security Layers in NetGear API that enables strong encryption on data, and (as far as we know) unbreakable authentication between the Server and the Client with the help of custom certificates/keys and brings cheap, standardized privacy and authentication for distributed systems over the network. It uses a new wire protocol, [**ZMTP 3.0**](http://zmtp.org/), that adds a security handshake to all ZeroMQ connections and a new security protocol, [**CurveZMQ**](http://curvezmq.org/), that implements "perfect forward security" between two ZeroMQ peers over a TCP connection. **This mode can be easily activated through `secure_mode` integer attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization. It's possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse_
+**Secure Mode** _provides easy access to powerful, smart & secure ZeroMQ's Security Layers in NetGear API that enables strong encryption on data, and (as far as we know) unbreakable authentication between the Server and the Client with the help of custom certificates/keys and brings cheap, standardized privacy and authentication for distributed systems over the network. It uses a new wire protocol, [**ZMTP 3.0**](http://zmtp.org/), that adds a security handshake to all ZeroMQ connections and a new security protocol, [**CurveZMQ**](http://curvezmq.org/), that implements "perfect forward security" between two ZeroMQ peers over a TCP connection. **This mode can be easily activated through `secure_mode` integer attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization. Its possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse_
 
 
 &nbsp;
@@ -56,7 +56,7 @@
 
 **To manipulate this exclusive Secure Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
-* `server_mode` (_integer_): This attribute activates and sets the Secure Mode(a.k.a ZMQ security Mechanism). It's possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse. Its usage is as follows:
+* `server_mode` (_integer_): This attribute activates and sets the Secure Mode(a.k.a ZMQ security Mechanism). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
     ```python
     options = {server_mode:2} #activates IronHouse Security Mechanism
     ```
