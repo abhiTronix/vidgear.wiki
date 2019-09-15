@@ -56,20 +56,20 @@
 
 **To manipulate this exclusive Secure Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
-* `secure_mode` (_integer_): This attribute activates and sets the ZMQ security Mechanism. **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
+* **`secure_mode`** (_integer_): This attribute activates and sets the ZMQ security Mechanism. **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
     ```python
     options = {secure_mode:2} #activates IronHouse Security Mechanism
     ```
     **:bulb: See its usage example [below](#usage)**
 
-* `custom_cert_location` (_string_): This attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs. It can be used as follows:
+* **`custom_cert_location`** (_string_): This attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs. It can be used as follows:
 
   ```python
   options = {secure_mode:2, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
   **:bulb: See its usage example [below](#usage)**
 
-* `overwrite_cert` (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
+* **`overwrite_cert`** (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
 
     ```python
     options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
