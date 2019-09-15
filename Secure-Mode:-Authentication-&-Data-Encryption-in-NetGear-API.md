@@ -80,7 +80,7 @@
 
 # Usage:
 
-_**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this Secure mode can be activated/compatible with any NetGear API messaging pattern and exclusive mode like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) with minimal changes._
+_**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this Secure mode can be activated/**compatible with any NetGear API messaging pattern and exclusive mode** like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) similarly._
 
 
 _In this Bare-Minimum example we will implement the `StoneHouse` Security Mechanism on our local system._
