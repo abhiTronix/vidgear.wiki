@@ -56,19 +56,25 @@
 
 **To manipulate this exclusive Secure Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
-* `server_mode` (_integer_): This attribute activates and sets the Secure Mode(a.k.a ZMQ security Mechanism). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
+* `secure_mode` (_integer_): This attribute activates and sets the Secure Mode(a.k.a ZMQ security Mechanism). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
     ```python
-    options = {server_mode:2} #activates IronHouse Security Mechanism
+    options = {secure_mode:2} #activates IronHouse Security Mechanism
     ```
     **:bulb: See its usage example [below]()**
 
 * `custom_cert_location` (_string_): A custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will create a `.vidgear` folder(only if not available) at the given custom path and then use that directory to read/write those certificates/keypairs. It can be used as follows:
+
   ```python
-  options = {multiserver_mode:True, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
+  options = {secure_mode:2, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
   **:bulb: See its usage example [below](#2-implementation-using-various-vidgear-apis-with-netgear-api)**
 
+* * `overwrite_cert` (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
 
+    ```python
+    options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
+    ```
+    **:bulb: See its usage example [below](#1-implementation-using-opencv-with-netgear-api)**
 
 &nbsp;
 
