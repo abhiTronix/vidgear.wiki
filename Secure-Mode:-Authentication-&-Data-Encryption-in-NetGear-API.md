@@ -38,7 +38,7 @@
 
   * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
 
-  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on linux). But you can use `custom_cert_location` to set a custom user-defined location/path to directory to generate/store these keypairs.
+  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can use `custom_cert_location` parameter to set a custom user-defined location/path to the directory to generate/store these keypairs.
 
   * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use `overwrite_cert` parameter anytime to regenerate a new keypair every time at the time of initialization.
 
@@ -62,12 +62,13 @@
     ```
     **:bulb: See its usage example [below]()**
 
-* `custom_cert_location` (_string_): A custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will create a `.vidgear` folder(only if not available) at the given custom path andthen use that directory to read/write those certificates/keypairs. It can be used as follows:
+* `custom_cert_location` (_string_): A custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will create a `.vidgear` folder(only if not available) at the given custom path and then use that directory to read/write those certificates/keypairs. It can be used as follows:
   ```python
-  options = {multiserver_mode:True, filter:'5565'} #activate Multi-Server Mode and set filter to allow data from port 5565 only
+  options = {multiserver_mode:True, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
-
   **:bulb: See its usage example [below](#2-implementation-using-various-vidgear-apis-with-netgear-api)**
+
+
 
 &nbsp;
 
