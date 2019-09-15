@@ -19,7 +19,7 @@
 
 ### Advanced Topics
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
-* [**Secure Mode: Authentication & Encryption in NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API)
+* [**Secure Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API)
 * [**Multi-Server Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 * [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
