@@ -2,7 +2,7 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-Frequently Asked Questions:
+### Frequently Asked Questions:
 
 0. [What is VidGear?](#0-what-is-vidgear)
 1. [Gears, What are these?](#1-gears-what-are-these)
@@ -17,14 +17,15 @@ Frequently Asked Questions:
 10. [How to install OpenCV and FFmpeg correctly?](#10-what-ffmpeg-features-are-supported-by-writegear)
 11. [What FFmpeg features are supported by WriteGear?](#11-what-ffmpeg-features-are-supported-by-writegear)
 12. [How to receive frames & data from multiple Servers at the same time through NetGear API?](#12-how-to-receive-frames--data-from-multiple-servers-at-the-same-time-through-netgear-api)
-13. [Why NetGear API not working correctly?](#13-why-netgear-api-not-working-correctly)
-14. [What OS are supported by VidGear?](#14-what-os-are-supported-by-vidgear)
-15. [What python version supported by VidGear?](#15-what-python-version-supported-by-vidgear)
-16. [Why VidGear APIs not working for me?](#16-why-vidgear-apis-not-working-for-me)
-17. [How to contribute to VidGear?](#17-how-to-contribute-to-vidgear)
-18. [How do I report an issue?](#18-how-do-i-report-an-issue)
-19. [How to install VidGear Python Library?](#19-how-to-install-vidgear-python-library)
-20. [Can I use VidGear API in my project commercially?](#20-can-i-use-vidgear-api-in-my-project-commercially)
+13. [How to use ZeroMQ Security Encryption and Authentication in NetGear API?](#13-how-to-use-zeromq-security-encryption-and-authentication-in-netgear-api)
+14. [Why NetGear API not working correctly?](#14-why-netgear-api-not-working-correctly)
+15. [What OS are supported by VidGear?](#15-what-os-are-supported-by-vidgear)
+16. [What python version supported by VidGear?](#16-what-python-version-supported-by-vidgear)
+17. [Why VidGear APIs not working for me?](#17-why-vidgear-apis-not-working-for-me)
+18. [How to contribute to VidGear?](#18-how-to-contribute-to-vidgear)
+19. [How do I report an issue?](#19-how-do-i-report-an-issue)
+20. [How to install VidGear Python Library?](#20-how-to-install-vidgear-python-library)
+21. [Can I use VidGear API in my project commercially?](#21-can-i-use-vidgear-api-in-my-project-commercially)
 
 ----
 
@@ -111,7 +112,14 @@ If an FFmpeg feature/parameter doesn't work for you then [report an issue](https
 
 &nbsp;
 
-### 13. Why NetGear API not working correctly?
+
+### 13. How to use ZeroMQ Security Encryption and Authentication in NetGear API?
+
+**Answer:** See exclusive [**Secure Mode: Authentication & Data Encryption in NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API).
+
+&nbsp;
+
+### 14. Why NetGear API not working correctly?
 
 **Answer:** To Use NetGear API correctly:
 
@@ -124,38 +132,38 @@ If still it doesn't work for you then [report an issue](https://github.com/abhiT
 
 &nbsp;
 
-### 14. What OS are supported by VidGear?
+### 15. What OS are supported by VidGear?
 **Answer:** VidGear tested & **supposed to work on all Linux Distros, Windows, and [MacOS(OSX)](https://github.com/abhiTronix/vidgear/pull/42#issuecomment-516296185) OSes** with `Python(3+)` and [`pip`](https://pip.pypa.io/en/stable/installing/) installed and configured correctly.
 
 &nbsp;
 
-### 15. What python version supported by VidGear?
+### 16. What python version supported by VidGear?
 **Answer:** See [readme.md](https://github.com/abhiTronix/vidgear/blob/testing/README.md#supported-python-legacies)
 
 &nbsp;
 
-### 16. Why VidGear APIs not working for me?
+### 17. Why VidGear APIs not working for me?
 **Answer:** This Wiki and the [Readme](https://github.com/abhiTronix/vidgear/blob/testing/README.md) contains a lot of detailed information, please take your time to read the information. There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/testing/changelog.md) and [Release](https://github.com/abhiTronix/vidgear/wiki/NetGear#release) changes.
 If still, it doesn't work for you then [report an issue](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
 
 &nbsp;
 
-### 17. How to contribute to VidGear?
+### 18. How to contribute to VidGear?
 **Answer:** See [contributing.md](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)
 
 &nbsp;
 
-### 18. How do I report an issue?
+### 19. How do I report an issue?
 **Answer:** See [this Wiki Page](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue)
 
 &nbsp;
 
-### 19. How to install VidGear Python Library?
+### 20. How to install VidGear Python Library?
 **Answer** See [here in readme.md](https://github.com/abhiTronix/vidgear/tree/testing#installation)
 
 &nbsp;
 
-### 20. Can I use VidGear API in my project commercially?
+### 21. Can I use VidGear API in my project commercially?
 **Answer:** Yes, **but make sure to follow all the Term and Condition given in the [VidGear License](https://github.com/abhiTronix/vidgear/blob/master/LICENSE)**
 
 &nbsp;
