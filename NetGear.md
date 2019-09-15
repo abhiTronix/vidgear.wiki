@@ -326,10 +326,24 @@ client.close()
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
 6. ****options** (_dict_): can be used to pass parameters to NetGear API. This attribute provides the flexibility to manipulate ZeroMQ input parameters and NetGear API's internal properties directly. **The supported attributes for `**option` dictionary are as follows:**
-      * **multiserver_mode**(_bool_): Activates exclusive [Multi-Server Mode](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`.
-      * **filter**(_string_): A custom user-defined filter to allow only specific Server ports at the Clients-end in Multi-Server Mode. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#parameters).
-      * **flag**(_int_): It can be either `0` or `zmq.NOBLOCK`_( i.e. 1)_.
-      * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
-      * **track**(_bool_): check if the message is tracked for notification that ZMQ has finished with it. (ignored if copy=True). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
+
+      * **multiserver_mode**(_bool_): Activates exclusive [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`.
+
+      * **filter**(_string_): In, [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API), it sets a custom user-defined filter to allow only specific Server ports at the Clients-end. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#parameters).
+
+      * `secure_mode` (_integer_): This attribute activates and sets the [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API) (_a.k.a ZMQ security Mechanism_). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API#usage) 
+
+     * `custom_cert_location` (_string_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), this attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs.
+
+    * `overwrite_cert` (_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
+
+      ```python
+      options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
+      ```
+      **:bulb: See its usage example [below](#usage)**
+
+     * **flag**(_int_): It can be either `0` or `zmq.NOBLOCK`_( i.e. 1)_.
+     * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
+     * **track**(_bool_): check if the message is tracked for notification that ZMQ has finished with it. (_ignored if copy=True_). **Tip:bulb::** More information can be found [here](https://pyzmq.readthedocs.io/en/latest/api/zmq.html)
 
 7. **logging** (_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
