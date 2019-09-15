@@ -38,9 +38,9 @@
 
   * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
 
-  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can use `custom_cert_location` parameter to set a custom user-defined location/path to the directory to generate/store these keypairs.
+  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can use [`custom_cert_location`](#parameters) attribute to set a custom user-defined location/path directory to generate/store these keypairs.
 
-  * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use `overwrite_cert` parameter anytime to regenerate a new keypair every time at the time of initialization.
+  * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`overwrite_cert`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization.
 
   * `IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that add to more _LATENCY_.
 
@@ -60,22 +60,111 @@
     ```python
     options = {secure_mode:2} #activates IronHouse Security Mechanism
     ```
-    **:bulb: See its usage example [below]()**
+    **:bulb: See its usage example [below](#usage)**
 
 * `custom_cert_location` (_string_): This attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs. It can be used as follows:
 
   ```python
   options = {secure_mode:2, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
-  **:bulb: See its usage example [below](#2-implementation-using-various-vidgear-apis-with-netgear-api)**
+  **:bulb: See its usage example [below](#usage)**
 
 * `overwrite_cert` (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
 
     ```python
     options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
     ```
-    **:bulb: See its usage example [below](#1-implementation-using-opencv-with-netgear-api)**
+    **:bulb: See its usage example [below](#usage)**
 
 &nbsp;
 
+# Usage:
 
+_**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this Secure mode can be activated/compatible with any NetGear API messaging pattern and exclusive mode like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) with minimal changes._
+
+
+_In this Bare-Minimum example we will implement the `StoneHouse` Security Mechanism on our local system._
+
+### A. Server End:(Bare-Minimum example)
+
+Open your favorite terminal and execute the following python code:
+
+**Note::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears import VideoGear
+from vidgear.gears import NetGear
+
+options = {secure_mode:1} #activate StoneHouse security mechanism
+
+stream = VideoGear(source='test.mp4').start() #Open any video stream
+server = NetGear(pattern = 1, logging = True, **options) #Define netgear server with default settings and StoneHouse security mechanism
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		frame = stream.read()
+		# read frames
+
+		# check if frame is None
+		if frame is None:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
+stream.stop()
+# safely close server
+server.close()
+```
+### B. Client End:(Bare-Minimum example)
+
+Then open another terminal on the same system and execute the following python code and see the output:
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+options = {secure_mode:1} #activate StoneHouse security mechanism
+
+#define netgear client with `receive_mode = True` and activate StoneHouse security mechanism
+client = NetGear(pattern = 1, receive_mode = True, logging = True, **options)
+
+# infinite loop
+while True:
+	# receive frames from network
+	frame = client.recv()
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+
+	# do something with frame here
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+# close output window
+cv2.destroyAllWindows()
+# safely close client
+client.close()
+```
+
+&nbsp; 
