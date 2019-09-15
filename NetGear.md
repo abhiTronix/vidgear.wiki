@@ -18,9 +18,12 @@ Furthermore, NetGear as of now **seamlessly supports three ZeroMQ messaging patt
 
     out of which only one of the given modes/functions can be activated at initialization of Netgear API by using the `receive_mode` boolean parameter.
 
-**2. EXCLUSIVE MODE:** In addition to these primary modes, NetGear API offers an exclusive Multi-Server Mode:
+**2. EXCLUSIVE MODES:** In addition to these primary modes, NetGear API offers few exclusive for specific applications:
 
  * **Multi-Server Mode:** In this exclusive mode, NetGear API robustly asynchronously handles multiple servers at once through exclusive Publish/Subscribe (`zmq.PUB/zmq.SUB`) messaging pattern thereby providing access to seamless Live Streams across the various device in a network at the same time. Each new Server on the network can be identified on the client's end by using its unique port address. Also, it exhibits a feature where if all the connected servers on the network get disconnected, the client itself automatically exits to save resources. This mode can be activated through `multiserver_mode` boolean attribute of the [**option](#parameters-and-attributes-wrench) dictionary parameter during Netgear API initialization. **You can learn about this mode [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API).**
+
+* **Secure Mode:** In this exclusive mode, NetGear API provides easy access to powerful, smart & secure ZeroMQ's Security Layers in NetGear API that enables strong encryption on data, and (as far as we know) unbreakable authentication between the Server and the Client with the help of custom certificates/keys and brings cheap, standardized privacy and authentication for distributed systems over the network.It uses a new wire protocol, [**ZMTP 3.0**](http://zmtp.org/), that adds a security handshake to all ZeroMQ connections and a new security protocol, [**CurveZMQ**](http://curvezmq.org/), that implements "perfect forward security" between two ZeroMQ peers over a TCP connection. **This mode can be easily activated through `secure_mode` integer attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization. Its possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse_
+
 
 &nbsp; 
 
@@ -331,16 +334,11 @@ client.close()
 
       * **filter**(_string_): In, [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API), it sets a custom user-defined filter to allow only specific Server ports at the Clients-end. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#parameters).
 
-      * `secure_mode` (_integer_): This attribute activates and sets the [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API) (_a.k.a ZMQ security Mechanism_). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API#usage) 
+      * **secure_mode**(_integer_): This attribute activates and sets the [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API) (_a.k.a ZMQ security Mechanism_). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API#usage) 
 
-     * `custom_cert_location` (_string_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), this attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs.
+     * **custom_cert_location**(_string_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), this attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs.
 
-    * `overwrite_cert` (_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
-
-      ```python
-      options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
-      ```
-      **:bulb: See its usage example [below](#usage)**
+    * **overwrite_cert**(_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization
 
      * **flag**(_int_): It can be either `0` or `zmq.NOBLOCK`_( i.e. 1)_.
      * **copy**(_bool_): Should the message be received in a copying or non-copying manner? If False a Frame object is returned, if True a string copy of the message is returned.
