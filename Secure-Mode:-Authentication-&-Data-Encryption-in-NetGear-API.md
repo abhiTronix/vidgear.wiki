@@ -38,7 +38,7 @@
 
   * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
 
-  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can use [`custom_cert_location`](#parameters) attribute to set a custom user-defined location/path directory to generate/store these keypairs.
+  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`custom_cert_location`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs.
 
   * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`overwrite_cert`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization.
 
@@ -99,7 +99,7 @@ from vidgear.gears import NetGear
 options = {secure_mode:1} #activate StoneHouse security mechanism
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
-server = NetGear(pattern = 1, logging = True, **options) #Define netgear server with default settings and StoneHouse security mechanism
+server = NetGear(pattern = 1, logging = True, **options) #Define netgear server and activate StoneHouse security mechanism with default settings
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -137,7 +137,7 @@ import cv2
 
 options = {secure_mode:1} #activate StoneHouse security mechanism
 
-#define netgear client with `receive_mode = True` and activate StoneHouse security mechanism
+#define netgear client with `receive_mode = True` and and activate StoneHouse security mechanism with default settings
 client = NetGear(pattern = 1, receive_mode = True, logging = True, **options)
 
 # infinite loop
