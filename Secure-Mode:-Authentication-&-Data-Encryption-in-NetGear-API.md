@@ -35,9 +35,13 @@
 
 * **In Secure Mode:**
   * Its value at the Clent's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`
+
   * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
-  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on linux). But you can use `custom_cert_location` to set a custom user-defined location/path to directory to generate/store public+secret keypair/certificates.
+
+  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on linux). But you can use `custom_cert_location` to set a custom user-defined location/path to directory to generate/store these keypairs.
+
   * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use `overwrite_cert` parameter anytime to regenerate a new keypair every time at the time of initialization.
+
   * `IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that add to more _LATENCY_.
 
 * **This feature only supports Python 3 and above, and also `libzmq` library version >= 4.0.**
