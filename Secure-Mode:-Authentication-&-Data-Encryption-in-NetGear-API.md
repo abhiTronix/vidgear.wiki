@@ -62,14 +62,14 @@
     ```
     **:bulb: See its usage example [below]()**
 
-* `custom_cert_location` (_string_): A custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will create a `.vidgear` folder(only if not available) at the given custom path and then use that directory to read/write those certificates/keypairs. It can be used as follows:
+* `custom_cert_location` (_string_): This attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs. It can be used as follows:
 
   ```python
   options = {secure_mode:2, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
   **:bulb: See its usage example [below](#2-implementation-using-various-vidgear-apis-with-netgear-api)**
 
-* * `overwrite_cert` (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
+* `overwrite_cert` (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization. Its usage is as follows:
 
     ```python
     options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
