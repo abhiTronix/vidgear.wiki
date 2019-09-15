@@ -4,7 +4,7 @@
 
 # Secure Mode: Authentication & Data Encryption in NetGear API
 
-**Secure Mode** _provides easy access to powerful, smart & secure ZeroMQ's Security Layers in NetGear API that enables strong encryption on data, and (_as far as we know_) unbreakable authentication between the Server and the Client with the help of custom certificates/keys and brings cheap, standardized privacy and authentication for distributed systems over the network. It uses a new wire protocol, [**ZMTP 3.0**](http://zmtp.org/), that adds a security handshake to all ZeroMQ connections and a new security protocol, [**CurveZMQ**](http://curvezmq.org/), that implements "perfect forward security" between two ZeroMQ peers over a TCP connection. **This mode can be easily activated through `secure_mode` integer attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization. Its possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse_
+**Secure Mode** _provides easy access to powerful, smart & secure ZeroMQ's Security Layers in NetGear API that enables strong encryption on data, and (_as far as we know_) unbreakable authentication between the Server and the Client with the help of custom certificates/keys and brings cheap, standardized privacy and authentication for distributed systems over the network. It uses a new wire protocol, [**ZMTP 3.0**](http://zmtp.org/), that adds a security handshake to all ZeroMQ connections and a new security protocol, [**CurveZMQ**](http://curvezmq.org/), that implements "perfect forward security" between two ZeroMQ peers over a TCP connection. **This mode can be easily activated through `'secure_mode'` integer attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization. Its possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse_
 
 
 &nbsp;
@@ -38,9 +38,9 @@
 
   * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
 
-  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`custom_cert_location`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs.
+  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`'custom_cert_location'`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs.
 
-  * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`overwrite_cert`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization.
+  * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`'overwrite_cert'`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization.
 
   * `IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that add to more _LATENCY_.
 
@@ -58,21 +58,21 @@
 
 * **`secure_mode`** (_integer_): This attribute activates and sets the ZMQ security Mechanism. **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. Its usage is as follows:
     ```python
-    options = {secure_mode:2} #activates IronHouse Security Mechanism
+    options = {'secure_mode':2} #activates IronHouse Security Mechanism
     ```
     **:bulb: See its usage example [below](#usage)**
 
 * **`custom_cert_location`** (_string_): This attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs. It can be used as follows:
 
   ```python
-  options = {secure_mode:2, custom_cert_location:'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
+  options = {'secure_mode':2, 'custom_cert_location':'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
   **:bulb: See its usage example [below](#usage)**
 
 * **`overwrite_cert`** (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization and old will be removed. Its usage is as follows:
 
     ```python
-    options = {secure_mode:2, overwrite_cert:True} #a new keypair will be generated
+    options = {'secure_mode':2, 'overwrite_cert':True} #a new keypair will be generated
     ```
     **:bulb: See its usage example [below](#usage)**
 
@@ -96,7 +96,7 @@ Open your favorite terminal and execute the following python code:
 from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
 
-options = {secure_mode:1} #activate StoneHouse security mechanism
+options = {'secure_mode':1} #activate StoneHouse security mechanism
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
 server = NetGear(pattern = 1, logging = True, **options) #Define netgear server and activate StoneHouse security mechanism with default settings
@@ -135,7 +135,7 @@ Then open another terminal on the same system and execute the following python c
 from vidgear.gears import NetGear
 import cv2
 
-options = {secure_mode:1} #activate StoneHouse security mechanism
+options = {'secure_mode':1} #activate StoneHouse security mechanism
 
 #define netgear client with `receive_mode = True` and and activate StoneHouse security mechanism with default settings
 client = NetGear(pattern = 1, receive_mode = True, logging = True, **options)
