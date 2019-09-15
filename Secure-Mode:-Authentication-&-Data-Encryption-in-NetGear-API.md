@@ -11,14 +11,14 @@
 
 ### This mode supports the two most powerful ZMQ security layers:
 
-* **Stonehouse:** which switches to the [**_CURVE_**](http://curvezmq.org/) security protocol, that giving us strong encryption on data, and (as far as we know) unbreakable authentication. Stonehouse is the minimum you would use over public networks and assures clients that they are speaking to an authentic server while allowing any client to connect. **It is less secure but at same time faster than IronHouse security mechanism.**
+* **Stonehouse:** which switches to the [**_CURVE_**](http://curvezmq.org/) security protocol, that giving us strong encryption on data, and (as far as we know) unbreakable authentication. Stonehouse is the minimum you would use over public networks and assures clients that they are speaking to an authentic server while allowing any client to connect. **It is less secure but at the same time faster than IronHouse security mechanism.**
 
 * **Ironhouse:** which further extends Stonehouse with client public key authentication. This is the strongest security model we have today, protecting against every attack we know about, except _end-point attacks_. **Its enhanced security comes at a price of additional latency.**
 
 &nbsp;
 
 ### Key Features:
-* Supports the two most powerful ZMQ security layers: _StoneHouse & IronHouse_
+* Supports the two most powerful **ZMQ security layers:** _StoneHouse & IronHouse_
 * Auto-generates, validates & stores the public+secret keypair safely.
 * Compatible with any messaging pattern and exclusive [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 * Strong data encryption & Unbreakable authentication.
@@ -28,5 +28,43 @@
 
 &nbsp;
 
+
+---
+
+### Important :warning:
+
+* **In Secure Mode:**
+  * Its value at the Clent's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`
+  * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
+  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on linux). But you can use `custom_cert_location` to set a custom user-defined location/path to directory to generate/store public+secret keypair/certificates.
+  * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use `overwrite_cert` parameter anytime to regenerate a new keypair every time at the time of initialization.
+  * `IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that add to more _LATENCY_.
+
+* **This feature only supports Python 3 and above, and also `libzmq` library version >= 4.0.**
+
+* **This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
+
+---
+
+&nbsp;
+
+## Parameters:
+
+**To manipulate this exclusive Secure Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
+
+* `server_mode` (_integer_): This attribute activates and sets the Secure Mode(a.k.a ZMQ security Mechanism). It's possible values are:** `0`: Grassland(no security), `1`: StoneHouse, `2`: IronHouse. Its usage is as follows:
+    ```python
+    options = {server_mode:2} #activates IronHouse Security Mechanism
+    ```
+    **:bulb: See its usage example [below]()**
+
+* `custom_cert_location` (_string_): A custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will create a `.vidgear` folder(only if not available) at the given custom path andthen use that directory to read/write those certificates/keypairs. It can be used as follows:
+  ```python
+  options = {multiserver_mode:True, filter:'5565'} #activate Multi-Server Mode and set filter to allow data from port 5565 only
+  ```
+
+  **:bulb: See its usage example [below](#2-implementation-using-various-vidgear-apis-with-netgear-api)**
+
+&nbsp;
 
 
