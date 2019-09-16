@@ -74,7 +74,7 @@ VidGear APIs in simple words **utilizes multi-threading to switch the video proc
 &nbsp;
 
 ### 7. How to play YouTube Live Stream with CamGear?
-**Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/CamGear#2-camgear-api-with-live-youtube-piplineing-using-video-url) and just replace the URL with yours.
+**Answer:** See [this example](https://github.com/abhiTronix/vidgear/wiki/CamGear#3-camgear-api-with-live-youtube-piplineing-using-video-url) and just replace the URL with yours.
 
 &nbsp;
 
