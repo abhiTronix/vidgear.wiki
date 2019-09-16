@@ -189,7 +189,7 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
      ```
      ***:eyes: See example code [above](#2-camgear-api-with-live-youtube-piplineing-using-video-url)***
 
-  * **Network_Stream_Address(*string*):** _Valid incoming stream IP address. For e.g `'rtsp://192.168.31.163:554/'`as follows:_
+  * **Network_Stream_Address(*string*):** _Valid incoming network stream URL such as `http(s), rtp, rstp, rtmp, mms, etc.`. For e.g `'rtsp://192.168.31.163:554/'`as follows:_
      ```python
       stream = CamGear(source='rtsp://192.168.31.163:554/').start()
      ```
