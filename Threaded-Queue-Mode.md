@@ -44,7 +44,7 @@ options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode.
 ### 2. Usage Example:
 
 ---
-:warning: Disabling  Threaded Queue Mode may result in various undesired behavior such as _Non-Blocking frame handling, frame-skipping, etc._ Therefore,**Use it at Your Own Risk!** [More Insight here](https://github.com/abhiTronix/vidgear/issues/20#issue-452339596)
+**:warning: Disabling Threaded Queue Mode may result in various undesired behaviors such as _Non-Blocking frame handling, frame-skipping, etc._ Therefore, _:warning: Use it at Your Own Risk!_ More Insight can be found [here](https://github.com/abhiTronix/vidgear/issues/20#issue-452339596)**
 
 ---
 
