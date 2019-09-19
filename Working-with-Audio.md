@@ -48,14 +48,16 @@ from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
 
-stream = VideoGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
+# #Open live webcam video stream on first index(i.e. 0) device
+stream = VideoGear(source=0).start() 
 
+# change this with your webcam soundcard, and add additional settings according to your requirements
+output_params = {'-thread_queue_size': '512', '-f': 'alsa', '-ac': '1', '-ar': '48000', '-i': 'plughw:CARD=CAMERA,DEV=0'}  
 
-output_params = {'-thread_queue_size': '512', '-f': 'alsa', '-ac': '1', '-ar': '48000', '-i': 'plughw:CARD=CAMERA,DEV=0'}  # change this with your webcam soundcard
-
+# create WriteGear  API instance
 writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params) #Define writer 
 
-# infinite loop
+# start infinite loop
 while True:
 	
 	frame = stream.read()
