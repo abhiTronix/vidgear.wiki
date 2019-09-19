@@ -6,10 +6,10 @@
 
 All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly manual Video Source ColorSpace conversion/manipulation.* 
 
-### There are two ways to activate Colorspace Manipulation Feature:
+### There are two ways to alter Colorspace Manipulation Feature:
 
 #### A. By using colorspace parameter:
-  Primarily, this feature can be controlled easily by the **`colorspace` parameter** of the respective Gear API for setting default input video stream colorspace during their initialization. 
+  Primarily, this feature can be activated/controlled easily by the **`colorspace` parameter** of the respective Gear API for setting default input video stream colorspace during their initialization. 
 
 #### B. By using Direct Colorspace conversions parameter:
   Alternatively, at any instance, the **`color_space` global variable** can be used for direct colorspace conversion at runtime. 
