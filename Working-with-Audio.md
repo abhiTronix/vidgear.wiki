@@ -24,16 +24,16 @@
 
 ### 1. Locate your Sound Card: 
 
-* Note down the Sound Card value using `arecord -L` command on the your linux terminal. 
+* Note down the Sound Card value using `arecord -L` command on the your Linux terminal. 
 * It may be similar to this  `plughw:CARD=CAMERA,DEV=0`
 
 &nbsp;
 
 ### Tips: :bulb:
 
-* _**Input options:** The only useful audio input options for ALSA input are `-ar` (_audio sample rate_) and `-ac` (_audio channels_)._
+* _WriteGear contains [`**output_param`](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) dictionary parameter, in which the desired FFmpeg Parameters can be passed._
 
-* _Specifying audio sampling rate/frequency will force the audio card to record the audio at that specified rate. Usually the default value is `"44100"` (Hz) but `"48000"`(Hz) works, so chose wisely. Specifying audio channels will force the audio card to record the audio as mono, stereo or even 2.1/5.1 (_if supported by your audio card_). Usually the default value is `"1"` (mono) for Mic input and `"2"` (stereo) for Line-In input._
+* _**Additional Input options:** The useful audio input options for ALSA input are `-ar` (_audio sample rate_) and `-ac` (_audio channels_). Specifying audio sampling rate/frequency will force the audio card to record the audio at that specified rate. Usually the default value is `"44100"` (Hz) but `"48000"`(Hz) works, so chose wisely. Specifying audio channels will force the audio card to record the audio as mono, stereo or even 2.1/5.1 (_if supported by your audio card_). Usually the default value is `"1"` (mono) for Mic input and `"2"` (stereo) for Line-In input._
 
 * _Go through [FFmpeg docs](https://ffmpeg.org/ffmpeg.html) for more of such options._
  
@@ -51,7 +51,7 @@ import cv2
 # #Open live webcam video stream on first index(i.e. 0) device
 stream = VideoGear(source=0).start() 
 
-# change this with your webcam soundcard, and add additional settings according to your requirements
+# change with your webcam soundcard, plus add additional settings according to your requirements
 output_params = {'-thread_queue_size': '512', '-f': 'alsa', '-ac': '1', '-ar': '48000', '-i': 'plughw:CARD=CAMERA,DEV=0'}  
 
 # create WriteGear  API instance
