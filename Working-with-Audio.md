@@ -7,7 +7,7 @@
 
 `WriteGear` powerful API allows us to exploit almost all available parameters available within FFmpeg that you can think of in [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg). Hence processing, encoding and combining audio with video input is pretty much straightforward. 
 
-_This wiki page is just an example of what can be done with powerful WriteGear Class. So just Tinker with various FFmpeg parameters on WriteGear yourself, and can see what works and whatnot and share your results!_ 👊    
+📢 _This wiki page is just an example of what can be done with powerful WriteGear Class. So just Tinker with various FFmpeg parameters on WriteGear yourself, and can see what works and whatnot and share your results!_ 👊    
 
 &nbsp;
 
