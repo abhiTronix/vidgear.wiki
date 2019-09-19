@@ -37,11 +37,11 @@ WriteGear allows us to exploit almost all available parameters(_`framerate, bitr
 ### 2. Supported Encoders and Parameters:
 
 
-  1. **Encoders:** All encoders that are installed on your machine with FFmpeg are currently supported by WriteGear. To check available encoders type this command in your terminal:
+  1. **Supported Encoders:** All encoders that are installed on your machine with FFmpeg are currently supported by WriteGear. To check available encoders type this command in your terminal:
      ```sh
      ffmpeg -encoders #use instead `ffmpeg.exe -encoders` on windows
      ``` 
-  2. **Parameters:**  These are of two types:
+  2. **Supported Parameters:**
       * **FFmpeg inbuilt parameters:** These are parameters that are based on encoder in use, so if encoder in use has that parameter you can use it directly as above. Kindly check [FFmpeg Docs](https://ffmpeg.org/documentation.html) for each parameter that encoder in use supports.
       * **Special WriteGear parameters:** These are special parameters to manipulate WriteGear's internal properties:
           * **`-ffmpeg_download_path`**: specify this parameter in `output_params`, in order to set a custom directory for downloading FFmpeg Static Binaries(_in Windows Only_) during [Auto-Installation](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation#a-auto-installation-recommended-approach). Otherwise, these binaries will autosave to the default Temporary directory(for e.g. `C:/User/temp`). Usage example: 
