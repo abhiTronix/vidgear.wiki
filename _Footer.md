@@ -3,7 +3,7 @@
 
 * **There is a heavily detailed [Changelog](https://github.com/abhiTronix/vidgear/blob/testing/changelog.md) and [Release changes](https://github.com/abhiTronix/vidgear/releases).**
 
-* **If you run into any trouble or have any questions, or want to share some information, or you've come up with some new feature, then do not hesitate to report an [Issue](https://github.com/abhiTronix/vidgear/wiki/reporting-issue).**
+* **If you run into any trouble or have any questions, or want to share some information, or you've come up with some new feature, then do not hesitate to [report an Issue](https://github.com/abhiTronix/vidgear/wiki/reporting-issue).**
 
 * **Always be sure to read the [FAQ & Troubleshooting](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting) and [Contributing Guide](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)  before opening a bug report or pull request to VidGear.**
 
