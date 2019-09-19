@@ -22,13 +22,14 @@ All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *suppor
 
 Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See [below table](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#list-of-supported-conversion-values-for-a-video-sourcewith-default-bgr-colorspace) for **conversion-values for a default BGR-colorspace videosource**. 
 
+&nbsp; 
 
 ### Important Note ⚠️ 
  
   * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for [**direct colorspace conversions**](#b-by-using-direct-colorspace-conversion) only, otherwise it may result in delayed/incorrect results.**
   * **Incorrect `colorspace` value will change to `color_space = None` (i.e revert to default BGR**)
 
-&nbsp;
+&nbsp; 
 
 ## List of Supported Conversion-Values for a Video source(with default BGR-colorspace):
 
