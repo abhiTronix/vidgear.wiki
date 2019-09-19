@@ -38,7 +38,7 @@
  
 &nbsp;
 
-### 3. Finally, use this Example Algorithm:
+### 2. Use this Example Algorithm:
 
 _In this example code, we will merge the audio from the source device(for e.g Webcam inbuilt mic) to the output of a Video Source(for e.g external webcam) in real time and save it into a valid video output file format(for e.g `.mp4`)._
 
