@@ -16,28 +16,29 @@
 ### :warning: Important:
 
 * **This feature MUST require FFmpeg installation. Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.**
+* **These instructions are linux specific only**
 
 ---
 &nbsp;
 
-### 1. Then, Locate your webcam device sound card using `arecord -L` command using the terminal. 
-* Note down the Sound card value, it may be similar to this  `plughw:CARD=CAMERA,DEV=0`
+### 1. Locate your Sound Card: 
+
+* Note down the Sound Card value using `arecord -L` command on the your linux terminal. 
+* It may be similar to this  `plughw:CARD=CAMERA,DEV=0`
+
 &nbsp;
 
----
+### Tips: :bulb:
 
-### Tip: :bulb:
+* _**Input options:** The only useful audio input options for ALSA input are `-ar` (_audio sample rate_) and `-ac` (_audio channels_)._
 
-* **Input options:** The only useful audio input options for ALSA input are `-ar` (_audio sample rate_) and `-ac` (_audio channels_).
+* _Specifying audio sampling rate/frequency will force the audio card to record the audio at that specified rate. Usually the default value is `"44100"` (Hz) but `"48000"`(Hz) works, so chose wisely. Specifying audio channels will force the audio card to record the audio as mono, stereo or even 2.1/5.1 (_if supported by your audio card_). Usually the default value is `"1"` (mono) for Mic input and `"2"` (stereo) for Line-In input._
 
-* Specifying audio sampling rate/frequency will force the audio card to record the audio at that specified rate. Usually the default value is `"44100"` (Hz) but `"48000"`(Hz) works, so chose wisely. Specifying audio channels will force the audio card to record the audio as mono, stereo or even 2.1/5.1 (_if supported by your audio card_). Usually the default value is `"1"` (mono) for Mic input and `"2"` (stereo) for Line-In input.
-
-* Go through [FFmpeg docs](https://ffmpeg.org/ffmpeg.html) for more of such options.
+* _Go through [FFmpeg docs](https://ffmpeg.org/ffmpeg.html) for more of such options._
  
----
 &nbsp;
 
-### 3. Finally, run this Example Algorithm:
+### 3. Finally, use this Example Algorithm:
 
 ```python
 from vidgear.gears import VideoGear
