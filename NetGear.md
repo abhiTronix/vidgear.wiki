@@ -312,7 +312,7 @@ client.close()
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
-1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value of this parameter is based on the mode it is working, `localhost` for Send Mode and `*` for Receive Mode.
+1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value is based on current primary mode, _i.e `localhost` for Send Mode and `*` for Receive Mode._
 
 2. **port** (_string | list/tuple_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. 
 
