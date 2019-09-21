@@ -312,11 +312,11 @@ client.close()
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
-1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value is based on current primary mode, _i.e `localhost` for Send Mode and `*` for Receive Mode._
+1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value is based on current primary mode, _i.e `'localhost'` for Send Mode and `'*'` for Receive Mode._
 
 2. **port** (_string | list/tuple_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. 
 
-   **:warning: In Multi-Server Mode**, a unique port number must be required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
+   **:warning:** In [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API), a unique port number must be required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 
 3. **protocol** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp', 'upd', 'pgm', 'inproc', 'ipc'`.** Its default value is `'tcp'`.
 
