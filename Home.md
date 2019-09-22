@@ -42,4 +42,4 @@ VidGear is built with multi-threaded **Gears** each with some unique function/me
 * [**Contribution Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#contributing-guidlines)
 * [**Reporting Issue**](reporting-issue)
 
-
+&nbsp;
