@@ -12,7 +12,7 @@ All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *suppor
   Primarily, this feature can be activated/controlled easily by the **`colorspace` parameter** of the respective Gear API for setting default input video stream colorspace during their initialization. 
 
 #### B. By using Direct Colorspace conversions parameter:
-  Alternatively, at any instance, the **`color_space` global variable** can be used for direct colorspace conversion at runtime. 
+  Alternatively, at any instance, the **`color_space` integer global variable** can be used for direct colorspace conversion at runtime.
 
 ▶️ **_Usage example is given [below](#basic-usage-hammer)._**
 
