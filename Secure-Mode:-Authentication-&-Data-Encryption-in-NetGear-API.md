@@ -34,9 +34,9 @@
 ### Important :warning:
 
 * **In Secure Mode:**
-  * Its value at the Clent's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`
+  * Its value at the Client's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`
 
-  * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, no connection will be established and failure will occur.
+  * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, **NO** connection will be established and failure will occur.
 
   * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`'custom_cert_location'`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs.
 
@@ -81,6 +81,21 @@
 # Usage:
 
 _**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this Secure mode can be activated/**compatible with any NetGear API messaging pattern and exclusive mode** like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) similarly._
+
+
+&nbsp;
+
+### Firstly, Kindly clone and install the `testing` branch as follows:
+
+```sh
+git clone git clone https://github.com/abhiTronix/vidgear.git
+cd vidgear
+git checkout testing
+sudo pip install .
+cd
+```
+
+&nbsp;
 
 
 _In this Bare-Minimum example we will implement the `StoneHouse` Security Mechanism on our local system._
