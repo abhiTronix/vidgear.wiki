@@ -4,7 +4,7 @@
 
 # PiGear API
 
-PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module)). To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [picamera](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various features like `brightness, saturation, sensor_mode, etc.` effortlessly. 
+_PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly. 
 
 ### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
@@ -19,7 +19,8 @@ from vidgear.gears import PiGear
 &nbsp; 
 
 ## Usage: :hammer: 
-PiGear API supports various tweak [parameters and attributes](PiGear#attributes-and-parameters) available within Picamera's [picamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera) API. These can be applied to stream when it's being initiated. The complete example is as follows:
+PiGear API supports all tweak parameters and attributes available within [Picamera API](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary, when it's being initiated . **The complete example is as follows:**
+
 ```python
 # import libraries
 from vidgear.gears import PiGear
