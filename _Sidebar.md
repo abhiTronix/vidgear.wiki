@@ -24,6 +24,6 @@
 * [**Multi-Server Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 * [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
-* [**Working with Audio in WriteGear**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
+* [**Working with Audio in WriteGear API**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
-* [**Supported CamGear Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
+* [**Supported CamGear API Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
