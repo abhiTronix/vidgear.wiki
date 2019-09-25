@@ -34,19 +34,19 @@
 ### Important :warning:
 
 * **In Secure Mode:**
-  * Its value at the Client's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`
+  * _Its value at the Client's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`_
 
-  * The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, **NO** connection will be established and failure will occur.
+  * _The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, **NO** connection will be established and failure will occur._
 
-  * By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`'custom_cert_location'`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs.
+  * _By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`'custom_cert_location'`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs._
 
-  * **DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`'overwrite_cert'`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization.
+  * _**DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`'overwrite_cert'`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization._
 
-  * `IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that add to more _LATENCY_.
+  * `IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that leads to  **ADDITIONAL LATENCY**.
 
-* **This feature only supports Python 3 and above, and also `libzmq` library version >= 4.0.**
+* ***This feature only supports Python 3 and above, and also `libzmq` library version >= 4.0.***
 
-* **This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!**
+* ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
 
 ---
 
