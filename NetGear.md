@@ -18,7 +18,7 @@ whereas the **supported protocol are:** _**`tcp, upd, pgm, inproc, ipc`**_.
 ### Modes:
 
 **1. PRIMARY MODES:** NetGear API primarily has two modes of operations:
-  * **Send Mode:** which employs `send()` function to send video frames over the network. You can also use this function to send additional data_(along with video frames)_.
+  * **Send Mode:** which employs `send()` function to send video frames over the network. You can also use this function to send additional data _(along with video frames)_.
   * **Receive Mode:** which employs `recv()` function to receive frames/data sent over the network with *Send Mode*. The mode sends back confirmation when the frame/data is received successfully.
 
     out of which only one of the given modes/functions can be activated at initialization of Netgear API by using the `receive_mode` boolean parameter.
