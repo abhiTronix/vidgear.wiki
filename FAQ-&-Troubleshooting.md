@@ -49,7 +49,7 @@
 
 > But How VidGear APIs actually solves it?
 
-VidGear APIs in simple words **utilizes multi-threading to switch the video processing operations** (_such as reading and decoding frames_) to a completely separate thread!  Here’s what its execution timing diagram looks like:
+VidGear APIs in simple words **utilizes Multi-Threading to switch the video processing operations** (_such as reading and decoding frames_) to a completely separate thread!  Here’s what its execution timing diagram looks like:
 
 ![Threading timing diagram](https://github.com/abhiTronix/Imbakup/raw/master/Images/Threading.webp)
 
