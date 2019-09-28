@@ -49,7 +49,13 @@
 
 > But How VidGear APIs actually solves it?
 
-VidGear APIs in simple words **utilizes multi-threading to switch the video processing operations** (_such as reading and decoding frames_) to a completely separate thread! In this way, APIs keeps on processing frames in background regardless of how sluggish is your main python thread is. This approach may have a downside too and may result in undesired effects like _frame-skipping_, So We introduced [**Thread-Queue-Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size `deque` with approximately the same O(1) performance in either direction. This monitored `deque` maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions.
+VidGear APIs in simple words **utilizes multi-threading to switch the video processing operations** (_such as reading and decoding frames_) to a completely separate thread!  Here’s what its execution timing diagram looks like:
+
+![Threading timing diagram](https://github.com/abhiTronix/Imbakup/raw/master/Images/Threading.webp)
+
+It uses multiple threads to have multiple open multiple video processing operations at the same time, allowing your program to overlap the waiting times and get the final result faster! In this way, APIs keeps on processing frames in background regardless of how sluggish is main python thread is.
+
+This approach may have a downside too and may result in undesired effects like _frame-skipping_, Therefore we introduced [**Thread-Queue-Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size `deque` with approximately the same O(1) performance in either direction. This monitored `deque` maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions.
 
 &nbsp;
 
