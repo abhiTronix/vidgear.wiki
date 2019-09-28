@@ -68,7 +68,7 @@
   options = {'secure_mode':2, 'custom_cert_location':'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
 
-* **`overwrite_cert`** (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization and old will be removed. Its usage is as follows:
+* **`overwrite_cert`** (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates and generate new ones to protect against any potential security breach. If set to `True` a new keypair will be generated during initialization and old will be removed. Its usage is as follows:
 
     ```python
     options = {'secure_mode':2, 'overwrite_cert':True} #a new keypair will be generated
