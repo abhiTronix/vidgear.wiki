@@ -16,7 +16,7 @@
 ### :warning: Important:
 
 * **This feature MUST require FFmpeg installation. Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.**
-* **These instructions will assume that you already have appropriate drivers and softwares installed on your machine.**
+* **These instructions will assume that you already have appropriate audio & video drivers and softwares installed on your machine.**
 * **These instructions are Linux specific.**
 
 ---
