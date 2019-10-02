@@ -47,7 +47,7 @@ whereas the **supported protocol are:** _**`tcp, upd, pgm, inproc, ipc`**_.
 
 * **Kindly go through each given [Usage Examples](#usage-hammer) thoroughly before using NetGear API. Incorrect settings/parameters may result in multiple errors or no output at all.**
 
-* **Only one of NetGear's [**`Primary Mode`**](#modes) can be activated during Initialization. Thereby only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on mode currently activated. Trying to access any of the given functions in another non-valid mode (_for e.g using `send()` function in Receive Mode_) will result in ERROR!**
+* **Only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on activated [primary mode](#modes-of-operation) during API Initialization. If you trying to access any of the given functions in a non-valid mode (_for e.g using `send()` function in Receive Mode_) will instantly result in Value ERROR!**
 ---
 
 &nbsp; 
