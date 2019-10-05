@@ -86,7 +86,7 @@ _**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare mi
 ### Firstly, Kindly clone and install the `testing` branch as follows:
 
 ```sh
-git clone git clone https://github.com/abhiTronix/vidgear.git
+git clone https://github.com/abhiTronix/vidgear.git
 cd vidgear
 git checkout testing
 sudo pip install .
