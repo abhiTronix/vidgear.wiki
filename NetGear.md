@@ -149,8 +149,48 @@ client.close()
 
 ## Usage with other VidGear Gears:
 
-### A. Server End:
-Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Server by executing the command: '`hostname -I`' and replace it in the following code:**   
+### A. Client's End:
+**Open a terminal on the System(a Client, where you want to display the input frames received from the Server) and execute the following python code:** _Also, Remember the IP-address of this system(required at Server's end) by executing the command: `hostname -I` and also replace it in the following code._
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+options = {'flag' : 0, 'copy' : False, 'track' : False}
+
+#change following IP address '192.168.x.xxx' with yours
+client = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
+
+# infinite loop
+while True:
+	# receive frames from network
+	frame = client.recv()
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+
+	# do something with frame here
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+# close output window
+cv2.destroyAllWindows()
+# safely close client
+client.close()
+```
+
+### B. Server End:
+**Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code: _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_**
 
 ```python
 # import libraries
@@ -161,8 +201,8 @@ stream = VideoGear(source='test.mp4').start() #Open any video stream
 
 options = {'flag' : 0, 'copy' : False, 'track' : False}
 
-#change following IP address '192.168.1.xxx' with yours
-server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
+#change following IP address '192.168.x.xxx' with client's IP address
+server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -189,9 +229,13 @@ stream.stop()
 # safely close server
 server.close()
 ```
-### B. Client End:
+&nbsp; 
 
-**Then open a terminal on the System-2(Client) and replace the IP address with Server's IP address and execute the following python code and see the output:**
+## Usage with OpenCV Library:
+
+### A. Client's End:
+
+**Open a terminal on the System(a Client, where you want to display the input frames received from the Server) and execute the following python code:** _Also, Remember the IP-address of this system(required at Server's end) by executing the command: `hostname -I` and also replace it in the following code._
 
 ```python
 # import libraries
@@ -200,8 +244,8 @@ import cv2
 
 options = {'flag' : 0, 'copy' : False, 'track' : False}
 
-#change following IP address '192.168.1.xxx' with yours
-client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
+#change following IP address '192.168.x.xxx' with yours
+client = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
 
 # infinite loop
 while True:
@@ -229,12 +273,9 @@ cv2.destroyAllWindows()
 # safely close client
 client.close()
 ```
-&nbsp; 
 
-## Usage with OpenCV Library:
-
-### A. Server End:
-Open the terminal on System-1 (Server) and execute the following python code. **Also, remember to write down the IP-address of Server by executing the command: '`hostname -I`' and replace it in the following code:**   
+### B. Server End:
+**Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code: _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_**
 
 ```python
 # import libraries
@@ -245,8 +286,8 @@ stream = cv2.VideoCapture('test.mp4') #Open any video stream
 
 options = {'flag' : 0, 'copy' : False, 'track' : False}
 
-#change following IP address '192.168.1.xxx' with yours
-server = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
+#change following IP address '192.168.x.xxx' with yours
+server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
@@ -273,53 +314,13 @@ stream.release()
 # safely close server
 server.close()
 ```
-### B. Client End:
-
-**Then open a terminal on the System-2(Client) and replace IP address with Server's IP address and execute the following python code and see the output:**
-
-```python
-# import libraries
-from vidgear.gears import NetGear
-import cv2
-
-options = {'flag' : 0, 'copy' : False, 'track' : False}
-
-#change following IP address '192.168.1.xxx' with yours
-client = NetGear(address = '192.168.1.xxx', port = '5454', protocol = 'tcp',  pattern = 0, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
-
-# infinite loop
-while True:
-	# receive frames from network
-	frame = client.recv()
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-
-	# do something with frame here
-
-	# Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-# close output window
-cv2.destroyAllWindows()
-# safely close client
-client.close()
-```
 
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
 1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value is based on current primary mode, _i.e `'localhost'` for Send Mode and `'*'` for Receive Mode._
 
-2. **port** (_string | list/tuple_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. 
+2. **port** (_string | list/tuple_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered.
 
    **:warning:** In [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API), a unique port number must be required for each connected server on the network, and a (list/tuple) of port addresses of each connected server is required at clients end at this parameter. See usage example [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 
