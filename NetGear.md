@@ -190,7 +190,7 @@ client.close()
 ```
 
 ### B. Server End:
-**Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code: _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_**
+**Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code:** _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_
 
 **Tip::bulb:** _You can end streaming anytime on both Server and Client by pressing [Ctrl+C] on your keyboard at Server's end!_  
 
@@ -277,7 +277,7 @@ client.close()
 ```
 
 ### B. Server End:
-**Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code: _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_**
+**Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code:** _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_
 
 **Tip::bulb:** _You can end streaming anytime on both Server and Client by pressing [Ctrl+C] on your keyboard at Server's end!_ 
 
