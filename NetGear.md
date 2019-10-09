@@ -69,7 +69,7 @@ from vidgear.gears import NetGear
 
 Open your favorite terminal and execute the following python code:
 
-**Note::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
+**Tip::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
 
 ```python
 # import libraries
@@ -192,6 +192,8 @@ client.close()
 ### B. Server End:
 **Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code: _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_**
 
+**Tip::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
+
 ```python
 # import libraries
 from vidgear.gears import VideoGear
@@ -276,6 +278,8 @@ client.close()
 
 ### B. Server End:
 **Now, Open the terminal on another System(_a Server, with a webcam connected to it_) and execute the following python code: _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_**
+
+**Tip::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
 
 ```python
 # import libraries
