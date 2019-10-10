@@ -64,7 +64,7 @@ stream.stop()
 
 ### 2. CamGear API with Variable Properties:
 
-CamGear API supports various tweak [**parameters and attributes**](#attributes) available within OpenCV's [`VideoCapture API properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
+CamGear API supports various tweak [**parameters and attributes**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters#supported-camgear-input-parameters-values) available within OpenCV's [`VideoCapture API properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 
 ---
 ### Important Note: :warning: 
