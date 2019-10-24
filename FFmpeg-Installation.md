@@ -57,7 +57,7 @@ The WriteGear API supports ffmpeg's _Auto-Installation_ and _Manual Configuratio
 * You can also manually download the latest Windows Static Binaries(*based on your machine arch(x86/x64)*) from the link below:
    * **Windows Static Binaries:** [*http://ffmpeg.zeranoe.com/builds/*](http://ffmpeg.zeranoe.com/builds/)
 
-* Then, you can easily provide the custom path to the folder containing FFmpeg executables(`for e.g 'ffmpeg/bin'`) or path of `ffmpeg.exe` executable itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
+* Then, you can easily provide the custom path to the folder containing FFmpeg executables(`for e.g 'C:/foo/Downloads/ffmpeg/bin'`) or path of `ffmpeg.exe` executable itself to the [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) parameter of the WriteGear API.
 
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!*** 
 
