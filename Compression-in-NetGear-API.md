@@ -71,7 +71,7 @@ cd
 &nbsp;
 
 
-_In this Bare-Minimum example we will send frames from Server's end with `jpeg` encoding and enable its optimizations at half compression quality(i.e. 50) and then decode it client's end our local system._
+_In this Bare-Minimum example we will send frames from Server's end with `jpeg` encoding and enable its optimizations at half compression quality(i.e. 50) and then decode it Client's end, all on our local system._
 
 ### A. Server End:(Bare-Minimum example)
 
