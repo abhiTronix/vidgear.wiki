@@ -29,7 +29,7 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 
 **To manipulate this feature, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
-* `compression_format` (_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. The possible valid values are `'.jpg'`/`'.jpeg'`, `'.png'`, `'.bmp'`. Its usage is as follows:
+* `compression_format` (_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. Its possible valid values are `'.jpg'`/`'.jpeg'`, `'.png'`, `'.bmp'`. Its usage is as follows:
     ```python
     options = {'compression_format': '.jpg'} #activates jpeg encoding
     ```
@@ -50,6 +50,8 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
     options = {'compression_param':cv2.IMREAD_UNCHANGED} #decode image as is with alpha channel
     ```
     _💡 All supported decoding(`Imread`)Flags can be found [here](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga61d9b0126a3e57d9277ac48327799c80)_
+
+&nbsp;
 
 # Usage:
 
