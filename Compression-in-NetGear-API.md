@@ -39,13 +39,13 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 
   **⚠️ _Wrong/Invalid Format-specific parameters or flag will be skipped/discarded automatically!_**
 
-  * **Encoding Usage(For Server's end only):** Its value can be a list/tuple for Encoding as follows:
+  * **Encoding Usage(For Server's end only):** Its value can be a **_list/tuple_** of parameter values for Encoding as follows:
     ```python
     options = {compression_format: '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 80]} #activate jpeg encoding optimizations and compression quality 80
     ```
     _💡 All supported encoding(`Imwrite`) Flags can be found [here](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga292d81be8d76901bff7988d18d2b42ac)_
 
-  * **Decoding Usage(For Client's end only):** Its value can be a integer for Decoding as follows:
+  * **Decoding Usage(For Client's end only):** Its value can be a decoding flag _**integer**_ as follows:
     ```python
     options = {'compression_param':cv2.IMREAD_UNCHANGED} #decode image as is with alpha channel
     ```
