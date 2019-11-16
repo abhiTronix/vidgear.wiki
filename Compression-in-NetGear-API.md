@@ -29,9 +29,9 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 
 **To manipulate this feature, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
 
-* `compression_format` (_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. The possible values are `.jpg`, `.png`, `.bmp`. Its usage is as follows:
+* `compression_format` (_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. The possible valid values are `'.jpg'`/`'.jpeg'`, `'.png'`, `'.bmp'`. Its usage is as follows:
     ```python
-    options = {compression_format: '.jpg'} #activates jpeg encoding
+    options = {'compression_format': '.jpg'} #activates jpeg encoding
     ```
     **:bulb: See its usage example [below](#a-server-endbare-minimum-example)**
 
@@ -41,7 +41,7 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 
   * **Encoding Usage(For Server's end only):** Its value can be a **_list/tuple_** of parameter values for Encoding as follows:
     ```python
-    options = {compression_format: '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 80]} #activate jpeg encoding optimizations and compression quality 80
+    options = {'compression_format': '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 80]} #activate jpeg encoding optimizations and compression quality 80
     ```
     _💡 All supported encoding(`Imwrite`) Flags can be found [here](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga292d81be8d76901bff7988d18d2b42ac)_
 
@@ -84,7 +84,7 @@ Open your favorite terminal and execute the following python code:
 from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
 
- options = {compression_format: '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 50]} #activate jpeg encoding and specify parameters
+ options = {'compression_format': '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 50]} #activate jpeg encoding and specify parameters
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
 server = NetGear(pattern = 1, logging = True, **options) #Define netgear server 
