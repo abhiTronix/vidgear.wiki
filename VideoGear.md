@@ -23,7 +23,7 @@ from vidgear.gears import VideoGear
 ## Usage: :hammer: 
 
 ### 1. Basic Usage:
-VideoGear contains special [**`enablePiCamera`**](#attributes-and-parameters-wrench) flag that provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs and thereby only one of them can be accessed at a given instance. _**Also, the additional attributes and parameters of VideoGear are based on one of the API currently being accessed**_. Those parameters for PiGear API is discussed [here](PiGear#attributes-and-parameters) and CamGear API [here](CamGear#attributes) can be substituted directly as shown below:
+VideoGear contains special [**`enablePiCamera`**](#attributes-and-parameters-wrench) flag that provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs and thereby only one of them can be accessed at a given instance. _**Also, the additional attributes and parameters of VideoGear are based on one of the API currently being accessed**_. Those parameters for PiGear API is discussed [here](PiGear#parameters-and-attributes-wrench) and CamGear API [here](CamGear#parameters-and-attributes-wrench) can be substituted directly as shown below:
 
 _In this example code we are accessing Raspberry Pi camera module stream through VideoGear API directly by using `enablePiCamera` flag._ 
 
