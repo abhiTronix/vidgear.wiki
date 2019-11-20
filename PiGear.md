@@ -62,7 +62,7 @@ stream.stop()
 &nbsp; 
 
 ## Attributes and Parameters: :wrench: 
-1. **`camera_num`**(*integer*):[Testing Branch only] selects the camera module index that will be used by API. Useful only for the Raspberry Pi compute module that currently supports more than one camera module. **Its default value is `0` and :warning: shouldn't be altered if you aren't using Raspberry Pi compute module in your project.** Its value can only be positive, otherwise it will throw `ValueError` for negative values.
+1. **`camera_num`**(*integer*):**[Testing Branch only]** selects the camera module index that will be used by API. Useful only for the Raspberry Pi compute module that currently supports more than one camera module. **Its default value is `0` and :warning: shouldn't be altered if you aren't using Raspberry Pi compute module in your project.** Its value can only be positive, otherwise it will throw `ValueError` for negative values.
   
 2. **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
 
