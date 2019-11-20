@@ -69,9 +69,9 @@ from vidgear.gears import WriteGear
 
 **2. compression_mode**(_boolean_): if enabled(`compression=True`) WriteGear API will utilize the FFmpeg executables to encode output video and if disabled(`compression=False`) the OpenCV's VideoWriter API will be used. Its default value is `True`.
 
-**3. custom_ffmpeg**(_string_): if specified, it assigns the custom path/directory where the custom FFmpeg executables are located in Compression Mode only.
+**3. custom_ffmpeg**(_string_): In Compression Mode, if specified, it assigns the custom path/directory where the custom FFmpeg executables are located.
 
-:warning: ***Note: It is compulsory to provide custom binaries on a Windows OS Machine, otherwise WriteGear API will [automatically download and extract suitable Static FFmpeg binaries to Temporary directory](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation#a-auto-installation-recommended-approach).***
+:warning: ***Note: For Compression Mode, it is compulsory to provide custom binaries on a Windows OS Machine, otherwise WriteGear API will [automatically download and extract suitable Static FFmpeg binaries to Temporary directory](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation#a-auto-installation-recommended-approach).***
 
 
 **4. `**output_params`**(_dict_): This parameter provides the flexibility to manipulate almost all parameters/properties which are supported by [FFmpeg(in Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only) or [OpenCV's VideoWriter(in Non-Compression Mode)](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-encoders-and-parameters) whichever being accessed. In addition to these parameters, other [special parameters](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear API's internal properties are also supported. 
