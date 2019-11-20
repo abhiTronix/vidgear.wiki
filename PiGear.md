@@ -8,7 +8,7 @@ _PiGear is similar to CamGear but exclusively made to support various Raspberry 
 
 ### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
-* ***[Testing Branch only]If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources.***
+* ***[Testing Branch only] If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources.***
 
 &nbsp;
  
