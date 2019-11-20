@@ -4,10 +4,11 @@
 
 # PiGear API
 
-_PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly. 
+_PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly. 
 
 ### Important: :warning:  
-* ***Make sure to [enable Raspberry Pi hardware specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
+* ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
+* ***[Testing Branch only]If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources.***
 
 &nbsp;
  
@@ -19,7 +20,7 @@ from vidgear.gears import PiGear
 &nbsp; 
 
 ## Usage: :hammer: 
-PiGear API supports all tweak parameters and attributes available within [Picamera API](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary, when it's being initiated . **The complete example is as follows:**
+PiGear API supports all tweak parameters and attributes available within [Picamera API](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary when it's being initiated. **The complete example is as follows:**
 
 ```python
 # import libraries
@@ -72,7 +73,17 @@ stream.stop()
 5. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
 
 6. **`**options`**(dict): can be used to tweak any parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API to the input raspicam video stream. These attributes provide the flexibility to manipulate raspicam video stream various properties `like brightness, saturation, senor_mode, resolution, etc.` easily. **These parameters can be passed using this `**option` dict as follows:**
+
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
-   **:bulb:All supported parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
+   * **:bulb:All supported dict parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
+
+   * **User-specific attribute: [Testing Branch only]** _A new threaded internal timing function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs._ **The timeout can be controlled manually using following dict attribute:**
+
+     * **`HWFAILURE_TIMEOUT`(integer/float) [Testing Branch only]**  Used to control the maximum time(in seconds) wait before exiting with a RunTime Error. Its value can only be between 1.0(min) and 10.0(max) and default value is 2.0. It can be used as follows: 
+      ```python
+      options = {"HWFAILURE_TIMEOUT": 2.5} #sets timeout to 2.5seconds
+      ```
+
+
