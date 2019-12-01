@@ -79,7 +79,7 @@ _In this Bare-Minimum example, we will be bidirectionally transfering data in Ne
 
 _Also, we will be utilizing `send()` function at Server's end for sending data through its `message` parameter to Client and `recv()` function's `return_data` parameter at Cient's end to return data back to Server, all using `zmq.REQ/zmq.REP` messaging pattern._
 
-**Note :writing_hand: : we will be using a simple text(_string_) as data in this bare minimum example. But we can use any datatype we desire(_such as list, dict etc._).** 
+**Note :writing_hand: : For sake of simpilicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. But any known valid datatypes(_such as list, dict etc._) are supported!** 
 
 &nbsp;
 
