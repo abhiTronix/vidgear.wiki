@@ -62,7 +62,7 @@ stream.stop()
 &nbsp; 
 
 ## Attributes and Parameters: :wrench: 
-1. **`camera_num`**(*integer*):** [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** selects the camera module index that will be used by API. This parameter is only compatible with the [Raspberry Pi compute module 3/3+](https://www.raspberrypi.org/products/compute-module-3/) that supports more than one camera modules. **Its default value is `0` and :warning: shouldn't be altered if you aren't using any Raspberry Pi compute module in your project with multiple cameras.** Furthermore, Its value can only be positive, otherwise it will throw `ValueError` for any negative value.
+1. **`camera_num`**(*integer*):**[[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** selects the camera module index that will be used by API. _This parameter is only compatible with the [Raspberry Pi compute module 3/3+](https://www.raspberrypi.org/products/compute-module-3/) that supports more than one camera modules. **Its default value is `0` and :warning: shouldn't be altered if you aren't using any Raspberry Pi compute module in your project with multiple cameras.**_ Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
   
 2. **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
 
