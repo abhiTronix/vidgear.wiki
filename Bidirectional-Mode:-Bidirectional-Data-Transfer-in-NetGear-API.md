@@ -49,3 +49,119 @@
 * **`return_data`** : enables us to send data(_of any datatype_) directly to `send()` through `recv()` function. **See its usage example [below](#usage)**
 
 &nbsp;
+
+# Usage:
+
+_**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this feature can be activated/**compatible with any NetGear API messaging pattern and exclusive mode** like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) similarly._
+
+
+&nbsp;
+
+### Firstly, Kindly clone and install the `testing` branch as follows:
+
+```sh
+git clone https://github.com/abhiTronix/vidgear.git
+cd vidgear
+git checkout testing
+sudo pip install .
+cd
+```
+
+&nbsp;
+
+## 1. Bidirectional Data Transfer
+
+_In this Bare-Minimum example, we will be bidirectionally transfering data in NetGear API by implementing realtime forward and reverse communication between Server's and Client's end. This can be visualized as follows:_
+
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/bidir.png" alt="Bi-directional Mode" width="80%"/>
+</h1>
+
+_we will be utilizing `send()` function at Server's end for sending data through its `message` parameter to Client and `recv()` function's `return_data` parameter at Cient's end to return data back to Server, all using `zmq.REQ/zmq.REP` messaging pattern._
+
+&nbsp;
+
+### A. Server End:(Bare-Minimum example)
+
+Open your favorite terminal and execute the following python code:
+
+**Note::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+c] on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears import VideoGear
+from vidgear.gears import NetGear
+
+ options = {'bidirectional_mode': True} #activate bidirectional mode
+
+stream = VideoGear(source='test.mp4').start() #Open any video stream
+server = NetGear(pattern = 1, logging = True, **options) #Define netgear server and `zmq.REQ/zmq.REP` messaging pattern
+
+# infinite loop until [Ctrl+C] is pressed
+while True:
+	try: 
+		frame = stream.read()
+		# read frames
+
+		# check if frame is None
+		if frame is None:
+			#if True break the infinite loop
+			break
+
+		# do something with frame here
+
+		# send frame to server
+		recv = server.send(frame)
+	
+	except KeyboardInterrupt:
+		#break the infinite loop
+		break
+
+# safely close video stream
+stream.stop()
+# safely close server
+server.close()
+```
+### B. Client End:(Bare-Minimum example)
+
+Then open another terminal on the same system and execute the following python code and see the output:
+
+```python
+# import libraries
+from vidgear.gears import NetGear
+import cv2
+
+options = {'compression_param':cv2.IMREAD_COLOR} #decode image as 3 channel BGR color image.
+
+
+#define netgear client with `receive_mode = True`
+client = NetGear(pattern = 1, receive_mode = True, logging = True, **options)
+
+# infinite loop
+while True:
+	# receive frames from network
+	frame = client.recv()
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+
+	# do something with frame here
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+# close output window
+cv2.destroyAllWindows()
+# safely close client
+client.close()
+```
+
+&nbsp; 
