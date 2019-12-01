@@ -4,7 +4,7 @@
 
 # Bi-directional Mode: Bidirectional Data Transfer in NetGear API
 
-**Bi-directional Mode** _provides seamless support for bi-directional data transmission between receiver(client) and sender(server) through bi-directional synchronous messaging patterns such as `zmq.PAIR` (ZMQ Pair Pattern) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply Pattern). Using this mode the User can now send data(of any datatype) from `recv()` function through [`return_data`]() parameter from client's end, back to `send()` function at server's end easily. **This mode can be easily activated through `'bidirectional_mode'` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**_
+**Bi-directional Mode** _provides seamless support for bi-directional data transmission between receiver(client) and sender(server) through bi-directional synchronous messaging patterns such as `zmq.PAIR` (ZMQ Pair Pattern) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply Pattern). Using this mode the User can now send data(of any datatype) from `recv()` function through [`return_data`](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode%3A-Bidirectional-Data-Transfer-in-NetGear-API/_edit#parameters) parameter from client's end, back to `send()` function at server's end easily. **This mode can be easily activated through `'bidirectional_mode'` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**_
 
 &nbsp;
 
@@ -44,7 +44,7 @@
     **:bulb: See its usage example [below](#usage)**
 
 ### Parameters:
-**To send data directly through `recv()` function, NetGear API provides `return_data` parameter as parameter for `recv()` at client's end:**
+**To send data directly through `recv()` function, NetGear API provides `return_data` as parameter for `recv()` at client's end:**
 
 * **`return_data`** : enables us to send data(_of any datatype_) directly to `send()` through `recv()` function. **See its usage example [below](#usage)**
 
