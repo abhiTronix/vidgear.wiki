@@ -73,11 +73,11 @@ cd
 
 _In this Bare-Minimum example, we will be bidirectionally transfering data in NetGear API by implementing realtime forward and reverse communication between Server's and Client's end. This can be visualized as follows:_
 
-<h1 align="center">
+<h3 align="center">
   <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/bidir.png" alt="Bi-directional Mode" width="80%"/>
-</h1>
+</h3>
 
-_we will be utilizing `send()` function at Server's end for sending data through its `message` parameter to Client and `recv()` function's `return_data` parameter at Cient's end to return data back to Server, all using `zmq.REQ/zmq.REP` messaging pattern._
+_Also, we will be utilizing `send()` function at Server's end for sending data through its `message` parameter to Client and `recv()` function's `return_data` parameter at Cient's end to return data back to Server, all using `zmq.REQ/zmq.REP` messaging pattern._
 
 &nbsp;
 
@@ -110,8 +110,14 @@ while True:
 
 		# do something with frame here
 
-		# send frame to server
-		recv = server.send(frame)
+		#prepare data to be sent
+		target_data = 'Hello, I am a Server.'
+
+		# send frame & data and also recieve data from client
+		recv_data = server.send(frame, message = target_data)
+
+		#print data just recieved from client
+		if not(recv_data is None): print(recv_data)
 	
 	except KeyboardInterrupt:
 		#break the infinite loop
@@ -131,16 +137,21 @@ Then open another terminal on the same system and execute the following python c
 from vidgear.gears import NetGear
 import cv2
 
-options = {'compression_param':cv2.IMREAD_COLOR} #decode image as 3 channel BGR color image.
+options = {'bidirectional_mode': True} #activate bidirectional mode
 
-
-#define netgear client with `receive_mode = True`
+#define netgear client with `receive_mode = True` and same parameters as server
 client = NetGear(pattern = 1, receive_mode = True, logging = True, **options)
 
 # infinite loop
 while True:
-	# receive frames from network
-	frame = client.recv()
+	#prepare data to be sent
+	target_data = "Hi, I am a Client here."
+
+	# receive frames from network and send our data
+	server_data, frame = client.recv(return_data = target_data)
+
+	# print recieved server data
+	if not(server_data is None): print(server_data)
 
 	# check if frame is None
 	if frame is None:
