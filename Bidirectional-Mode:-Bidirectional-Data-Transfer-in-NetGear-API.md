@@ -44,7 +44,7 @@
     **:bulb: See its usage example [below](#usage)**
 
 ### Parameters:
-**To send data directly through `recv()` function, NetGear API provides `return_data` parameter:**
+**To send data directly through `recv()` function, NetGear API provides `return_data` parameter as parameter for `recv()` at client's end:**
 
 * **`return_data`** : enables us to send data(_of any datatype_) directly to `send()` through `recv()` function. **See its usage example [below](#usage)**
 
