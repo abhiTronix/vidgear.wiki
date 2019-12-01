@@ -4,13 +4,13 @@
 
 # Multi-Server Mode for NetGear API 
 
-_This mode is an exclusive designed NetGear API for robustly handling Multiple Servers at once, through Publish/Subscribe (`zmq.PUB/zmq.SUB`) and Request/Reply(`zmq.REQ/zmq.REP) messaging patterns, thereby providing access to seamless Live Streams across the various device in a network at the same time._ **This mode can be easily activated through `multiserver_mode` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**
+_This mode is an exclusive designed NetGear API for robustly handling Multiple Servers at once, through Publish/Subscribe (`zmq.PUB/zmq.SUB`) and Request/Reply(`zmq.REQ/zmq.REP`) messaging patterns, thereby providing access to seamless Live Streams across the various device in a network at the same time._ **This mode can be easily activated through `multiserver_mode` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**
 
 ### Key Points
 * Enables Multiple Server messaging support with a single client.
 * Ability to [send any additional data](#2-advanced-multi-server-mode-implementation-with-custom-message-transfer-and-filter-support) of any datatype along with frames in real-time.
 * Number of Servers can be extended to several 100s depending upon your System Hardware and requirements.
-* Employs Publish/Subscribe & Request/Reply messaging patterns.
+* Employs **Publish/Subscribe & Request/Reply** messaging patterns.
 * Each new Server on the network can be identified on the single Client's end by using its **unique port address**.
 * API actively tracks the current state of each connected Server. 
 * If all the connected servers on the network get disconnected, the client itself automatically exits to save resources. 
