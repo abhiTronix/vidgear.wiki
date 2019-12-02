@@ -149,7 +149,7 @@ while True:
 	#prepare data to be sent
 	target_data = "Hi, I am a Client here."
 
-	# receive frames from network and send our data
+	# receive frames & data from server and also send our data
 	server_data, frame = client.recv(return_data = target_data)
 
 	# print recieved server data
