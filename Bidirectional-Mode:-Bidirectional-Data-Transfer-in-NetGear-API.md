@@ -4,7 +4,7 @@
 
 # Bi-directional Mode: Bidirectional Data Transfer in NetGear API
 
-**Bi-directional Mode** _provides seamless support for bi-directional data transmission between receiver(client) and sender(server) through bi-directional synchronous messaging patterns such as `zmq.PAIR` (ZMQ Pair Pattern) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply Pattern). Using this mode the User can now send data(of any datatype) from `recv()` function through [`return_data`](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode%3A-Bidirectional-Data-Transfer-in-NetGear-API/_edit#parameters) parameter from client's end, back to `send()` function at server's end easily. **This mode can be easily activated through `'bidirectional_mode'` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**_
+**Bi-directional Mode** _provides seamless support for bi-directional data transmission between receiver(client) and sender(server) through bi-directional synchronous messaging patterns such as `zmq.PAIR` (ZMQ Pair Pattern) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply Pattern). Using this mode the User can now send data(of any datatype) from  `send()` function at Server's end through its **`message`** parameter to Client and `recv()` function's **`return_data**` parameter at Client's end to return data back to Server easily. **This mode can be easily activated through `'bidirectional_mode'` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**_
 
 &nbsp;
 
@@ -44,9 +44,11 @@
     **:bulb: See its usage example [below](#usage)**
 
 ### Parameters:
-**To send data directly through `recv()` function, NetGear API provides `return_data` as parameter for `recv()` at client's end:**
+**To send data bidirectional, NetGear API provides following two exclusive parameters:**
 
-* **`return_data`** : enables us to send data(_of any datatype_) directly to `send()` through `recv()` function. **See its usage example [below](#usage)**
+* **`message`:** [For Server's end] enables us to send data(_of any datatype_) directly to `recv()` function at Client's end through `send()` function. **See its usage example [below](#usage)**
+
+* **`return_data`:** [For Client's end] enables us to send data(_of any datatype_) directly to `send()` function at Server's through `recv()` function. **See its usage example [below](#usage)**
 
 &nbsp;
 
@@ -81,7 +83,7 @@ _Also, we will be utilizing `send()` function at Server's end for sending data t
 
 &nbsp;
 
-**Note :writing_hand: :** _Again, For the sake of simpilicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. But any data of any known valid datatypes(_such as list, dict etc._) are supported by this mode!_
+**Note :writing_hand: :** _Again, For the sake of simpilicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. **But any data of any known valid datatypes(_such as list, dict etc._) are supported by this mode!**_
 
 &nbsp;
 
