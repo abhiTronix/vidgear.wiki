@@ -52,7 +52,7 @@
 
 # Usage:
 
-_**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example but and [advanced examples/configurations]() are also supported in the same manner._
+_**:bulb:NOTE:** For sake of simplicity in these examples, We will be using a bare minimum example, but an [**advanced examples/configurations**](https://github.com/abhiTronix/vidgear/wiki/NetGear#2-advanced-usage-flexible-parameter-control) are also supported in the samiliar manner._
 
 
 &nbsp;
