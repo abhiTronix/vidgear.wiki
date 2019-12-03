@@ -153,7 +153,7 @@ while True:
 	#prepare data to be sent
 	target_data = "Hi, I am a Client here."
 
-	# receive frames & data from server and also send our data
+	# receive data from server and also send our data
 	data = client.recv(return_data = target_data)
 
 	# check if data is None
