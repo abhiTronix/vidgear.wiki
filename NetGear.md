@@ -341,18 +341,18 @@ server.close()
 
 6. ****options** (_dict_): can be used to pass vital parameters to NetGear API. This attribute provides us the flexibility to change various NetGear API's powerful internal properties and modes directly. **The supported attributes for this `**option` dictionary are as follows:**
 
-      * **`multiserver_mode`**(_bool_): Activates exclusive [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`.
+      * **`multiserver_mode`**(_bool_): Activates exclusive [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) if it is set to `True`. **See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#usage)**
 
       * **`filter`**(_string_): In, [**Multi-Server Mode**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API), it sets a custom user-defined filter to allow only specific Server ports at the Clients-end. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#parameters).
 
-      * **`secure_mode`**(_integer_): This attribute activates and sets the exclusive [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API) (_a.k.a ZMQ security Mechanism_). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API#usage) 
+      * **`secure_mode`**(_integer_): This attribute activates and sets the exclusive [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API) (_a.k.a ZMQ security Mechanism_). **Its possible values are:** `0`: _Grassland(no security)_ **&** `1`:_StoneHouse_ **&** `2`:_IronHouse_. **See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API#usage)** 
 
      * **`custom_cert_location`**(_string_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), this attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs.
 
     * **`overwrite_cert`**(_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization
 
 
-    * **`bidectional_mode`** (_bool_): This attribute enables Bi-directional Mode for bi-directional data transmission. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
+    * **`bidectional_mode`** (_bool_): This attribute enables [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api) for bi-directional data transmission. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
 
 
     * **`compression_format`**(_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. The possible values are `.jpg`, `.png`, `.bmp`. **:bulb: More information and usage example can be found [here](https://github.com/abhiTronix/vidgear/wiki/Compression-in-NetGear-API#parameters)**
