@@ -44,7 +44,7 @@
     **:bulb: See its usage example [below](#usage)**
 
 ### Parameters:
-**To send data bidirectional, NetGear API provides following two exclusive parameters:**
+**To send data bidirectionally, NetGear API provides following two exclusive parameters:**
 
 * **`message`:** [For Server's end] enables us to send data(_of any datatype_) directly to `recv()` function at Client's end through `send()` function. **See its usage example [below](#usage)**
 
