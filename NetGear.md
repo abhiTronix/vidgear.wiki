@@ -355,6 +355,12 @@ server.close()
     * **`bidectional_mode`** (_bool_): This attribute enables [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api) for bi-directional data transmission. **See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
 
 
+    * **`force_terminate`**(_bool_): **[For Server's end only]** This attribute enables easy server-side termination when network is too slow to respond. User can enable this attribute to force close socket at the server if there's significant latency in the network.** Its usage is as follows:**
+      ```python
+      options = {'force_terminate':True} #activates server-side force termination
+      ```
+      **Note :writing_hand::** _`force_terminate` is disabled for local servers and is enabled by default for [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api)_
+
     * **`compression_format`**(_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. The possible values are `.jpg`, `.png`, `.bmp`. **:bulb: More information and usage example can be found [here](https://github.com/abhiTronix/vidgear/wiki/Compression-in-NetGear-API#parameters)**
 
     * **`compression_param`**(_int & list/tuple_): This attribute allow us to pass different Format-specific [encoding parameters _(such as  compression quality)_](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga461f9ac09887e47797a54567df3b8b63) and [decoding flags](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga26a67788faa58ade337f8d28ba0eb19e). **:bulb: More information and usage example can be found [here](https://github.com/abhiTronix/vidgear/wiki/Compression-in-NetGear-API#parameters)**
