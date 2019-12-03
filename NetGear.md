@@ -352,7 +352,7 @@ server.close()
     * **`overwrite_cert`**(_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization
 
 
-    * **`bidectional_mode`** (_bool_): This attribute enables [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api) for bi-directional data transmission. See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
+    * **`bidectional_mode`** (_bool_): This attribute enables [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api) for bi-directional data transmission. **See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
 
 
     * **`compression_format`**(_string_): **[For Server's End only]** This attribute activates compression with selected encoding format at the server's end. The possible values are `.jpg`, `.png`, `.bmp`. **:bulb: More information and usage example can be found [here](https://github.com/abhiTronix/vidgear/wiki/Compression-in-NetGear-API#parameters)**
