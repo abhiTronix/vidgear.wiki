@@ -98,7 +98,7 @@ Open your favorite terminal and execute the following python code:
 from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
 
- options = {'bidirectional_mode': True} #activate bidirectional mode
+options = {'bidirectional_mode': True} #activate bidirectional mode
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
 server = NetGear(pattern = 1, logging = True, **options) #Define netgear server and `zmq.REQ/zmq.REP` messaging pattern
@@ -125,7 +125,7 @@ while True:
 		#print data just recieved from client
 		if not(recv_data is None): print(recv_data)
 	
-	except KeyboardInterrupt:recv_data
+	except KeyboardInterrupt:
 		#break the infinite loop
 		break
 
@@ -154,17 +154,29 @@ while True:
 	target_data = "Hi, I am a Client here."
 
 	# receive frames & data from server and also send our data
-	server_data, frame = client.recv(return_data = target_data)
+	data = client.recv(return_data = target_data)
 
-	# print recieved server data
-	if not(server_data is None): print(server_data)
+	# check if data is None
+	if data is None:
+		#if True break the infinite loop
+		break
 
-	# check if frame is None
+	#extract server_data & frame from data
+	server_data, frame = data
+
+	# also check if frame is None
 	if frame is None:
 		#if True break the infinite loop
 		break
 
+	# print recieved server data
+	if not(server_data is None): print(server_data)
+
+
+
 	# do something with frame here
+
+
 
 	# Show output window
 	cv2.imshow("Output Frame", frame)
