@@ -211,6 +211,7 @@ _In this example, we will be sending data bi-directionally using NetGear API alo
 from vidgear.gears import NetGear
 import cv2
 
+#enable bidirectional mode
 options = {'bidirectional_mode': True}
 
 #change following IP address '192.168.x.xxx' with yours
@@ -273,10 +274,13 @@ from vidgear.gears import NetGear
 from vidgear.gears import PiGear
 import cv2
 
+# Define PiGear parameters
 options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
 
+# open PiGear stream
 stream = PiGear(resolution=(320, 240), framerate=60, time_delay=1,  logging = True, **options).start() # define various attributes and start the stream
 
+#enable bidirectional mode
 options = {'bidirectional_mode': True}
 
 #change following IP address '192.168.x.xxx' with yours
