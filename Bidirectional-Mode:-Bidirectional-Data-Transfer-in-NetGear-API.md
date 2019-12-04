@@ -22,10 +22,10 @@
 ### Important :warning:
 
 * **In Bi-directional Mode:**
-  * _`zmq.PAIR` (ZMQ Pair) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply) are only supported messaging patterns. Accessing this mode in any other messaging pattern will result in **ValueError**._
-  * _[_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) is **NOT** supported with this mode due to incompatibility. **:warning: If both modes enabled at the same time then Bi-directional Mode will be DISABLED automatically.**_
+  * _`zmq.PAIR` (ZMQ Pair) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply) are only supported messaging patterns. Accessing this mode with any other messaging pattern will result in **ValueError**._
+  * _**[_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) is NOT supported with this mode due to incompatibility. :warning: If both modes enabled at the same time then Bi-directional Mode will be DISABLED automatically.**_
 
-*  **Bi-directional Mode will lead to additional LATENCY depending upon the size of the data being transfer bidirectionally. User discretion is advised.**
+*  **Bi-directional Mode will lead to additional LATENCY depending upon the size/amount of the data being transfer bidirectionally. User discretion is advised.**
 
 * ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
 
