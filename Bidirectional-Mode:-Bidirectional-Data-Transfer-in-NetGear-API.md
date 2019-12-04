@@ -46,9 +46,9 @@
 ### Parameters:
 **To send data bidirectionally, NetGear API provides following two exclusive parameters:**
 
-* **`message`:** [For Server's end] enables us to send data(_of any datatype_) directly to `recv()` function at Client's end through `send()` function. **See its usage example [below](#usage)**
+* **`message`:** **[For Server-end only]** enables us to send data(_of any datatype_) directly to `recv()` function at Client's end through `send()` function. **See its usage example [below](#usage)**
 
-* **`return_data`:** [For Client's end] enables us to send data(_of any datatype_) directly to `send()` function at Server's through `recv()` function. **See its usage example [below](#usage)**
+* **`return_data`:** **[For Client-end only]** enables us to send data(_of any datatype_) directly to `send()` function at Server's through `recv()` function. **See its usage example [below](#usage)**
 
 &nbsp;
 
