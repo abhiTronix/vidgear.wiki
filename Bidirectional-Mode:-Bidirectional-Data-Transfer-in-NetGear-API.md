@@ -83,7 +83,7 @@ _Also, we will be utilizing `send()` function at Server's end for sending data t
 
 ## Bare-Minimum example
 
-**Note :writing_hand::**For the sake of simplicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. **But remember that any data of any valid datatypes(_such as list, dict etc._) are supported by this mode!**_
+**Note :writing_hand::** For the sake of simplicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. **But remember that any data of any valid datatypes(_such as list, dict etc._) are supported by this mode!**_
 
 
 ### A. Server End:(Bare-Minimum example)
