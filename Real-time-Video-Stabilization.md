@@ -78,7 +78,7 @@ while True:
 	#do something with stabilized frame here
 	   
 	# Show output window
-	cv2.imshow("Stabilized Frame", stabilized_frame)
+	cv2.imshow("Stabilized Frame", frame)
 
 	key = cv2.waitKey(1) & 0xFF
 	# check for 'q' key-press
