@@ -4,25 +4,23 @@
 
 # Colorspace Manipulation for VideoCapture Gears
 
-All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly Video Source ColorSpace conversion/manipulation.* 
+_All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear supports On-the-fly Video Source ColorSpace conversion/manipulation._
 
-### There are two ways to alter Colorspace Manipulation Feature:
+&nbsp; 
 
-#### A. By using the colorspace parameter:
+### There are two ways to alter Colorspace:
+
+* **By using the colorspace parameter:**
   Primarily, this feature can be activated/controlled easily by the **`colorspace` parameter** of the respective Gear API for setting default input video stream colorspace during their initialization. 
 
-#### B. By using Direct Colorspace conversions parameter:
+* **By using Direct Colorspace conversions parameter:**
   Alternatively, at any instance, the **`color_space` integer global variable** can be used for direct colorspace conversion at runtime.
 
   **:warning: `color_space` global variable is disabled in VideoGear!**
 
-▶️ **_Usage example is given [below](#basic-usage-hammer)._**
-
 &nbsp; 
 
-## Supported colorspace conversions:
-
-Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. See [below table](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#list-of-supported-conversion-values-for-a-video-sourcewith-default-bgr-colorspace) for **conversion-values for a default BGR-colorspace videosource**. 
+▶️ **_Usage example is given [below](#basic-usage-hammer)._**
 
 &nbsp; 
 
@@ -36,7 +34,13 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 &nbsp; 
 
-## List of Supported Conversion-Values for a Video source(with default BGR-colorspace):
+## Supported colorspace conversions:
+
+Any conversion from default video source colorspace (i.e. BGR in case of OpenCV) to any other colorspace and vice-versa(*use `None` to revert*) is possible and thereby supported. **See the below table for conversion-values for a default BGR-colorspace video source:** 
+
+
+### List of Supported Conversion-Values for a Video source(with default BGR-colorspace):
+
 
 | Supported Conversions Values | Description |
 |:----:|:----:| 
