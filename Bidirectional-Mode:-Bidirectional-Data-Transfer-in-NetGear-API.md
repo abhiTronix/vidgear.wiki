@@ -199,6 +199,9 @@ client.close()
 **Tip:bulb:: Remember you can send any type of data of any datatype for example, `dict, list, tuple,string, int etc` in this mode!**
 
 
+_In this example, we will be sending data bi-directionally using NetGear API along with frames from Server-end to Client-end. The Server will be a common PC/Laptop System  whereas our Client will be a Raspberry Pi with a Camera Module attached for capturing frames, and both these devices/systems are interconnected on the same network._
+
+
 ### A. Client's End:
 
 **Open a terminal on the System(a Client, where you want to display the input frames received from the Server) and execute the following python code:** _Also, Remember the IP-address of this system(required at Server's end) by executing the command: `hostname -I` and also replace it in the following code._
@@ -260,7 +263,7 @@ client.close()
 ```
 
 ### B. Server End:
-**Now, Open the terminal on another System(Raspberry Pi with PiCam) and execute the following python code:** _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_
+**Now, Open the terminal on another System _(In this example, a Raspberry Pi with Camera Module)_ and execute the following python code:** _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_
 
 **Tip::bulb:** _You can end streaming anytime on both Server and Client by pressing [Ctrl+C] on your keyboard at Server's end!_ 
 
