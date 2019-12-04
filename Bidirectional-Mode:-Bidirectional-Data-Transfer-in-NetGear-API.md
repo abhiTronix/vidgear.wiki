@@ -199,7 +199,7 @@ client.close()
 **Tip:bulb:: Remember you can send any type of data of any datatype for example, `dict, list, tuple,string, int etc` in this mode!**
 
 
-_In this example, we will be sending data bi-directionally using NetGear API along with frames from Server-end to Client-end. The Client will be a common PC/Laptop System(to visualize frames recieved)  whereas Raspberry Pi with a Camera Module attached for capturing frames will act as our Serve. Both these devices/systems are interconnected on the same network._
+_In this example, we will be sending data bi-directionally using NetGear API along with frames from Server-end to Client-end. The **Client will be a common PC/Laptop System(to visualize frames received)**  whereas **Raspberry Pi with a Camera Module attached for capturing frames will act as our Server**. Both these devices/systems are interconnected on the same network._
 
 
 ### A. Client's End:
