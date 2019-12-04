@@ -2,17 +2,19 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-# Colorspace Manipulation for Video Source
+# Colorspace Manipulation for VideoCapture Gears
 
-All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly manual Video Source ColorSpace conversion/manipulation.* 
+All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear *supports On-the-fly Video Source ColorSpace conversion/manipulation.* 
 
 ### There are two ways to alter Colorspace Manipulation Feature:
 
-#### A. By using colorspace parameter:
+#### A. By using the colorspace parameter:
   Primarily, this feature can be activated/controlled easily by the **`colorspace` parameter** of the respective Gear API for setting default input video stream colorspace during their initialization. 
 
 #### B. By using Direct Colorspace conversions parameter:
   Alternatively, at any instance, the **`color_space` integer global variable** can be used for direct colorspace conversion at runtime.
+
+  **:warning: `color_space` global variable is disabled in VideoGear!**
 
 ▶️ **_Usage example is given [below](#basic-usage-hammer)._**
 
@@ -24,9 +26,12 @@ Any conversion from default video source colorspace (i.e. BGR in case of OpenCV)
 
 &nbsp; 
 
-### Important Note ⚠️ 
+### Important Note :warning:  
+
+  * **The `color_space` global variable is disabled in VideoGear, calling it will result in Value Error!**
  
   * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for [**direct colorspace conversions**](#b-by-using-direct-colorspace-conversion) only, otherwise it may result in delayed/incorrect results.**
+
   * **Incorrect `colorspace` value will change to `color_space = None` (i.e revert to default BGR**)
 
 &nbsp; 
