@@ -3,7 +3,7 @@
 </h1>
 
 # VideoGear API
-_VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs separated by a special [**`enablePiCamera`**](#1-basic-usage) flag._ Thereby, this API holds the exclusive power for any incoming VideoStream from any source, whether it is live or not, to stabilize it directly with minimum latency and memory requirements.
+_VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs separated by a special [**`enablePiCamera`**](#1-basic-usage) flag._ Thereby, this API holds the exclusive power for any incoming VideoStream from any source, whether it is real-time or not, to stabilize it directly with minimum latency and memory requirements.
 
 ### Tip: :bulb:  
 
@@ -25,7 +25,7 @@ from vidgear.gears import VideoGear
 ### 1. Basic Usage:
 VideoGear contains special [**`enablePiCamera`**](#attributes-and-parameters-wrench) flag that provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs and thereby only one of them can be accessed at a given instance. _**Also, the additional attributes and parameters of VideoGear are based on one of the API currently being accessed**_. Those parameters for PiGear API is discussed [here](PiGear#parameters-and-attributes-wrench) and CamGear API [here](CamGear#parameters-and-attributes-wrench) can be substituted directly as shown below:
 
-_In this example code we are accessing Raspberry Pi camera module stream through VideoGear API directly by using `enablePiCamera` flag._ 
+_In this example code we are accessing the Raspberry Pi camera module stream through VideoGear API directly by using `enablePiCamera` flag._ 
 
 ```python
 # import libraries
@@ -141,12 +141,14 @@ stream_stab.stop()
 
     * **Supported valid dict keys are:** 
       * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It handles the quality of stabilization at expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
-      * **`BORDER_SIZE`** (_int_) : to alter output border cropping. It's will crops the border to reduce the black borders from stabilization being too noticeable. Larger its value, more will be cropping.			
+      * **`BORDER_SIZE`** (_int_) : to alter output border cropping. It's will crop the border to reduce the black borders from stabilization being too noticeable. Larger its value, more will be cropping.			
       * **`BORDER_TYPE`** (_string_) : to change the border types. Valid border types are `'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'`. You can learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5).
   
     * **Usage:** You can easily pass these parameter to `**options` dict as follows:
 
-      ``` options = {'SMOOTHING_RADIUS': 25, 'BORDER_SIZE': 0, 'BORDER_TYPE': 'black'}```
+      ```python
+      options = {'SMOOTHING_RADIUS': 25, 'BORDER_SIZE': 0, 'BORDER_TYPE': 'black'}
+      ```
 
 
   * **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
