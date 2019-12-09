@@ -34,7 +34,7 @@
 ### Important :warning:
 
 * **In Secure Mode:**
-  * _Its value at the Client's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`_
+  * _`secure_mode` value at the Client's end **MUST** match exactly the Server's end, i.e. `IronHouse` security layer is only compatible with `IronHouse` and not with `StoneHouse`_
 
   * _The public+secret keypair/certificates generated at the Server end **MUST** be made available at client's end too for successful authentication and vice-versa, If mismatched, **NO** connection will be established and failure will occur._
 
