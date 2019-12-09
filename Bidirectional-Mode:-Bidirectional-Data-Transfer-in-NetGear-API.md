@@ -288,7 +288,7 @@ server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pa
 
 # infinite loop until [Ctrl+C] is pressed
 while True:
-		try: 
+	try: 
 		frame = stream.read()
 		# read frames
 
