@@ -73,6 +73,8 @@ CamGear API supports various tweak [**parameters and attributes**](https://githu
 * Therefore, To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)*** to list the supported video parameters and their values **Or** directly refer to the device corresponding `datasheet`, if available.
 ---
 
+**Tip :bulb: All the supported parameters can be found in [this Wiki](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).**
+
 ```python
 # import libraries
 from vidgear.gears import CamGear
