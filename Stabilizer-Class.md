@@ -52,6 +52,6 @@ from vidgear.stabilizer import Stabilizer
 
 - **border_type:**(_string_) to change the border mode. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`. Its default value is `'black'`
 
-***:warning: Altering `border_type` parameter is disabled while `crop_n_zoom` is enable!***
+  ***:warning: Altering `border_type` parameter is disabled while `crop_n_zoom` is enabled!***
 
 - **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
