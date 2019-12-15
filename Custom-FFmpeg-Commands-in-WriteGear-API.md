@@ -47,7 +47,7 @@ _**WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables
   execute_ffmpeg_cmd(ffmpeg_command)
   ```
 
-**:bulb: See its example [below]()**
+**:bulb: See its example [below](#a-basic-example-separating-audio-from-a-video)**
 
 &nbsp;
 
@@ -102,8 +102,7 @@ _**:bulb: After running this script, You will get the final 'output_audio.aac' f
 
 _In this example, we will merge audio with video._
 
-**:warning: Example Assumptions:**
-
+**:warning: This Example Assumptions:**
 * You already have a separate video(`'input-video.mp4'`) and audio(`input-audio.aac`) files.
 * Both these Audio and Video files are of equal durations.
 * [Compression Mode enabled(`compression_mode = True`)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#compression-mode-built-upon-ffmpeg).
