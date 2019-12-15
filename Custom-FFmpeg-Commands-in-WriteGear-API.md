@@ -103,7 +103,7 @@ _**:bulb: After running this script, You will get the final 'output_audio.aac' f
 _In this example, we will merge audio with video._
 
 **:warning: This Example Assumptions:**
-* You already have a separate video(`'input-video.mp4'`) and audio(`input-audio.aac`) files.
+* You already have a separate video(i.e `'input-video.mp4'`) and audio(i.e `'input-audio.aac'`) files.
 * Both these Audio and Video files are of equal durations.
 * [Compression Mode enabled(`compression_mode = True`)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#compression-mode-built-upon-ffmpeg).
 
