@@ -349,8 +349,8 @@ server.close()
 
      * **`custom_cert_location`**(_string_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), this attribute sets a custom user-defined location/path to directory to generate/store public+secret keypair/certificates. This will thereby creates a `.vidgear` folder(only if not available) at the given custom path and then use that directory for reading/writing new keypairs.
 
-    * **`overwrite_cert`**(_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security. If `True` a new keypair will be generated during initialization
-
+    * **`overwrite_cert`**(_bool_): In [**Secure Mode**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API), This attribute sets whether to overwrite existing Public+Secret keypair/certificates for enhanced security at server-end only. If `True` a new keypair will be generated during initialization
+    ***:warning: `overwrite_cert` param is disabled for client-end***
 
     * **`bidectional_mode`** (_bool_): This attribute enables [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api) for bi-directional data transmission. **See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
 
