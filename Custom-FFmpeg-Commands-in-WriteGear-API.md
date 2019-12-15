@@ -4,7 +4,7 @@
 
 # Custom FFmpeg Commands in WriteGear API
 
-_WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables the user to pass a custom command as an input to its internal FFmpeg Pipeline in the Compression Mode. This opens endless possibilities of exploiting every FFmpeg params within WriteGear without relying on a third-party API to do the same and while doing that it robustly handles all errors/warnings quietly. A user can now pass any custom Terminal command(_that works on the terminal_) directly to the WriteGear's FFmpeg pipeline by formating it as a list._
+_**WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables the user to pass any custom command as an input to its internal FFmpeg Pipeline in the [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#compression-mode-built-upon-ffmpeg).** This opens endless possibilities of exploiting every FFmpeg params within WriteGear without relying on a third-party API to do the same and while doing that it robustly handles all errors/warnings quietly. A user can now pass any custom Terminal command(_that works on the terminal_) directly to the WriteGear's FFmpeg pipeline by formating it as a list._
 
 
 ### Features :
@@ -26,7 +26,9 @@ _WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables t
 
   * *In case WriteGear fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).*
 
-* ***:warning: Read [FFmpeg Docs](https://ffmpeg.org/documentation.html) carefully, before passing any values to `execute_ffmpeg_cmd` function, Otherwise wrong values may result in ERRORS.***
+* **Only Python _`list`_ is a valid datatype supported as input by this function!**
+
+* ***:warning: Read [FFmpeg Docs](https://ffmpeg.org/documentation.html) carefully, before passing any params to `execute_ffmpeg_cmd` function, Otherwise wrong params may result in ERRORS.***
 
 * ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
 
