@@ -53,7 +53,7 @@ _**WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables
 
 # Usage:
 
-_Note::bulb: This usage example is just an example of what can be done with this powerful function. So just Tinker with various FFmpeg parameters/commands yourself and can see it working and if you're unable to run any terminal FFmpeg command then report._
+_Note::bulb: Following usage examples is just an idea of what can be done with this powerful function. So just Tinker with various FFmpeg parameters/commands yourself and can see it working and if you're unable to run any terminal FFmpeg command then [report an issue](https://github.com/abhiTronix/vidgear/wiki/reporting-issue#reporting-an-issue)._
 
 &nbsp;
 
@@ -69,7 +69,38 @@ cd
 
 &nbsp;
 
-## Basic Example (Adding Audio to a Video):
+## A. Basic Example (Separating Audio from a Video):
+
+*In this example, we will extract and save audio from a URL stream.*
+
+```python
+from vidgear.gears import WriteGear
+
+#define a valid url
+url_to_stream = 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
+
+#Define writer
+writer = WriteGear(output_filename = 'Output.mp4', logging = True)  
+
+#format command to convert stream audio as 'output_audio.aac' as list
+ffmpeg_command_to_save_audio = ['-y', '-i', url_to_stream, 'output_audio.aac']
+# `-y` parameter is to overwrite outputfile if exists
+
+#execute FFmpeg command
+writer.execute_ffmpeg_cmd(ffmpeg_command_to_save_audio)
+
+#clean resources
+writer.close()
+```
+_**:bulb: After running this script, You will get the final 'output_audio.aac' file**_
+
+
+
+&nbsp;
+
+## B. Basic Example (Adding Audio to a Video):
+
+_In this example, we will merge audio with video._
 
 **:warning: Example Assumptions:**
 
@@ -135,7 +166,7 @@ writer.close()
 time.sleep(1)
 
 
-#finally prepare FFmpeg command to generate `Output_with_audio.mp4` by merging input_audio in above rendered `Output.mp4`
+#format FFmpeg command to generate `Output_with_audio.mp4` by merging input_audio in above rendered `Output.mp4` 
 ffmpeg_command = ['-y', '-i', 'Output.mp4', '-i', input_audio, '-c:v', 'copy', '-c:a', 'copy', '-map', '0:v:0', '-map', '1:a:0', '-shortest', 'Output_with_audio.mp4']
 # `-y` parameter is to overwrite outputfile if exists
 
@@ -144,4 +175,4 @@ writer.execute_ffmpeg_cmd(ffmpeg_command)
 
 ```
 
-_**After running this script, You will get the final 'Output_with_audio.mp4' file with both video(`'input-video.mp4'`) and audio(`input-audio.aac`) files combined.**_
+_**:bulb: After running this script, You will get the final 'Output_with_audio.mp4' file with both video(`'input-video.mp4'`) and audio(`input-audio.aac`) files combined.**_
