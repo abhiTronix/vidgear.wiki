@@ -3,7 +3,9 @@
 </h1>
 
 
-## A. Live Audio Input to WriteGear Class:
+# Live Audio Input to WriteGear Class:
+
+_**:hand: This Wiki page is limited to WriteGear API's Writer pipeline only, For more complex commands/Advanced Standalone usage see [Custom FFmpeg Commands in WriteGear API](https://github.com/abhiTronix/vidgear/wiki/Custom-FFmpeg-Commands-in-WriteGear-API#custom-ffmpeg-commands-in-writegear-api)**_
 
 `WriteGear` powerful API allows us to exploit almost all available parameters available within FFmpeg that you can think of in [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg). Hence processing, encoding and combining audio with video input is pretty much straightforward. 
 
