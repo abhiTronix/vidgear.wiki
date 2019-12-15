@@ -141,14 +141,14 @@ stream_stab.stop()
 
     * **Supported valid dict keys are:** 
 
-      * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It handles the quality of stabilization at expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
+      * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
       * **`BORDER_SIZE`** (_int_) :  to create extended output border size. It's default value is `0`(no borders).
 
-      * **CROP_N_ZOOM**(_bool_): to enable cropping and zooms frames to reduce the black borders from stabilization being too noticeable. It works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled  `BORDER_SIZE` will be used for cropping border instead of making them.
+      * **`CROP_N_ZOOM`**(_bool_): to enable cropping and zooms frames to reduce the black borders from stabilization being too noticeable. It works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled  `BORDER_SIZE` will be used for cropping border instead of making them.
 	
       * **`BORDER_TYPE`** (_string_) : to change the border types. Valid border types are `'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'`. You can learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5).
 
-      ***:warning: Altering `BORDER_TYPE` parameter is disabled while `CROP_N_ZOOM` is enable!***
+      ***:warning: Altering `BORDER_TYPE` parameter is disabled while `CROP_N_ZOOM` is enabled!***
   
      * **Usage:** You can easily pass these parameter to `**options` dict as follows:
 
