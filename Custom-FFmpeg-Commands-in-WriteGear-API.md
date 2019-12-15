@@ -2,7 +2,7 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-# Custom FFmpeg Commands for WriteGear API
+# Custom FFmpeg Commands in WriteGear API
 
 _WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables the user to pass a custom command as an input to its internal FFmpeg Pipeline in the Compression Mode. This opens endless possibilities of exploiting every FFmpeg params within WriteGear without relying on a third-party API to do the same and while doing that it robustly handles all errors/warnings quietly. A user can now pass any custom Terminal command(_that works on the terminal_) directly to the WriteGear's FFmpeg pipeline by formating it as a list._
 
