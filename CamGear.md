@@ -14,7 +14,7 @@ _CamGear supports a diverse range of video streams which **can handle/control vi
 
 * ***Use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.***
 
-* ***:warning: CamGear will throw `RuntimeError` if source provided is invalid!***
+* ***:warning: CamGear API will throw `RuntimeError` if source provided is invalid!***
 
 &nbsp; 
 
@@ -180,6 +180,9 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
 
 ## Parameters and Attributes: :wrench: 
 **1. `source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input can be one of the following:
+
+   ***:warning: `RuntimeError` will be thrown if the `source` value is invalid!***
+
   * **Index (*integer*):** _Valid index of the connected video device. For e.g `0`, or `1`, or `2` etc. as follows:_
      ```python
      stream = CamGear(source=0).start()
