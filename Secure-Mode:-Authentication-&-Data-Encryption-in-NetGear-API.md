@@ -40,7 +40,7 @@
 
   * _By Default, the public+secret keypair/certificates will be generated/stored/read at the home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux). But you can also use [`'custom_cert_location'`](#parameters) attribute to set a custom location/path of a directory to generate/store these keypairs._
 
-  * _**DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`'overwrite_cert'`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization at client-end._
+  * _**DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`'overwrite_cert'`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization at server-end._
 
   * _`IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that leads to  **ADDITIONAL LATENCY**._
 
@@ -68,7 +68,7 @@
   options = {'secure_mode':2, 'custom_cert_location':'/home/foo/foo1'} #set custom keypair location to '/home/foo/foo1'
   ```
 
-* **`overwrite_cert`** (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates and generate new ones to protect against any potential security breach at client-end only. If set to `True` a new keypair will be generated during initialization and old will be removed. Its usage is as follows:
+* **`overwrite_cert`** (_bool_): This attribute sets whether to overwrite existing public+secret keypair/certificates and generate new ones to protect against any potential security breach at server-end only. If set to `True` a new keypair will be generated during initialization and old will be removed. Its usage is as follows:
 
     ```python
     options = {'secure_mode':2, 'overwrite_cert':True} #a new keypair will be generated
