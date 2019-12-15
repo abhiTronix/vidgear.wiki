@@ -92,7 +92,7 @@ writer.execute_ffmpeg_cmd(ffmpeg_command_to_save_audio)
 #clean resources
 writer.close()
 ```
-_**:bulb: After running this script, You will get the final 'output_audio.aac' file**_
+_**:bulb: After running this script, You will get the final `'output_audio.aac'` audio file.**_
 
 
 
@@ -174,4 +174,4 @@ writer.execute_ffmpeg_cmd(ffmpeg_command)
 
 ```
 
-_**:bulb: After running this script, You will get the final 'Output_with_audio.mp4' file with both video(`'input-video.mp4'`) and audio(`input-audio.aac`) files combined.**_
+_**:bulb: After running this script, You will get the final `'Output_with_audio.mp4'` file with both video and audio merged.**_
