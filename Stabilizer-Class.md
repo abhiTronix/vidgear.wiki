@@ -14,9 +14,9 @@ This is an auxiliary class that enables Real-time Video Stabilization for `vidge
 
 
 ---
-#### Notes: :bulb:  
+#### Warning: :warning:  
 
-* :warning: **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!** :warning:
+* ***The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!***
 ---
 
 &nbsp; 
