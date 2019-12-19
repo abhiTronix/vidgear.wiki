@@ -4,7 +4,7 @@
 
 # Non-Compression Mode: Built upon OpenCV VideoWriter Class
 
-When [**`compression_mode = False`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**]([opencv-writer]:https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) in this mode. This class also supports parameters/properties supported OpenCV VideoWriter API, but this mode lacks the ability to control output quality and other important features like `lossless video compression, audio encoding, etc` which are available with [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
+When [**`compression_mode = False`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) in this mode. This class also supports parameters/properties supported OpenCV VideoWriter API, but this mode lacks the ability to control output quality and other important features like `lossless video compression, audio encoding, etc` which are available with [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
 
 &nbsp; 
 
@@ -16,7 +16,7 @@ When [**`compression_mode = False`**](https://github.com/abhiTronix/vidgear/wiki
 &nbsp; 
 
 ## Output Parameters(Non-Compression-Mode Only):
-WriteGear provides us flexible control over its output, hence we can easily manipulate the properties (codecs, format, and size, etc.). To provide this functionality, WriteGear contains `**output_param` dictionary parameter, which accepts parameters supported by [OpenCV's VideoWriter API]([opencv-writer]:https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) which can be passed as follows:
+WriteGear provides us flexible control over its output through its `**output_param` dictionary parameter, which accepts all parameters supported by [OpenCV's VideoWriter API](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) which can be passed as follows:
 
 #### 1. Usage:
    *For example, To use [`MJPG`](http://www.fourcc.org/mjpg/) as FOURCC within WriteGear, we can pass parameters as following to produce output video:*
@@ -40,7 +40,7 @@ and then pass this dictionary to WriteGear as [this example](https://github.com/
 
   1. **FOURCC:** It is a 4-character code of codec used to compress the frames. All List of codes can be obtained at Video Codecs by [**FOURCC**](http://www.fourcc.org/codecs.php) page, But remember we **CAN NOT** manipulate its compression properties as possible with [Compression Mode(FFmpeg)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
 
-  2. **Parameters:**  Only a Limited number of parameters are supported by WriteGear Class, which are as follows:
+  2. **Parameters:**  Only a limited number of parameters are supported by WriteGear Class, which are as follows:
 
      | *Parameters* | *Description* |
      |:-----------:|:-------------:|
