@@ -4,7 +4,7 @@
 
 # PiGear API
 
-_PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly. 
+_PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly and also supports multiple camera modules such as in case of Raspberry Pi 3/3+ compute modules.
 
 ### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
@@ -62,7 +62,7 @@ stream.stop()
 &nbsp; 
 
 ## Attributes and Parameters: :wrench: 
-1. **`camera_num`**(*integer*):**[[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** selects the camera module index that will be used by API. _This parameter is only compatible with the [Raspberry Pi compute module 3/3+](https://www.raspberrypi.org/products/compute-module-3/) that supports more than one camera modules. **Its default value is `0` and :warning: shouldn't be altered until unless if you using Raspberry Pi compute module in your project along with multiple cameras.**_ Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
+1. **`camera_num`**(*integer*):**[[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** selects the camera module index that will be used by API. **Its default value is `0` and :warning: shouldn't be altered until unless if you using [Raspberry Pi 3/3+ compute module](https://www.raspberrypi.org/products/compute-module-3/) in your project along with multiple camera modules.**_ Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
   
 2. **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
 
@@ -72,7 +72,7 @@ stream.stop()
 
 5. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
 
-6. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for Raspi camera to warm-up. Its default value is `0`.
+6. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for the Raspi camera to warm-up. Its default value is `0`.
 
 7. **`**options`**(dict): can be used to tweak any parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API to the input raspicam video stream. These attributes provide the flexibility to manipulate raspicam video stream various properties `like brightness, saturation, senor_mode, resolution, etc.` easily. **These parameters can be passed using this `**option` dict as follows:**
 
@@ -81,7 +81,7 @@ stream.stop()
    ```
    * **:bulb:All supported dict parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
 
-   * **User-specific attribute: [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** _A new threaded internal timing function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs._ **The timeout can be controlled manually using following dict attribute:**
+   * **User-specific attribute: [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** _A new threaded internal timing function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs._ **The timeout can be controlled manually using following `dict` attribute:**
 
      * **`HWFAILURE_TIMEOUT`(integer/float) [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)**  Used to control the maximum time(in seconds) wait before exiting with a `RunTimeError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
       ```python
