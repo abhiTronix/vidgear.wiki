@@ -83,9 +83,9 @@ stream.stop()
 
    * **User-specific additional attributes: [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** A new threaded internal Timer function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. **This timeout can be controlled manually using following `dict` attribute:**
 
-     * **`HWFAILURE_TIMEOUT`(integer/float) [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)**  Used to control the maximum time(in seconds) wait before Internal Timer exiting with a `RunTimeError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
+     * **`HWFAILURE_TIMEOUT`(integer/float) [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)**  Used to control the maximum time(in seconds) wait before Internal Timer exiting with a `SystemError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
       ```python
-      options = {"HWFAILURE_TIMEOUT": 2.5} #sets timeout to 2.5seconds
+      options = {"HWFAILURE_TIMEOUT": 2.5} #to sets timeout to 2.5seconds
       ```
 
 
