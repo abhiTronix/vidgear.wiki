@@ -42,9 +42,9 @@
 
   * _**DO NOT** share generated public+secret keypairs with anyone outside the network to avoid any potential security breach. You can use [`'overwrite_cert'`](#parameters) parameter anytime to regenerate a new keypair every time at the time of initialization at server-end._
 
-  * _`IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that leads to  **ADDITIONAL LATENCY**._
+  * _`IronHouse` is the strongest Security Layer available, therefore it involves certain security checks that lead to  **ADDITIONAL LATENCY**._
 
-* ***This feature only supports Python 3 and above, and also `libzmq` library version >= 4.0.***
+* ***This feature only supports `libzmq` library version >= 4.0.***
 
 * ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
 
