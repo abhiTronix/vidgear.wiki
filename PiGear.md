@@ -79,11 +79,11 @@ stream.stop()
    ```python
    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
    ```
-   * **:bulb:All supported dict parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
+   * **All supported dict parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
 
-   * **User-specific attribute: [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** _A new threaded internal timing function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs._ **The timeout can be controlled manually using following `dict` attribute:**
+   * **User-specific additional attributes: [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** A new threaded internal Timer function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. **This timeout can be controlled manually using following `dict` attribute:**
 
-     * **`HWFAILURE_TIMEOUT`(integer/float) [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)**  Used to control the maximum time(in seconds) wait before exiting with a `RunTimeError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
+     * **`HWFAILURE_TIMEOUT`(integer/float) [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)**  Used to control the maximum time(in seconds) wait before Internal Timer exiting with a `RunTimeError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
       ```python
       options = {"HWFAILURE_TIMEOUT": 2.5} #sets timeout to 2.5seconds
       ```
