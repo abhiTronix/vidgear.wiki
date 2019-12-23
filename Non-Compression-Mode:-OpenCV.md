@@ -44,10 +44,10 @@ and then pass this dictionary to WriteGear as [this example](https://github.com/
 
      | *Parameters* | *Description* |
      |:-----------:|:-------------:|
-     |`-fourcc`|4-character code of codec used to compress the frames|
-     |`-fps`| set the framerate of output video(*If not provided, its value is equal to input video*)|
+     |`-fourcc`| 4-character code of codec used to compress the frames|
+     |`-fps`| set the framerate of output video(*Default value: 25*)|
      |`-backend`|In case of multiple backends, this parameter allows us to specify API backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`(if enabled)  |
-     |`-color`|If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
+     |`-color`| (optional) If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
 
      ***Note: `-height` and `-width` parameter are no longer supported and are automatically derived from the input data.*** 
 
