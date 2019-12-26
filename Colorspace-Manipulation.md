@@ -26,7 +26,7 @@ _All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear suppor
 
 ### Important Note :warning:  
 
-  * **The `color_space` global variable is disabled in [VideoGear](https://github.com/abhiTronix/vidgear/wiki/VideoGear), calling it will result in Value Error!**
+  * **The `color_space` global variable is disabled in [VideoGear](https://github.com/abhiTronix/vidgear/wiki/VideoGear), calling it will result in Attribute Error!**
  
   * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for [**direct colorspace conversions**](#b-by-using-direct-colorspace-conversion) only, otherwise it may result in delayed/incorrect results.**
 
