@@ -8,7 +8,7 @@ _PiGear is similar to CamGear but exclusively made to support various Raspberry 
 
 ### Important: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
-* **[[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository) _If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources._**
+* **_If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources._**
 
 &nbsp;
  
@@ -62,7 +62,7 @@ stream.stop()
 &nbsp; 
 
 ## Attributes and Parameters: :wrench: 
-1. **`camera_num`**(*integer*):**[[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** selects the camera module index that will be used by API. **Its default value is `0` and :warning: shouldn't be altered until unless if you using [Raspberry Pi 3/3+ compute module](https://www.raspberrypi.org/products/compute-module-3/) in your project along with multiple camera modules.** Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
+1. **`camera_num`**(*integer*): selects the camera module index that will be used by API. **Its default value is `0` and :warning: shouldn't be altered until unless if you using [Raspberry Pi 3/3+ compute module](https://www.raspberrypi.org/products/compute-module-3/) in your project along with multiple camera modules.** Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
   
 2. **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
 
@@ -81,9 +81,9 @@ stream.stop()
    ```
    * **All supported `dict` attribute parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
 
-   * **User-specific additional attributes: [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** A new threaded internal Timer function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. **This timeout can be controlled manually using following `dict` attribute:**
+   * **User-specific additional attributes:** A new threaded internal Timer function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. **This timeout can be controlled manually using following `dict` attribute:**
 
-     * **`HWFAILURE_TIMEOUT`(integer/float) [[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)**  Used to control the maximum time(in seconds) wait before Internal Timer exiting with a `SystemError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
+     * **`HWFAILURE_TIMEOUT`(integer/float):**  Used to control the maximum time(in seconds) wait before Internal Timer exiting with a `SystemError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
       ```python
       options = {"HWFAILURE_TIMEOUT": 2.5} #to sets timeout to 2.5seconds
       ```
