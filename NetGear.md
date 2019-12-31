@@ -355,7 +355,7 @@ server.close()
     * **`bidectional_mode`** (_bool_): This attribute enables [**Bi-directional Mode**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#bi-directional-mode-bidirectional-data-transfer-in-netgear-api) for bi-directional data transmission. **See its usage [here](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API#usage)**
 
 
-    * **`force_terminate`**(_bool_): **[[Testing Branch only]](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository)** At Server's End, this attribute enables easy server-side termination when network is too slow to respond. User can use this attribute at the Server-end to enable force socket termination if the Client getting frozen on termination due to significant latency in the network. This attribute is compatible with [all exclusive & primary modes ](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation). **Its usage is as follows:**
+    * **`force_terminate`**(_bool_): At Server's End, this attribute enables easy server-side termination when network is too slow to respond. User can use this attribute at the Server-end to enable force socket termination if the Client getting frozen on termination due to significant latency in the network. This attribute is compatible with [all exclusive & primary modes ](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation). **Its usage is as follows:**
       ```python
       options = {'force_terminate':True} #activates server-side force termination
       ```
