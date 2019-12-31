@@ -46,8 +46,6 @@
 
 * ***This feature only supports `libzmq` library version >= 4.0.***
 
-* ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
-
 ---
 
 &nbsp;
@@ -80,18 +78,6 @@
 
 _**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this Secure mode can be activated/**compatible with any NetGear API messaging pattern and exclusive mode** like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) similarly._
 
-
-&nbsp;
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone https://github.com/abhiTronix/vidgear.git
-cd vidgear
-git checkout testing
-sudo pip install .
-cd
-```
 
 &nbsp;
 
