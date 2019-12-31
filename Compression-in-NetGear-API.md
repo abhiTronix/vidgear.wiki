@@ -21,7 +21,6 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 ### Important ⚠️ 
 - **Only support for `JPG/JPEG`, `PNG` & `BMP` encoding formats as of now.**
 - **Incorrect Format-specific parameters through `compression_param` attribute are skipped automatically.**
-- _**This feature as of now only available with the testing branch only!**_
 
 &nbsp;
 
@@ -57,18 +56,6 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 
 _**:bulb:NOTE:** For sake of simplicity in these examples, We will use a bare minimum example, but this feature can be activated/**compatible with any NetGear API messaging pattern and exclusive mode** like [_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) similarly._
 
-
-&nbsp;
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone https://github.com/abhiTronix/vidgear.git
-cd vidgear
-git checkout testing
-sudo pip install .
-cd
-```
 
 &nbsp;
 
