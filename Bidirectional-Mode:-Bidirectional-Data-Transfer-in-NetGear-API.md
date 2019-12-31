@@ -27,8 +27,6 @@
 
 *  **Bi-directional Mode will lead to additional LATENCY depending upon the size/amount of the data being transfer bidirectionally. User discretion is advised.**
 
-* ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
-
 ---
 &nbsp;
 
@@ -54,18 +52,6 @@
 
 # Usage:
 
-
-&nbsp;
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone https://github.com/abhiTronix/vidgear.git
-cd vidgear
-git checkout testing
-sudo pip install .
-cd
-```
 
 &nbsp;
 
