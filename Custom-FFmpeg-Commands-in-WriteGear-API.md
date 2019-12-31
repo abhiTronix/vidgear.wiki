@@ -30,8 +30,6 @@ _**WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables
 
 * ***:warning: Read [FFmpeg Docs](https://ffmpeg.org/documentation.html) carefully, before passing any params to `execute_ffmpeg_cmd` function, Otherwise wrong params may result in ERRORS.***
 
-* ***This feature as of now only available with the [`testing`](https://github.com/abhiTronix/vidgear/tree/testing) branch only!***
-
 ---
 
 &nbsp;
@@ -55,17 +53,6 @@ _**WriteGear API now provides the **`execute_ffmpeg_cmd` function** that enables
 
 _Note::bulb: Following usage examples is just an idea of what can be done with this powerful function. So just Tinker with various FFmpeg parameters/commands yourself and can see it working and if you're unable to run any terminal FFmpeg command then [report an issue](https://github.com/abhiTronix/vidgear/wiki/reporting-issue#reporting-an-issue)._
 
-&nbsp;
-
-### Firstly, Kindly clone and install the `testing` branch as follows:
-
-```sh
-git clone https://github.com/abhiTronix/vidgear.git
-cd vidgear
-git checkout testing
-sudo pip3 install .
-cd
-```
 
 &nbsp;
 
