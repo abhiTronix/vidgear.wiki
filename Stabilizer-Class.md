@@ -46,11 +46,11 @@ from vidgear.stabilizer import Stabilizer
 
 - **smoothing_radius:**(_int_) to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. Its default value is `25`.
 
-- **border_size:** (_int_)  to create extended output border size. It's default value is `0`(no borders).
+- **border_size:** (_int_)  o change extended border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders).
 
-- **crop_n_zoom:** (_bool_) to enable cropping and zooms frames to reduce the black borders from stabilization being too noticeable. It works in conjunction with the `border_size` parameter, i.e. when this parameter is enabled  `border_size` will be used for cropping border instead of making them. Its default value is `False.`
+- **crop_n_zoom:** (_bool_) to enable cropping and zooms frames to reduce the black borders from stabilization being too noticeable  _(similar to the feature available in Adobe AfterEffects)_. It works in conjunction with the `border_size` parameter, i.e. when this parameter is enabled  `border_size` will be used for cropping border instead of making them. Its default value is `False.`
 
-- **border_type:**(_string_) to change the border mode. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`. Its default value is `'black'`
+- **border_type:**(_string_) to change the extended border style. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`. Its default value is `'black'`
 
   ***:warning: Altering `border_type` parameter is disabled while `crop_n_zoom` is enabled!***
 
