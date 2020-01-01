@@ -77,7 +77,7 @@ This approach may have a downside too and may result in undesired effects like _
 &nbsp;
 
 ### 6. How to use specific Hardware Encoder in WriteGear?
-**Answer:** See [this comment](https://github.com/abhiTronix/vidgear/issues/19#issuecomment-498704605)
+**Answer:** See [this wiki example](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-use-hardware-encoders-with-writegear-apicompression-mode)
 
 &nbsp;
 
