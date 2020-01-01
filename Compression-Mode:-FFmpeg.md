@@ -221,8 +221,78 @@ writer.close()
 
 ## Advanced Usage(Compression-Mode Only): :hammer_and_wrench: 
 
+### 1. Use hardware encoders with WriteGear API(Compression Mode):
 
-### 1. WriteGear API(Compression Mode) with other Gears: 
+By default, WriteGear API uses `libx264` or `libx265` encoders when no `-vcodec` parameter is passed in [output_param](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-usage) dict. But you can change encoder to your suitable type by using its `-vcodec` parameter. Also, you can specify the additional properties/features of your device/hardware GPU easily. 
+
+_In this example, we will use `h264_vaapi` hardware encoder and optionally specify our device hardware (i.e. `'-vaapi_device':'/dev/dri/renderD128'`) and other features such as `'-vf':'format=nv12,hwupload'` in output_param dict. **:warning: But first, remember to check if your FFmpeg is compiled with VAAPI encoders support, with command as follows and check output as follows:**_
+
+```sh
+ffmpeg  -hide_banner -encoders | grep vaapi 
+
+ V..... h264_vaapi           H.264/AVC (VAAPI) (codec h264)
+ V..... hevc_vaapi           H.265/HEVC (VAAPI) (codec hevc)
+ V..... mjpeg_vaapi          MJPEG (VAAPI) (codec mjpeg)
+ V..... mpeg2_vaapi          MPEG-2 (VAAPI) (codec mpeg2video)
+ V..... vp8_vaapi            VP8 (VAAPI) (codec vp8)
+```
+
+**Then use this example code:**
+
+```python
+# import libraries
+from vidgear.gears import VideoGear
+from vidgear.gears import WriteGear
+import cv2
+
+#define FFmpeg parameters for writer
+output_params = {'-vcodec': 'h264_vaapi', '-vaapi_device':'/dev/dri/renderD128', '-vf':'format=nv12,hwupload'} 
+
+#Open live webcam video stream on first index(i.e. 0) device
+stream = VideoGear(source=0, logging=True).start() 
+
+#Define writer with output filename 'Output.mp4'
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params)  
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+	
+
+	# {do something with frame here}
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+	# write a modified frame to writer
+        writer.write(gray) 
+       
+        # Show output window
+	cv2.imshow("Output Frame", frame)
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream
+writer.close()
+# safely close writer
+```
+&nbsp; 
+
+
+### 2. WriteGear API(Compression Mode) with other Gears: 
 WriteGear can be used in conjunction with any Gears easily. The example with `compression_mode = True` is as follows:
 
 ```python
@@ -237,7 +307,7 @@ options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FP
 output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
 
 
-stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
+stream = VideoGear(source=0, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
 
 writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
 
