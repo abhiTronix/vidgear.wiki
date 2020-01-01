@@ -48,7 +48,7 @@ from vidgear.stabilizer import Stabilizer
 
 - **border_size:** (_int_)  to change extended border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders).
 
-- **crop_n_zoom:** (_bool_) to enable cropping and zooms frames to reduce the black borders from stabilization being too noticeable  _(similar to the feature available in Adobe AfterEffects)_. It works in conjunction with the `border_size` parameter, i.e. when this parameter is enabled  `border_size` will be used for cropping border instead of making them. Its default value is `False.`
+- **crop_n_zoom:** (_bool_) it enable the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable  _(similar to the feature available in Adobe AfterEffects)_. It works in conjunction with the `border_size` parameter, i.e. when this parameter is enabled  `border_size` will be used for cropping border instead of making them. Its default value is `False.`
 
 - **border_type:**(_string_) to change the extended border style. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`. Its default value is `'black'`
 
