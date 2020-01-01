@@ -36,7 +36,7 @@ from vidgear.gears import CamGear
 from vidgear.gears import CamGear
 import cv2
 
-stream = CamGear(source='myvideo.avi').start() # open any valid video stream.
+stream = CamGear(source='myvideo.avi').start() # open any valid video stream(for e.g `myvideo.avi` file)
 
 # infinite loop
 while True:
@@ -72,7 +72,7 @@ CamGear API supports various tweak [**parameters and attributes**](https://githu
 
 ---
 ### Important Note: :warning: 
-* Remember, not all of the OpenCV parameters are supported by all cameras. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and therefore works.
+* Remember, not all of the OpenCV parameters are supported by all cameras. Each camera type, from android cameras to USB cameras to professional ones offers a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and therefore works.
 
 * Therefore, To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use command ***`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)*** to list the supported video parameters and their values **Or** directly refer to the device corresponding `datasheet`, if available.
 ---
@@ -84,9 +84,9 @@ CamGear API supports various tweak [**parameters and attributes**](https://githu
 from vidgear.gears import CamGear
 import cv2
 
-options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} # define tweak parameters
+options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} # define tweak parameters foryour stream.
 
-stream = CamGear(source=0, time_delay=1, logging=True, **options).start() # To open video stream on first index(i.e. 0) device
+stream = CamGear(source=0, logging = True, **options).start() # To open video stream on first index(i.e. 0) device
 
 # infinite loop
 while True:
