@@ -57,7 +57,7 @@ These multiple threads open multiple video processing operations at the same tim
 
 > What are its shortcomings?
 
-This approach may have a downside too and may result in undesired effects like _frame-skipping, race-condition, etc.,_ Therefore to prevent this, we introduced exclusive [**Thread-Queue-Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size `deque` with approximately the same O(1) performance in either direction. This monitored `deque` maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions.
+This approach may have a downside too and may result in undesired effects like _frame-skipping, race-condition, etc.,_ Therefore to prevent this, we introduced exclusive [**Thread-Queue-Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size [`deques`](https://docs.python.org/3.8/library/collections.html#collections.deque) with approximately the same O(1) performance in either direction. A monitored `deque` always maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions.
 
 &nbsp;
 
