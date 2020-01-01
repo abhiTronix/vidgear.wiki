@@ -348,7 +348,7 @@ writer.close()
 ```
 &nbsp; 
 
-### 2. WriteGear API(Compression Mode) with OpenCV directly: 
+### 3. WriteGear API(Compression Mode) with OpenCV directly: 
 You can use WriterGear directly with any Video Processing library (_For e.g OpenCV itself_). The example with `compression_mode = True` is as follows:
 
 ```python
