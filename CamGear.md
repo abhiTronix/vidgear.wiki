@@ -66,7 +66,7 @@ stream.stop()
 
 &nbsp; 
 
-### 3. Camgear API with Live Youtube Piplineing using Video URL:
+### 2. Camgear API with Live Youtube Piplineing using Video URL:
 
 CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](#parameters-and-attributes-wrench) parameter and enjoy direct YouTube Video Pipelining. Here's how you simply do it:
 
