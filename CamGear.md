@@ -66,7 +66,59 @@ stream.stop()
 
 &nbsp; 
 
-### 2. CamGear API with Variable Properties:
+### 3. Camgear API with Live Youtube Piplineing using Video URL:
+
+CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](#parameters-and-attributes-wrench) parameter and enjoy direct YouTube Video Pipelining. Here's how you simply do it:
+
+---
+
+_:warning: Due to a recent bug, If you're using [`opencv-python`](https://pypi.org/project/opencv-python/) instead of [official OpenCV](https://github.com/opencv/opencv), then you must need to install the latest `opencv-python` or `opencv-contrib-python` binaries ([v4.1.1.26 or above](https://github.com/skvark/opencv-python/releases/latest)) on your machine to run this code._ **Install/Update using `pip` as follows:**
+```sh
+sudo pip3 install -U opencv-python       #or install opencv-contrib-python similarily
+```
+***For more info., see issue [#14](https://github.com/abhiTronix/vidgear/issues/14) :warning:***
+
+---
+
+```python
+# import libraries
+from vidgear.gears import CamGear
+import cv2
+
+stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True,  time_delay=1, logging=True).start() # YouTube Video URL as input
+
+# infinite loop
+while True:
+	
+	frame = stream.read()
+	# read frames
+
+	# check if frame is None
+	if frame is None:
+		#if True break the infinite loop
+		break
+	
+	# do something with frame here
+	
+	cv2.imshow("Output Frame", frame)
+	# Show output window
+
+	key = cv2.waitKey(1) & 0xFF
+	# check for 'q' key-press
+	if key == ord("q"):
+		#if 'q' key-pressed break out
+		break
+
+cv2.destroyAllWindows()
+# close output window
+
+stream.stop()
+# safely close video stream.
+```
+
+&nbsp; 
+
+### 3. CamGear API with Variable Properties:
 
 CamGear API supports various tweak [**parameters and attributes**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters#supported-camgear-input-parameters-values) available within OpenCV's [`VideoCapture API properties`](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). These can be applied to stream when it's being initiated. The complete example is as follows:
 
@@ -117,57 +169,6 @@ stream.stop()
 # safely close video stream.
 ```
 
-&nbsp; 
-
-### 3. Camgear API with Live Youtube Piplineing using Video URL:
-
-CamGear API also supports Live Youtube Streaming with `y_tube` flag. Just provide the _YouTube Video's URL_ as a string to the `source` attribute, enable [`y_tube`](#parameters-and-attributes-wrench) parameter and enjoy direct YouTube Video Pipelining. Here's how you simply do it:
-
----
-
-_:warning: Due to a recent bug, If you're using [`opencv-python`](https://pypi.org/project/opencv-python/) instead of [official OpenCV](https://github.com/opencv/opencv), then you must need to install the latest `opencv-python` or `opencv-contrib-python` binaries ([v4.1.1.26 or above](https://github.com/skvark/opencv-python/releases/latest)) on your machine to run this code._ **Install/Update using `pip` as follows:**
-```sh
-sudo pip3 install -U opencv-python       #or install opencv-contrib-python similarily
-```
-***For more info., see issue [#14](https://github.com/abhiTronix/vidgear/issues/14) :warning:***
-
----
-
-```python
-# import libraries
-from vidgear.gears import CamGear
-import cv2
-
-stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True,  time_delay=1, logging=True).start() # YouTube Video URL as input
-
-# infinite loop
-while True:
-	
-	frame = stream.read()
-	# read frames
-
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
-	
-	cv2.imshow("Output Frame", frame)
-	# Show output window
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
-
-cv2.destroyAllWindows()
-# close output window
-
-stream.stop()
-# safely close video stream.
-```
 &nbsp; 
 
 ### 4. Camgear API with Colorspace Manipulation for Video Source:
