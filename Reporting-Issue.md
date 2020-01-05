@@ -10,7 +10,5 @@
   * Read [**Contributing Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#report-bug-or-feature-request).
   
 ### 2. Report the Issue
-
-  * When reporting an issue, you **MUST follow the respective _Issue Templates_.**
   * Attach *Source-Code/Images/screenshots* if you have one.
-  * Finally, Report your issue [**here ➶**](https://github.com/abhiTronix/vidgear/issues/new/choose)
+  * Finally for reporting an issue, you **MUST follow the respective Issue Template: [Bug report](https://github.com/abhiTronix/vidgear/issues/new?labels=issue%3A+bug&template=bug_report.md), [Proposal](https://github.com/abhiTronix/vidgear/issues/new?labels=issue%3A+proposal&template=proposal.md), [Question](https://github.com/abhiTronix/vidgear/issues/new?labels=issue%3A+question&template=question.md).**
