@@ -51,7 +51,7 @@ VidGear APIs in layman's words **employs python [Multithreading](https://docs.py
 
 ![Threading timing diagram](https://github.com/abhiTronix/Imbakup/raw/master/Images/Threading.webp)
 
-These threads process multiple video processing operations at the same time in the background([_daemon_](https://en.wikipedia.org/wiki/Daemon_(computing))), thereby allowing our application to overlap the waiting times. In this way, VidGear APIs keeps on processing frames faster in background regardless of how sluggish is the main python thread in our python application is.
+As seen from the timing diagram, threads execute different video processing operations at the same time in the background([_daemon_](https://en.wikipedia.org/wiki/Daemon_(computing))) by overlapping the waiting times. In this way, VidGear APIs keeps on processing frames faster in background regardless of how sluggish is the main python thread in our python application is.
 
 >Any shortcomings, and how does VidGear solve them?
 
