@@ -47,15 +47,13 @@
 
 **Yes, but in the sense that it does video processing operation in a well-organized and most competent way possible.** For example, depending on your video file type, codecs, and the physical hardware of your machine, much of your video processing is actually being consumed by reading and decoding the next frame in the video file by [OpenCV VideoCapture API's `.read()`](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a473055e77dd7faa4d26d686226b292c1) function to poll another frame from your video file.
 
-> How VidGear APIs actually does everything?
-
-VidGear APIs in simple words **uses [_Multithreading_](https://docs.python.org/3/library/threading.html) to seperate various video processing operations (_such as encoding & decoding frames_) to multiple independent threads!** Here’s what its execution timing diagram looks like:
+VidGear APIs in layman's words **employs python [Multithreading](https://docs.python.org/3/library/threading.html) to separate various video processing operations (_such as encoding & decoding frames_) to multiple independent threads!** Here’s what its execution timing diagram looks like:
 
 ![Threading timing diagram](https://github.com/abhiTronix/Imbakup/raw/master/Images/Threading.webp)
 
 These multiple threads open multiple video processing operations at the same time in the background([_daemon_](https://en.wikipedia.org/wiki/Daemon_(computing))), allowing your program to overlap the waiting times and get the final output faster! In this way, VidGear APIs keeps on processing frames faster in background regardless of how sluggish is our main python thread is.
 
-> What are its shortcomings?
+>Any shortcomings, and how does Vidgear solves them?
 
 This approach may have a downside too and may result in undesired effects like _frame-skipping, race-condition, etc.,_ Therefore to prevent this, we introduced exclusive [**Thread-Queue-Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#threaded-queue-mode) which utilizes thread-safe, memory efficient fixed-size [`deques`](https://docs.python.org/3.8/library/collections.html#collections.deque) with approximately the same O(1) performance in either direction. A monitored `deque` always maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions.
 
