@@ -6,14 +6,6 @@
 
 With ScreenGear, we can easily define an area on the computer screen or an open window to record the live screen frames in real-time at the expense of insignificant latency. To achieve this, ScreenGear provides a high-level multi-threaded wrapper around [**`mss`**](https://github.com/BoboTiG/python-mss) python library API and also supports the flexible direct parameter manipulation. Furthermore, ScreenGear relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast live frame handling and which is enabled by default.
 
----
-
-### Important: :warning:  
-
-* **Python-mss dropped support for legacy `Python 2.7` in the latest release** _(Related [PR](https://github.com/BoboTiG/python-mss/pull/99#issue-248984666)_). Therefore latest Python-mss/ScreenGear may not work with python 2.7 builds, but you can surely try older versions of mss instead at your own risk!
-
----
-
 &nbsp; 
 
 ## Importing:
