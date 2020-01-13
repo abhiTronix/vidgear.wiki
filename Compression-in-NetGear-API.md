@@ -40,7 +40,7 @@ To achieve this NetGear API utilizes OpenCV's [`imencode`](https://docs.opencv.o
 
   * **Encoding Usage(For Server's end only):** Its value can be a **_list/tuple_** of parameter values for Encoding as follows:
     ```python
-    options = {'compression_format': '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 80]} #activate jpeg encoding optimizations and compression quality 80
+    options = {'compression_format': '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_QUALITY, 80]} #activate jpeg encoding optimizations and compression quality 80
     ```
     _💡 All supported encoding(`Imwrite`) Flags can be found [here](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga292d81be8d76901bff7988d18d2b42ac)_
 
@@ -73,7 +73,7 @@ Open your favorite terminal and execute the following python code:
 from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
 
- options = {'compression_format': '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_OPTIMIZE, 50]} #activate jpeg encoding and specify parameters
+ options = {'compression_format': '.jpg', 'compression_param':[cv2.IMWRITE_JPEG_QUALITY, 50]} #activate jpeg encoding and specify parameters
 
 stream = VideoGear(source='test.mp4').start() #Open any video stream
 server = NetGear(pattern = 1, logging = True, **options) #Define netgear server 
