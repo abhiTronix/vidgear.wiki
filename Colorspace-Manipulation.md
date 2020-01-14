@@ -12,6 +12,7 @@ _All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear suppor
 
 * **By using the colorspace parameter:**
   Primarily, this feature can be activated/controlled easily by the **`colorspace` parameter** of the respective Gear API for setting default input video stream colorspace during their initialization. 
+* **By using Direct Colorspace conversions parameter:** Alternatively, at any instance, the `color_space` global variable can be used for direct colorspace conversion at runtime.
 
   **:warning: `color_space` global variable is disabled in VideoGear!**
 
@@ -24,8 +25,6 @@ _All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear suppor
 ### Important Note :warning:  
 
   * **The `color_space` global variable is disabled in [VideoGear](https://github.com/abhiTronix/vidgear/wiki/VideoGear), calling it will result in Attribute Error!**
- 
-  * **Kindly disable [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) while using global `color_space` variable for [**direct colorspace conversions**](#b-by-using-direct-colorspace-conversion) only, otherwise it may result in delayed/incorrect results.**
 
   * **Incorrect `colorspace` value will change to `color_space = None` (i.e revert to default BGR**)
 
