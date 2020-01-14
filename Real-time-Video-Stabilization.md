@@ -103,7 +103,7 @@ stream.release()
 ```
 &nbsp;
 
-### 3. Real-Time Stabilization with other VidGear Multi-Threaded Gears:
+### 3. Real-Time Stabilization with other Gears:
 You can easily use the real-time Video Stabilization with Vidgear's various Gears without any extra effort as follows: 
 
 ```python
