@@ -73,7 +73,7 @@ from vidgear.gears import WebGear
 
 ## Outputs
 
-**The WebGear API by default uses simple & elegant Bootstrap's [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html, by [@mdo](https://twitter.com/mdo), which looks something like this:**
+**The WebGear API by default uses simple & elegant Bootstrap's [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html), by [@mdo](https://twitter.com/mdo), which looks something like this:**
 
 ### Index.html: 
 *Can be accessed by visiting WebGear APP server running at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
