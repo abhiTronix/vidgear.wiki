@@ -62,12 +62,37 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 
 &nbsp; 
 
-## Importing:
+## Importing
 
 You can import WebGear as follows:
 ```python
 from vidgear.gears import WebGear
 ```
+
+&nbsp; 
+
+## Outputs
+
+The WebGear API by default uses simple & elegant [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html) for Bootstrap, by [@mdo](https://twitter.com/mdo), which looks something like this:
+
+### Index.html: 
+*Can be accessed by visiting running WebGear APP server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
+<h1 align="center">
+  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web.jpg" alt="VidGear Logo" width="50%"/>
+</h1>
+
+
+### 404.html: 
+*Appears when respective URL is not found, for example [`http://0.0.0.0:8000/ok`](http://0.0.0.0:8000/ok):*
+<h1 align="center">
+  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web2.jpg" alt="VidGear Logo" width="50%"/>
+</h1>
+
+### 500.html: 
+*Appears when a Error is encountered:*
+<h1 align="center">
+  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web3.jpg" alt="VidGear Logo" width="50%"/>
+</h1>
 
 &nbsp; 
 
@@ -99,7 +124,7 @@ from vidgear.gears import WebGear
 
 _You can access and run WebGear Server directly from the terminal command line, but **make sure your `PYTHON_PATH` is set to python 3.6+ versions only.**_
 
-* **Basic Command:** The following command will run a WebGear APP server at [`http:\\0.0.0.0:8000`](http:\\0.0.0.0:8000):
+* **Basic Command:** The following command will run a WebGear APP server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):
   ```sh
 
   python3 -m vidgear.gears --source test.avi 
@@ -107,7 +132,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
   ```
   which can be accessed on any browser on the network.
 
-* **Advanced:** You can run `help` command to see all the advanced settings with `python3 -m vidgear.gears -h` command you'll see following output:
+* **Advanced:** You can run `help` command to see all the advanced settings with `python3 -m vidgear.gears -h` command you'll see the following output:
 
 ```sh
 
