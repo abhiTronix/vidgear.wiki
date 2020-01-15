@@ -18,7 +18,7 @@ In simple words, WebGear **acts as robust Live Video Streaming Server that can s
 ### Important :warning:
 
 * **WebGear API will only available for Python 3.6 and above versions.**  
-* **WebGear API as of now, is available at [Testing Branch](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository) only.**
+* **WebGear API as of now only available with the [Testing Branch](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository) only.**
 ----
 
 &nbsp; 
@@ -68,6 +68,94 @@ You can import WebGear as follows:
 ```python
 from vidgear.gears import WebGear
 ```
+
+&nbsp; 
+
+# Usage:
+
+
+## Requirements
+
+* **Clone and install the testing branch as follows:**
+  ```sh
+  git clone https://github.com/abhiTronix/vidgear.git
+  cd vidgear
+  git checkout testing
+  sudo pip3 install .
+  cd
+  ```
+
+* **ASGI Server:** You'll also need to install an ASGI [`uvicorn`](http://www.uvicorn.org/) server to run following WebGear API examples, it can be done as follows: 
+  ```sh
+  pip3 install uvicorn
+  ```
+  But you can also use other ASGI server such as [`daphne`](https://github.com/django/daphne/), or [`hypercorn`](https://pgjones.gitlab.io/hypercorn/).
+
+&nbsp;
+ 
+## Basic Usage:
+
+### A. From Terminal command line:
+
+_You can access and run WebGear Server directly from the terminal command line, but **make sure your `PYTHON_PATH` is set to python 3.6+ versions only.**_
+
+* **Basic Command:** The following command will run a WebGear APP server at [`http:\\0.0.0.0:8000`](http:\\0.0.0.0:8000):
+  ```sh
+
+  python3 -m vidgear.gears --source test.avi 
+
+  ```
+  which can be accessed on any browser on the network.
+
+* **Advanced:** You can run `help` command to see all the advanced settings with `python3 -m vidgear.gears -h` command you'll see following output:
+
+```sh
+
+usage: __main__.py [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
+                   [-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
+                   [-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
+                   [-ip IPADDRESS] [-pt PORT] [-l LOGGING] [-op OPTIONS]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s SOURCE, --source SOURCE
+                        Path to input source for CamGear API.
+  -ep ENABLEPICAMERA, --enablePiCamera ENABLEPICAMERA
+                        Sets the flag to access PiGear(if True) or otherwise
+                        CamGear API respectively.
+  -S STABILIZE, --stabilize STABILIZE
+                        Enables/disables real-time video stabilization.
+  -cn CAMERA_NUM, --camera_num CAMERA_NUM
+                        Sets the camera module index that will be used by
+                        PiGear API.
+  -yt Y_TUBE, --y_tube Y_TUBE
+                        Enables YouTube Mode in CamGear API.
+  -b BACKEND, --backend BACKEND
+                        Sets the backend of the video source in CamGear API.
+  -cs COLORSPACE, --colorspace COLORSPACE
+                        Sets the colorspace of the output video stream.
+  -r RESOLUTION, --resolution RESOLUTION
+                        Sets the resolution (width,height) for camera module
+                        in PiGear API.
+  -f FRAMERATE, --framerate FRAMERATE
+                        Sets the framerate for camera module in PiGear API.
+  -td TIME_DELAY, --time_delay TIME_DELAY
+                        Sets the time delay(in seconds) before start reading
+                        the frames.
+  -ip IPADDRESS, --ipaddress IPADDRESS
+                        Uvicorn binds socket to this ipaddress.
+  -pt PORT, --port PORT
+                        Uvicorn binds socket to this port.
+  -l LOGGING, --logging LOGGING
+                        Enables/disables error logging, essential for
+                        debugging.
+  -op OPTIONS, --options OPTIONS
+                        Sets the parameters supported by PiCamera or Camgear
+                        APIs(whichever being accessed) to the input
+                        videostream.
+
+```
+
 
 
 
