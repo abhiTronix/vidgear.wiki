@@ -15,16 +15,16 @@ In simple words, WebGear **acts as robust Live Video Streaming Server that can s
 
 ### Important Notes: :warning:
 
-* **On initializing**, WebGear automatically checks for three critical template data-files i.e `index.html`, `404.html` & `500.html` at the **default location** (_i.e home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux)_):
-  * **If found**, it will proceed normally
-  * **If not found**, it will trigger the **default data-files auto-generation** step, explained below:
+* **On initializing, WebGear automatically checks for three critical template data-files i.e `index.html`, `404.html` & `500.html` at the default location directory** (_i.e home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux)_):
+  * **If files found**, it will proceed normally
+  * **If files not found**, it will trigger the **default data-files auto-generation** step, explained below:
 
 * **In Data-Files Auto-generation Step:**
-  * On the first run, _WebGear create `templates` and `static` directories along with `js`, `css`, `img` sub-directories at the **default location**_  
+  * On the first run, _WebGear create `templates` and `static` folders along with `js`, `css`, `img` sub-folders at the **default location directory**_  
   * _Then, the default data-files will be downloaded from dedicated [**Github server**](https://github.com/abhiTronix/webgear_data) and thereby is validated and stored in respective folders._
   * **The default files that will be downloaded are as follows:**
     ```sh
-    Default Data-Files
+    Auto-generation Data-Files
     |
     ├── static
     │   ├── css
@@ -43,12 +43,12 @@ In simple words, WebGear **acts as robust Live Video Streaming Server that can s
         └── index.html
 
     ```
-  * **Tip:bulb:** _You can also use [`'custom_data_location'`]() dictionary attribute to change/alter **default location** path to somewhere else._
+  * **Tip:bulb:** _You can also use [`'custom_data_location'`]() dictionary attribute to change/alter **default location directory** path to somewhere else._
 
 * **Customization:** 
-  * You can put your own `.html`, `.css`, `.js`, etc. files at the respective directories at the **default location** created in auto-generation step.
-  * You can also delete, move, alter existing default files at your will. But **remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present at the default location**, otherwise, auto-generation will be triggered and it will overwrite the existing downloaded files(given above).
-  * You can also add additional directories and sub-directories to the **default path** as given in [this example](). 
+  * You can put your own `.html`, `.css`, `.js`, etc. files at the respective folders at the **default location directory** created in auto-generation step.
+  * You can also delete, move, alter existing default files at your will. But **remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present at the default location directory**, otherwise, auto-generation will be triggered and it will overwrite the existing downloaded files(given above).
+  * You can also add additional folders or sub-folders to the **default path directory** as shown in [this example](). 
   *  **Tip:bulb:** If you want to revert to default data-files, then you can also force trigger **Auto-generation step** to overwrite existing datafiles using [`'overwrite_default_files'`]() dictionary attribute anytime. **Remember this attribute will ONLY affect the downloaded files(given above), any other file will NOT be altered/overwritten.**
 
 
