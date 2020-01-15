@@ -73,7 +73,7 @@ from vidgear.gears import WebGear
 
 ## Outputs
 
-The WebGear API by default uses simple & elegant [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html) for Bootstrap, by [@mdo](https://twitter.com/mdo), which looks something like this:
+**The WebGear API by default uses simple & elegant [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html) for Bootstrap, by [@mdo](https://twitter.com/mdo), which looks something like this:**
 
 ### Index.html: 
 *Can be accessed by visiting WebGear APP server running at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
@@ -90,7 +90,9 @@ The WebGear API by default uses simple & elegant [Cover template](https://github
 
 ### 500.html: 
 *Appears when an API Error is encountered:*
-:warning: If [`logging`]() is enabled and an error occurs, then instead of displaying this 500 handlers, WebGear will respond with a traceback response.
+
+**:warning: If [`logging`]() is enabled and an error occurs, then instead of displaying this 500 handler, WebGear will respond with a traceback response.**
+
 <h1 align="center">
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web3.jpg" alt="VidGear Logo" width="60%"/>
 </h1>
