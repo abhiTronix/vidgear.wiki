@@ -113,7 +113,7 @@ from vidgear.gears import WebGear
   cd
   ```
 
-* **ASGI Server:** You'll also need to install an ASGI [`uvicorn`](http://www.uvicorn.org/) server to run following WebGear API examples, it can be done as follows: 
+* **ASGI Server:** You'll also need to install an ASGI [`uvicorn`](http://www.uvicorn.org/) Server to run following WebGear usage examples, it can be done as follows: 
   ```sh
   pip3 install uvicorn
   ```
@@ -121,13 +121,27 @@ from vidgear.gears import WebGear
 
 &nbsp;
  
-## Basic Usage:
+## Basic Usage: (Bare-Minimum)
 
-### A. From Terminal command line:
+### A. Programmatically:
+You can access and run WebGear VideoStreamer Server programmatically in your python script in just a few lines of code  as follows:
+```python
+#import libs
+import uvicorn
+from vidgear.gears import WebGear
+
+#initialize WebGear app  
+web = WebGear(source = "test.mp4")
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
+That's all. Now, just run that, and a live video stream can be accessed on any browser at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/) address.
+
+### B. From Terminal command line:
 
 _You can access and run WebGear Server directly from the terminal command line, but **make sure your `PYTHON_PATH` is set to python 3.6+ versions only.**_
 
-* **Basic Command:** The following command will run a WebGear APP server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):
+* **Basic Command:** The following command will run a WebGear VideoStreamer server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):
   ```sh
 
   python3 -m vidgear.gears --source test.avi 
