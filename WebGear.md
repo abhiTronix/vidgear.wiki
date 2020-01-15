@@ -76,7 +76,7 @@ from vidgear.gears import WebGear
 The WebGear API by default uses simple & elegant [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html) for Bootstrap, by [@mdo](https://twitter.com/mdo), which looks something like this:
 
 ### Index.html: 
-*Can be accessed by visiting running WebGear APP server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
+*Can be accessed by visiting WebGear APP server running at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
 <h1 align="center">
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web.jpg" alt="VidGear Logo" width="50%"/>
 </h1>
