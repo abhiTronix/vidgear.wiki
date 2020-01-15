@@ -15,12 +15,12 @@ In simple words, WebGear **acts as robust Live Video Streaming Server that can s
 
 ### Important Notes: :warning:
 
-* **On initializing**, WebGear automatically checks for three critical template data-files i.e `index.html`, `404.html` & `500.html` at the **default location**. 
+* **On initializing**, WebGear automatically checks for three critical template data-files i.e `index.html`, `404.html` & `500.html` at the **default location** (_i.e home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux)_):
   * **If found**, it will proceed normally
   * **If not found**, it will trigger the **default data-files auto-generation** step, explained below:
 
-* **In default Data-Files Auto-generation:**
-  * On the first run, _WebGear create `templates` and `static` directories along with `js`, `css`, `img` sub-directories at the **default location**(i.e home directory of your machine in the `.vidgear` folder (for e.g `/home/foo/.vidgear` on Linux))_  
+* **In Data-Files Auto-generation Step:**
+  * On the first run, _WebGear create `templates` and `static` directories along with `js`, `css`, `img` sub-directories at the **default location**_  
   * _Then, the default data-files will be downloaded from dedicated [**Github server**](https://github.com/abhiTronix/webgear_data) and thereby is validated and stored in respective folders._
   * **The default files that will be downloaded are as follows:**
     ```sh
