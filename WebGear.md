@@ -30,8 +30,8 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 * **If data-files not found:** it will trigger the [**Auto-Generation process**](#auto-generation-process)
 
 ### Default Location:
-* The _default location_ is the path of the directory where data files/folders are generated.
-* By default, the `.vidgear` folder at the home directory of your machine _(for e.g `/home/foo/.vidgear` on Linux)_ serves as the _default location_.
+* The _default location_ is the path of the directory where data files/folders are downloaded/generated/stored.
+* By default, the `.vidgear` the folder at the home directory of your machine _(for e.g `/home/foo/.vidgear` on Linux)_ serves as the _default location_.
 * But, You can also use WebGear's [`'custom_data_location'`]() dictionary attribute to change/alter *default location* path to somewhere else.
 
 ### Auto-Generation process:
