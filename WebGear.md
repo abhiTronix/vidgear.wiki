@@ -75,7 +75,7 @@ from vidgear.gears import WebGear
 
 ## Outputs
 
-**The WebGear API by default uses simple & elegant Bootstrap's [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html), by [@mdo](https://twitter.com/mdo), which looks something like this:**
+_The WebGear API by default uses simple & elegant **Bootstrap's [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html), by [@mdo](https://twitter.com/mdo)**_, **which looks something like this:**
 
 ### Index.html: 
 *Can be accessed by visiting WebGear APP server running at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
@@ -208,7 +208,7 @@ optional arguments:
 
 ### Performance Tweaks: :racing_car: 
 
-On running bare-minimum example, you will notice a significant performance throttling and frame drop in Output Stream on the browser. To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:
+_On running bare-minimum example, you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:**
 
 * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between `0-90`, where `0` means no reduction, while `90` means the output frame size will only be 10% of the original, and the recommended value is `40`. **Its usage is as follows:**
 
@@ -226,7 +226,7 @@ On running bare-minimum example, you will notice a significant performance throt
 
   * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs used while compiling OpenCV, recent versions of OpenCV uses TurboJPEG lib which is recommended for higher performance. Its default value is `False`. **Its usage is as follows:**
 
-
+If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can do that easily with WebGear's global parameters
     ```python
     options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
     ```
@@ -242,16 +242,16 @@ On running bare-minimum example, you will notice a significant performance throt
 
 ### Customization: :pen:
 
-If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and functionality, then you can do that easily with WebGear's global parameters. But you've to keep the following rules in mind:
+_If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can do that easily with WebGear's global parameters_. **But you've to first keep the following rules in mind:**
 
-* **Rules for Altering Files:**  
+* **:page_with_curl: Rules for Altering Files:**  
   * You allowed to alter/change all existing [default downloaded files](#auto-generation-process) at your convenience.
   * You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
   * You're allowed to add your own `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) only.
 
-* **Rules for Altering Folders:**  
+* **:page_with_curl: Rules for Altering Folders:**  
   * You're allowed to add any number of additional folder at the [**default location**](#default-location) only.
-  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).
+  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except **remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).**
 
 
 
