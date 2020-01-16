@@ -199,10 +199,22 @@ optional arguments:
 ```
 
 
-
-
-
 &nbsp; 
+
+## Advanced Usage:
+
+### Performance Tweaks: :racing_car: 
+
+On running bare-minimum examples, you will see significant performance throttling and frame drop in WebGear Stream. To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:
+
+* **`frame_size_reduction`**: _(int/float)_ This attribute controls the reduction(in percentage) in the size of the frame to be streamed on Server. It has the most direct & significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between 0-to-90, where 0 means no reduction and 90 maximum. Its usage is as follows:
+
+  ```python
+  options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
+  ```
+ 
+
+
 
 * **Customization:** 
   * You can put your own `.html`, `.css`, `.js`, etc. files at the respective folders at the **default location directory** created in auto-generation step.
