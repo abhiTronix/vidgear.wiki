@@ -226,7 +226,6 @@ _On running bare-minimum example, you will notice a significant performance thro
 
   * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs used while compiling OpenCV, recent versions of OpenCV uses TurboJPEG lib which is recommended for higher performance. Its default value is `False`. **Its usage is as follows:**
 
-If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can do that easily with WebGear's global parameters
     ```python
     options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
     ```
