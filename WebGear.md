@@ -241,7 +241,7 @@ On running bare-minimum example, you will notice a significant performance throt
 
 ### Customization: :pen:
 
-If you don't like the [default browser template]() provided by WebGear and want to tweak/change/add your own files and functionality, then you can do that easily with WebGear global parameters. But you've to keep the following rules in mind:
+If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and functionality, then you can do that easily with WebGear's global parameters. But you've to keep the following rules in mind:
 
 * **Rules for Altering Files:**  
   * You allowed to delete/alter/ all existing [default downloaded files](#auto-generation-process) at your convenience, but, ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
