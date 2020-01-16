@@ -205,14 +205,38 @@ optional arguments:
 
 ### Performance Tweaks: :racing_car: 
 
-On running bare-minimum examples, you will see significant performance throttling and frame drop in WebGear Stream. To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:
+On running bare-minimum example, you will notice a significant performance throttling and frame drop in Output Stream on the browser. To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:
 
-* **`frame_size_reduction`**: _(int/float)_ This attribute controls the reduction(in percentage) in the size of the frame to be streamed on Server. It has the most direct & significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between 0-to-90, where 0 means no reduction and 90 maximum. Its usage is as follows:
+* **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between `0-90`, where `0` means no reduction, while `90` means the final frame size will be 10% of the original, and the recommended value is `60`. **Its usage is as follows:**
 
   ```python
   options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
   ```
  
+* **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) format,  i.e. a video compression format in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
+
+  *  **`frame_jpeg_quality`**: _(int)_ _It controls the JPEG encoder quality._ Its value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
+
+  ```python
+  options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
+  ```
+
+  * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs used while compiling OpenCV, recent versions of OpenCV uses TurboJPEG lib which is recommended for higher performance. Its default value is `False`. **Its usage is as follows:**
+
+
+  ```python
+  options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
+  ```
+
+  * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode, displays an image in such a way that it shows a blurry/low-quality photo in its entirety, and then becomes clearer as the image downloads, whereas in Baseline Mode, an image created using the JPEG compression algorithm that will start to display the image as the data is made available, line by line. Progressive Mode, can drastically improve the performance in WebGear but at the expense of additional CPU load, thereby suitable for powerful systems only. Its default value is `False` means baseline mode. **Its usage is as follows:**
+
+
+  ```python
+  options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
+  ```
+
+
+
 
 
 
