@@ -90,10 +90,11 @@ from vidgear.gears import WebGear
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web2.jpg" alt="VidGear Logo" width="60%"/>
 </h1>
 
+
 ### 500.html: 
 *Appears when an API Error is encountered:*
 
-**:warning: If [`logging`]() is enabled and an error occurs, then instead of displaying this 500 handler, WebGear will respond with a traceback response.**
+**:warning: Warning:** _If [`logging`]() is enabled and an error occurs, then instead of displaying this 500 handler, WebGear will respond with a traceback response._
 
 <h1 align="center">
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web3.jpg" alt="VidGear Logo" width="60%"/>
