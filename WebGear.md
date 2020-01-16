@@ -59,6 +59,8 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 ```
 * Finally these downloaded files thereby are verified for errors and API proceeds for instantiating the Starlette application normally.
 
+* **Tip:bulb:** You can also force trigger the Auto-generation process to overwrite existing data-files using [`'overwrite_default_files'`]() dictionary attribute. **Remember only downloaded files(given above) will be overwritten in this process, and any other file will NOT be affected.**
+
 
 &nbsp; 
 
@@ -142,7 +144,7 @@ That's all. Now, just run that, and a live video stream can be accessed on any b
 _You can access and run WebGear Server directly from the terminal command line, but **make sure your `PYTHON_PATH` is set to python 3.6+ versions only.**_
 
 * **Basic Command:** The following command will run a WebGear VideoStreamer server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):
-  ```sh
+  ```sh. But **remember NOT to delete/rename
 
   python3 -m vidgear.gears --source test.avi 
 
@@ -217,33 +219,38 @@ On running bare-minimum example, you will notice a significant performance throt
 
   *  **`frame_jpeg_quality`**: _(int)_ _It controls the JPEG encoder quality._ Its value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
 
-  ```python
-  options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
-  ```
+     ```python
+     options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
+     ```
 
   * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs used while compiling OpenCV, recent versions of OpenCV uses TurboJPEG lib which is recommended for higher performance. Its default value is `False`. **Its usage is as follows:**
 
 
-  ```python
-  options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
-  ```
+    ```python
+    options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
+    ```
 
   * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode, displays an image in such a way that it shows a blurry/low-quality photo in its entirety, and then becomes clearer as the image downloads, whereas in Baseline Mode, an image created using the JPEG compression algorithm that will start to display the image as the data is made available, line by line. Progressive Mode, can drastically improve the performance in WebGear but at the expense of additional CPU load, thereby suitable for powerful systems only. Its default value is `False` means baseline mode. **Its usage is as follows:**
 
 
-  ```python
-  options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
-  ```
+    ```python
+    options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
+    ```
+
+&nbsp;
+
+### Customization: :pen:
+
+If you don't like the [default browser template]() provided by WebGear and want to tweak/change/add your own files and functionality, then you can do that easily with WebGear global parameters. But you've to keep the following rules in mind:
+
+* **Rules for Altering Files:**  
+  * You allowed to delete/alter/ all existing [default downloaded files](#auto-generation-process) at your convenience, but, ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
+  * You're allowed to add your own `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) only, created in the [Auto-generation process](#auto-generation-process).
+
+* **Rules for Altering Folders:**  
+  * You're allowed to add any number of additional folder at the [**default location**](#default-location) only.
+  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).
 
 
-
-
-
-
-* **Customization:** 
-  * You can put your own `.html`, `.css`, `.js`, etc. files at the respective folders at the **default location directory** created in auto-generation step.
-  * You can also delete, move, alter existing default files at your will. But **remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present at the default location directory**, otherwise, auto-generation will be triggered and it will overwrite the existing downloaded files(given above).
-  * You can also add additional folders or sub-folders to the **default path directory** as shown in [this example](). 
-  *  **Tip:bulb:** If you want to revert to default data-files, then you can also force trigger **Auto-generation step** to overwrite existing datafiles using [`'overwrite_default_files'`]() dictionary attribute anytime. **Remember this attribute will ONLY affect the downloaded files(given above), any other file will NOT be altered/overwritten.**
 
 
