@@ -238,8 +238,9 @@ _On running bare-minimum example, you will notice a significant performance thro
     ```python
     options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
     ```
+&nbsp;
 
-### [Example] Bare Minimum example with performance tweaks:
+### A.1 Bare Minimum example with performance tweaks:
 
 ```python
 #import libs
@@ -266,7 +267,7 @@ python3 -m vidgear.gears --source test.avi --logging True --options '{"frame_siz
 
 ```
 
-which can be accessed on any browser on the network.
+which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/).
 
 &nbsp;
 
