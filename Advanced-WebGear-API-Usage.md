@@ -5,6 +5,19 @@
 
 # Advanced WebGear API Usage
 
+### Table of content:
+
+* [A. Performance Tweaks](#a-performance-tweaks-racing_car)
+  * [A.1 Bare Minimum example with performance tweaks](#a1-bare-minimum-example-with-performance-tweaks) 
+* [B. Routing Tables Customizations](#b-routing-tables-customizations-pen)
+  * [B.1 Using WebGear with Custom Mounting Points](#b1-using-webgear-with-custom-mounting-points)
+  * [B.2 Using WebGear with Custom Webpages Routes](#b2-using-webgear-with-custom-webpages-routes)
+* [C. Altering Data-Files](#c-altering-data-files-scissors)
+  * [Rules for Altering Data Files](#c1-page_with_curl-rules-for-altering-data-files)
+  * [Rules for Altering Data Folders](#c2-page_with_curl-rules-for-altering-data-folders)  
+
+&nbsp;
+
 ## A. Performance Tweaks: :racing_car: 
 
 _On running bare-minimum example, you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:**
@@ -157,13 +170,15 @@ And that's all, Now you can see output at [`http://0.0.0.0:8000/hello`](http://0
 ## C. Altering Data-Files: :scissors: 
 WebGear gives us complete freedom of altering data files generated in Auto-Generation Process, **But you've to  keep the following rules in mind:**
 
-* **:page_with_curl: Rules for Altering Data Files:**  
-  * You allowed to alter/change code in all existing [default downloaded files](#auto-generation-process) at your convenience without any restrictions.
-  * You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
-  * You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) and [custom Mounted Data folders]().
+### C.1 :page_with_curl: Rules for Altering Data Files:
+  
+* You allowed to alter/change code in all existing [default downloaded files](#auto-generation-process) at your convenience without any restrictions.
+* You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
+* You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) and [custom Mounted Data folders]().
 
-* **:page_with_curl: Rules for Altering Data Folders:**  
-  * You're allowed to add/mount any number of additional folder as shown in [this example above]().
-  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
+### C.2 :page_with_curl: Rules for Altering Data Folders:  
+  
+* You're allowed to add/mount any number of additional folder as shown in [this example above]().
+* You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
 
 &nbsp;
