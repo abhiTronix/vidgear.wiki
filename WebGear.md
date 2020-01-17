@@ -157,7 +157,6 @@ _You can access and run WebGear Server directly from the terminal command line, 
   **:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as shown in [this example](#terminal-command).**
 
 ```sh
-
 usage: python -m vidgear.gears [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
 				[-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
 				[-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
@@ -192,16 +191,16 @@ optional arguments:
                         Sets the time delay(in seconds) before start reading
                         the frames.
   -ip IPADDRESS, --ipaddress IPADDRESS
-                        Uvicorn binds socket to this ipaddress.
+                        Uvicorn binds the socket to this ipaddress.
   -pt PORT, --port PORT
-                        Uvicorn binds socket to this port.
+                        Uvicorn binds the socket to this port.
   -l LOGGING, --logging LOGGING
                         Enables/disables error logging, essential for
                         debugging.
   -op OPTIONS, --options OPTIONS
                         Sets the parameters supported by APIs(whichever being
-                        accessed) to the input videostream, Make sure to wrap
-                        your dict value in single ('') or double () quotes.
+                        accessed) to the input videostream, But make sure to
+                        wrap your dict value in single or double quotes.
 ```
 
 
