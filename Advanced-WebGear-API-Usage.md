@@ -1,0 +1,169 @@
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
+
+# Advanced WebGear API Usage
+
+## A. Performance Tweaks: :racing_car: 
+
+_On running bare-minimum example, you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:**
+
+* **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between `0-90`, where `0` means no reduction, while `90` means the output frame size will only be 10% of the original, and the recommended value is `40`. **Its usage is as follows:**
+
+  ```python
+  options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
+  ```
+ 
+* **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) format,  i.e. a video compression format in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
+
+  *  **`frame_jpeg_quality`**: _(int)_ _It controls the JPEG encoder quality._ Its value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
+
+     ```python
+     options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
+     ```
+
+  * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs used while compiling OpenCV, recent versions of OpenCV uses TurboJPEG lib which is recommended for higher performance. Its default value is `False`. **Its usage is as follows:**
+
+    ```python
+    options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
+    ```
+
+  * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode, displays an image in such a way that it shows a blurry/low-quality photo in its entirety, and then becomes clearer as the image downloads, whereas in Baseline Mode, an image created using the JPEG compression algorithm that will start to display the image as the data is made available, line by line. Progressive Mode, can drastically improve the performance in WebGear but at the expense of additional CPU load, thereby suitable for powerful systems only. Its default value is `False` means baseline mode. **Its usage is as follows:**
+
+
+    ```python
+    options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
+    ```
+
+### A.1 Bare Minimum example with performance tweaks:
+
+```python
+#import libs
+import uvicorn
+from vidgear.gears import WebGear
+
+#various performance tweaks
+options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  
+web = WebGear(source = "test.mp4", logging = True, **options)
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
+
+#### Terminal Command:
+You can also run this command directly through the terminal with the following command:
+
+**:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:**
+
+```sh. 
+
+python3 -m vidgear.gears --source test.avi --logging True --options '{"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}'
+
+```
+
+which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/).
+
+&nbsp;
+
+&nbsp;
+
+## B. Routing Tables Customizations: :pen:
+
+_If you want to add your own files with new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to easily tweak Routing Tables according to our applications._ 
+
+### B.1 Using WebGear with Custom Mounting Points
+
+You can add your own mounting points where additional files located as follows:
+
+```python
+#import libs
+import uvicorn
+from starlette.routing import Mount
+from starlette.staticfiles import StaticFiles
+from vidgear.gears import WebGear
+
+#various performance tweaks
+options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  
+web = WebGear(source = "test.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
+
+#modify route
+web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test` located at `/home/foo/.vidgear/test`
+
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
+
+_Then you can use this folder in your HTML page, to host data-files. For example, if we have jQuery script `jquery-3.3.1.slim.min.js` in this folder and  want to integrate it, then, we can do something like this:_
+
+
+```html
+<script src="{{ url_for('test', path='jquery-3.3.1.slim.min.js') }}"></script>
+```
+
+### B.2 Using WebGear with Custom Webpages Routes
+
+_With Webgear's flexible API, you can even add your own HTML webpage without any extra efforts._
+
+Let's suppose we want to add a simple `hello world` webpage to our server, so we can create a bare-minimum `hello.html` file with HTML code as follows:
+```html
+<html>
+<header><title>This is Hello world page</title></header>
+<body>
+<h1>Hello World</h1>
+<p>how ya doing?</p>
+</body>
+</html>
+``` 
+ 
+Then in our application code, we can integrate this webpage as follows:
+
+```python
+#import libs
+import uvicorn, asyncio
+from starlette.templating import Jinja2Templates
+from starlette.routing import Route
+from vidgear.gears import WebGear
+
+#Build out Jinja2 template render at `/home/foo/.vidgear/custom_template` path in which our `hello.html` file is located
+template = Jinja2Templates(directory='/home/foo/.vidgear/custom_template')
+
+#render and return our webpage template
+async def hello_world(request):
+    page = "hello.html"
+    context = {"request": request}
+    return template.TemplateResponse(page, context)
+
+#add various performance tweaks as usual
+options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  
+web = WebGear(source = "/home/abhishek/vidtest/r.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
+
+#modify route to point our rendered webpage 
+web.routes.append(Route('/hello', endpoint=hello_world)) 
+
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
+And that's all, Now you can see output at [`http://0.0.0.0:8000/hello`](http://0.0.0.0:8000/hello) address.
+
+&nbsp;
+&nbsp;
+
+## C. Altering Data-Files: :scissors: 
+WebGear gives us complete freedom of altering data files generated in Auto-Generation Process, **But you've to  keep the following rules in mind:**
+
+* **:page_with_curl: Rules for Altering Data Files:**  
+  * You allowed to alter/change code in all existing [default downloaded files](#auto-generation-process) at your convenience without any restrictions.
+  * You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
+  * You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) and [custom Mounted Data folders]().
+
+* **:page_with_curl: Rules for Altering Data Folders:**  
+  * You're allowed to add/mount any number of additional folder as shown in [this example above]().
+  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
+
+&nbsp;
