@@ -68,7 +68,7 @@ uvicorn.run(web(), host='0.0.0.0', port=8000)
 #### Terminal Command:
 You can also run this command directly through the terminal with the following command:
 
-**:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:**
+***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:***
 
 ```sh. 
 
