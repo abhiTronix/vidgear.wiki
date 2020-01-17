@@ -154,7 +154,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
 * **Advanced:** You can run `help` command to see all the advanced settings with `python3 -m vidgear.gears -h` command you'll see the following output:
 
 
-  **:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes** as shown in [this example](#terminal-command)
+  **:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes** as shown in [this example](#terminal-command).**
 
 ```sh
 
@@ -259,7 +259,7 @@ uvicorn.run(web(), host='0.0.0.0', port=8000)
 #### Terminal Command:
 You can also run this command directly through the terminal with the following command:
 
-**:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes.**
+**:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:**
 
 ```sh. 
 
@@ -283,7 +283,7 @@ _If you don't like the [default browser template](https://github.com/abhiTronix/
 
 * **:page_with_curl: Rules for Altering Data Folders:**  
   * You're allowed to add any number of additional folder at the [**default location**](#default-location) only.
-  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except **remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).**
+  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
 
 &nbsp;
 
