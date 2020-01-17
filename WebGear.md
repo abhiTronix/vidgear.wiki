@@ -145,14 +145,16 @@ That's all. Now, just run that, and a live video stream can be accessed on any b
 _You can access and run WebGear Server directly from the terminal command line, but **make sure your `PYTHON_PATH` is set to python 3.6+ versions only.**_
 
 * **Basic Command:** The following command will run a WebGear VideoStreamer server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):
-  ```sh. But **remember NOT to delete/rename
-
+  ```sh
   python3 -m vidgear.gears --source test.avi 
 
   ```
   which can be accessed on any browser on the network.
 
 * **Advanced:** You can run `help` command to see all the advanced settings with `python3 -m vidgear.gears -h` command you'll see the following output:
+
+
+  **:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes** as shown in [this example](#terminal-command)
 
 ```sh
 
@@ -204,9 +206,9 @@ optional arguments:
 
 &nbsp; 
 
-## Advanced Usage:
+# Advanced Usage:
 
-### Performance Tweaks: :racing_car: 
+## A. Performance Tweaks: :racing_car: 
 
 _On running bare-minimum example, you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes]() which are explained below:**
 
@@ -237,9 +239,39 @@ _On running bare-minimum example, you will notice a significant performance thro
     options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
     ```
 
+### [Example] Bare Minimum example with performance tweaks:
+
+```python
+#import libs
+import uvicorn
+from vidgear.gears import WebGear
+
+#various performance tweaks
+options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  
+web = WebGear(source = "test.mp4", logging = True, **options)
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
+
+#### Terminal Command:
+You can also run this command directly through the terminal with the following command:
+
+**:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes.**
+
+```sh. 
+
+python3 -m vidgear.gears --source test.avi --logging True --options '{"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}'
+
+```
+
+which can be accessed on any browser on the network.
+
 &nbsp;
 
-### Customization: :pen:
+
+## B. Customizations: :pen:
 
 _If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can do that easily with WebGear's global parameters_. **But you've to first keep the following rules in mind:**
 
@@ -252,6 +284,6 @@ _If you don't like the [default browser template](https://github.com/abhiTronix/
   * You're allowed to add any number of additional folder at the [**default location**](#default-location) only.
   * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except **remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).**
 
-
+&nbsp;
 
 
