@@ -278,7 +278,7 @@ which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](
 
 ## B. Customizations: :pen:
 
-_If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can do that easily with WebGear's global parameters_. **But you've to first keep the following rules in mind:**
+_If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to tweak Routing Tables for our application flexibly and easily. **But you've to first keep the following rules in mind:**
 
 * **:page_with_curl: Rules for Altering Data Files:**  
   * You allowed to alter/change all existing [default downloaded files](#auto-generation-process) at your convenience.
@@ -291,4 +291,26 @@ _If you don't like the [default browser template](https://github.com/abhiTronix/
 
 &nbsp;
 
+### B.1 Using WebGear with Custom Mounting Points
 
+. This means you can add your own mounting points
+
+```python
+#import libs
+import uvicorn
+from starlette.routing import Mount
+from starlette.staticfiles import StaticFiles
+from vidgear.gears import WebGear
+
+#various performance tweaks
+options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  
+web = WebGear(source = "test.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
+
+#modify route
+web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test`
+
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
