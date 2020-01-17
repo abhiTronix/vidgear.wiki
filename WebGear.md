@@ -305,7 +305,7 @@ uvicorn.run(web(), host='0.0.0.0', port=8000)
 ```
 
 
-_Then you can use this folder in your HTML page, to host data-files. For example, if we want to use jQuery script `jquery-3.3.1.slim.min.js`, we can do something like this:_
+_Then you can use this folder in your HTML page, to host data-files. For example, if we have jQuery script `jquery-3.3.1.slim.min.js` in this folder and  want to integrate it, then, we can do something like this:_
 
 
 ```html
