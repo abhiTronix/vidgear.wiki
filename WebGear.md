@@ -278,16 +278,7 @@ which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](
 
 ## B. Routing Tables Customizations: :pen:
 
-_If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to tweak Routing Tables for our application flexibly and easily._ **But you've to first keep the following rules in mind:**
-
-* **:page_with_curl: Rules for Altering Data Files:**  
-  * You allowed to alter/change all existing [default downloaded files](#auto-generation-process) at your convenience.
-  * You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
-  * You're allowed to add your own `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) only.
-
-* **:page_with_curl: Rules for Altering Data Folders:**  
-  * You're allowed to add any number of additional folder as [shown below]().
-  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
+_If you don't like the [default browser template](https://github.com/abhiTronix/vidgear/wiki/WebGear#indexhtml) provided by WebGear and want to tweak/change/add your own files and new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to tweak Routing Tables for our application flexibly and easily._ 
 
 &nbsp;
 
@@ -315,4 +306,14 @@ web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/t
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 ```
 
-C. Altering Data
+## C. Altering Data-Files:
+WebGear gives us complete freedom of altering data files generated in Auto-Generation Process, But you've to first keep the following rules in mind:
+
+* **:page_with_curl: Rules for Altering Data Files:**  
+  * You allowed to alter/change all existing [default downloaded files](#auto-generation-process) at your convenience without any resitrictions.
+  * You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
+  * You're allowed to add your own `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) only.
+
+* **:page_with_curl: Rules for Altering Data Folders:**  
+  * You're allowed to add/mount any number of additional folder as shown in [this example above]().
+  * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
