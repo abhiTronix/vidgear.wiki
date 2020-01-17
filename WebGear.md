@@ -298,7 +298,7 @@ options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_opt
 web = WebGear(source = "test.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
 
 #modify route
-web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test`
+web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test` located at `/home/foo/.vidgear/test`
 
 #run this app on Uvicorn server
 uvicorn.run(web(), host='0.0.0.0', port=8000)
@@ -316,6 +316,52 @@ _Then you can use this folder in your HTML page, to host data-files. For example
 &nbsp;
 
 
+### B.1 Using WebGear with Custom Webpages Routes
+
+_With Webgear's flexible API, you can even add your own HTML webpage without any extra efforts._
+
+Let's suppose we want to add a simple `hello world` webpage to our server, so we can create a bare-minimum `hello.html` file with HTML code as follows:
+```html
+<html>
+<header><title>This is Hello world page</title></header>
+<body>
+<h1>Hello World</h1>
+<p>how ya doing?</p>
+</body>
+</html>
+``` 
+ 
+Then in our application code, we can integrate this webpage as follows:
+
+```python
+#import libs
+import uvicorn, asyncio
+from starlette.templating import Jinja2Templates
+from starlette.routing import Route
+from vidgear.gears import WebGear
+
+#Build out Jinja2 template render at `/home/foo/.vidgear/custom_template` path in which our `hello.html` file is located
+template = Jinja2Templates(directory='/home/foo/.vidgear/custom_template')
+
+#render and return our webpage template
+async def hello_world(request):
+    page = "hello.html"
+    context = {"request": request}
+    return template.TemplateResponse(page, context)
+
+#add various performance tweaks as usual
+options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  
+web = WebGear(source = "/home/abhishek/vidtest/r.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
+
+#modify route to point our rendered webpage 
+web.routes.append(Route('/hello', endpoint=hello_world)) 
+
+#run this app on Uvicorn server
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+```
+And that's all, Now you can see output at [`http://0.0.0.0:8000/hello`](http://0.0.0.0:8000/hello) address.
 
 &nbsp;
 
@@ -330,3 +376,6 @@ WebGear gives us complete freedom of altering data files generated in Auto-Gener
 * **:page_with_curl: Rules for Altering Data Folders:**  
   * You're allowed to add/mount any number of additional folder as shown in [this example above]().
   * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
+
+&nbsp;
+
