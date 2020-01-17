@@ -33,6 +33,10 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 * The _default location_ is the path of the directory where data files/folders are downloaded/generated/stored.
 * By default, the `.vidgear` the folder at the home directory of your machine _(for e.g `/home/foo/.vidgear` on Linux)_ serves as the _default location_.
 * But, You can also use WebGear's [`'custom_data_location'`]() dictionary attribute to change/alter *default location* path to somewhere else.
+* **Tip:bulb:** You can turn `logging=True` in WebGear during initialization to see the selected _default location_, which will be something like this(on a Linux machine):
+  ```sh
+  WebGear :: DEBUG :: `/home/foo/.vidgear` is the default location for saving WebGear data-files.
+  ```
 
 ### Auto-Generation process:
 * On the first run, WebGear API creates `templates` and `static` folders along with `js`, `css`, `img` sub-folders at the [*default location*](#default-location)  
