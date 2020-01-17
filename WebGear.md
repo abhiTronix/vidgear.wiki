@@ -158,10 +158,12 @@ _You can access and run WebGear Server directly from the terminal command line, 
 
 ```sh
 
-usage: __main__.py [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
-                   [-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
-                   [-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
-                   [-ip IPADDRESS] [-pt PORT] [-l LOGGING] [-op OPTIONS]
+usage: python -m vidgear.gears [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
+				[-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
+				[-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
+				[-ip IPADDRESS] [-pt PORT] [-l LOGGING] [-op OPTIONS]
+
+Runs WebGear VideoStreaming Server through terminal.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -197,10 +199,9 @@ optional arguments:
                         Enables/disables error logging, essential for
                         debugging.
   -op OPTIONS, --options OPTIONS
-                        Sets the parameters supported by PiCamera or Camgear
-                        APIs(whichever being accessed) to the input
-                        videostream.
-
+                        Sets the parameters supported by APIs(whichever being
+                        accessed) to the input videostream, Make sure to wrap
+                        your dict value in single ('') or double () quotes.
 ```
 
 
