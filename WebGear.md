@@ -254,29 +254,31 @@ _Visit the following links:_
 
   * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value can be between `0-90`, and the recommended value is `40`. **Its usage is as follows:**
 
-  ```python
-  options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
-  ```
+    ```python
+    options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
+    ```
  
   * **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) video compression format in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto a server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
 
+
     *  **`frame_jpeg_quality`**: _(int)_ It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
 
-    ```python
-    options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
-    ```
+      ```python
+      options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
+      ```
 
     * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. Its default value is `False`. **Its usage is as follows:**
 
-    ```python
-    options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
-    ```
+      ```python
+      options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
+      ```
 
     * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode. Its default value is `False` means baseline mode. **Its usage is as follows:**
 
-     ```python
-     options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
-     ```
+       ```python
+       options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
+       ```
+
   * **Usage:** The usage of these dictionary attribute can be seen in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks)
 
 * **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
