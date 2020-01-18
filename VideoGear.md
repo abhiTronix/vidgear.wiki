@@ -131,31 +131,29 @@ stream_stab.stop()
 
 * **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](PiGear) or [CamGear](CamGear) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`. See usage example [above](#1-basic-usage)
 
-* ***Plus any of parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user. See usage example [above](#1-basic-usage)*** 
+* ***Plus any of the parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user. See usage example [above](#1-basic-usage)*** 
 
-* ### Video Stabilizer specific flags:
+* **stabilize:**(_boolean_) set this flag to enable access to VidGear's Stabilizer Class. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`.
 
-  * **stabilize:**(_boolean_) set this flag to enable access to VidGear's Stabilizer Class. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`.
+* ** **options:**(_dict_) can be used in addition, to pass **user-defined parameter parameter** supported by VidGear's Stabilizer class. These parameters can be used to alter the properties of Stabilizer Class On-the-Fly.
 
-  * ** **options:**(_dict_) can be used in addition, to pass **user-defined parameter parameter** supported by VidGear's Stabilizer class. These parameters can be used to alter the properties of Stabilizer Class On-the-Fly.
+  * **Supported valid dict keys are:** 
 
-    * **Supported valid dict keys are:** 
+    * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
+    * **`BORDER_SIZE`** (_int_) :  to change extended border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders).
 
-      * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
-      * **`BORDER_SIZE`** (_int_) :  to change extended border size that compensates for stabilized output video frames motions. It's default value is `0`(no borders).
-
-      * **`CROP_N_ZOOM`**(_bool_): enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the feature available in Adobe AfterEffects)_
+    * **`CROP_N_ZOOM`**(_bool_): enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the feature available in Adobe AfterEffects)_
 . It works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled  `BORDER_SIZE` will be used for cropping border instead of making them.
 	
-      * **`BORDER_TYPE`** (_string_) : to change the extended border style. Valid border types are `'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'`. You can learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5).
+    * **`BORDER_TYPE`** (_string_) : to change the extended border style. Valid border types are `'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'`. You can learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5).
 
       ***:warning: Altering `BORDER_TYPE` parameter is disabled while `CROP_N_ZOOM` is enabled!***
   
-     * **Usage:** You can easily pass these parameter to `**options` dict as follows:
+    * **Usage:** You can easily pass these parameters to `**options` dict as follows:
 
-      ```python
-      options = {'SMOOTHING_RADIUS': 25, 'BORDER_SIZE': 10, 'CROP_N_ZOOM' : True,  'BORDER_TYPE': 'black'}
-      ```
+    ```python
+    options = {'SMOOTHING_RADIUS': 25, 'BORDER_SIZE': 10, 'CROP_N_ZOOM' : True,  'BORDER_TYPE': 'black'}
+    ```
 
-  * **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
+* **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
 
