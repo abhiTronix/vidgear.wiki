@@ -34,6 +34,7 @@ VidGear is built with [ultrafast ➶](https://github.com/abhiTronix/vidgear/wiki
 **C. Network Gear:**
 
   * [**NetGear:**](netgear) _Targets synchronous video frames transferring between interconnecting systems over the network._
+  * [**WebGear:**](netgear) _A powerful ASGI Video Server that streams live frames to any web browser on the network in real-time._
 
 &nbsp;
 
