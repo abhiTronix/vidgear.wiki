@@ -49,7 +49,11 @@ _On running bare-minimum example, you will notice a significant performance thro
     options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
     ```
 
+&nbsp;
+
 ### A.1 Bare Minimum example with performance tweaks:
+
+**Let's implement these performance tweaks we discussed above in our bare-minimum example:**
 
 ```python
 #import libs
@@ -66,9 +70,10 @@ uvicorn.run(web(), host='0.0.0.0', port=8000)
 ```
 
 #### Terminal Command:
-You can also run this command directly through the terminal with the following command:
 
-***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:***
+**You can also run this command directly through the terminal with the following command:**
+
+*:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:*
 
 ```sh. 
 
@@ -76,7 +81,7 @@ python3 -m vidgear.gears --source test.avi --logging True --options '{"frame_siz
 
 ```
 
-which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/).
+**which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/).**
 
 &nbsp;
 
@@ -84,11 +89,13 @@ which can be accessed on any browser on the network at [`http://0.0.0.0:8000/`](
 
 ## B. Routing Tables Customizations: :pen:
 
-_If you want to add your own files with new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to easily tweak Routing Tables according to our applications._ 
+_If you want to add your own files with new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to easily tweak Routing Tables according to our applications._
+
+&nbsp; 
 
 ### B.1 Using WebGear with Custom Mounting Points
 
-You can add your own mounting points where additional files located as follows:
+**You can add your own mounting points where additional files located as follows:**
 
 ```python
 #import libs
@@ -110,18 +117,20 @@ web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/t
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 ```
 
-_Then you can use this folder in your HTML page, to host data-files. For example, if we have jQuery script `jquery-3.3.1.slim.min.js` in this folder and  want to integrate it, then, we can do something like this:_
+**Then you can use this folder in your HTML page, to host data-files. For example, if we have jQuery script `jquery-3.3.1.slim.min.js` in this folder and  want to integrate it, then, we can do something like this:**
 
 
 ```html
 <script src="{{ url_for('test', path='jquery-3.3.1.slim.min.js') }}"></script>
 ```
 
+&nbsp;
+
 ### B.2 Using WebGear with Custom Webpages Routes
 
 _With Webgear's flexible API, you can even add your own HTML webpage without any extra efforts._
 
-Let's suppose we want to add a simple `hello world` webpage to our server, so we can create a bare-minimum `hello.html` file with HTML code as follows:
+**Let's suppose we want to add a simple `hello world` webpage to our server, so we can create a bare-minimum `hello.html` file with HTML code as follows:**
 ```html
 <html>
 <header><title>This is Hello world page</title></header>
@@ -132,7 +141,7 @@ Let's suppose we want to add a simple `hello world` webpage to our server, so we
 </html>
 ``` 
  
-Then in our application code, we can integrate this webpage as follows:
+**Then in our application code, we can integrate this webpage as follows:**
 
 ```python
 #import libs
@@ -162,23 +171,24 @@ web.routes.append(Route('/hello', endpoint=hello_world))
 #run this app on Uvicorn server
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 ```
-And that's all, Now you can see output at [`http://0.0.0.0:8000/hello`](http://0.0.0.0:8000/hello) address.
+**And that's all, Now you can see output at [`http://0.0.0.0:8000/hello`](http://0.0.0.0:8000/hello) address.**
 
 &nbsp;
+
 &nbsp;
 
 ## C. Altering Data-Files: :scissors: 
-WebGear gives us complete freedom of altering data files generated in Auto-Generation Process, **But you've to  keep the following rules in mind:**
+_WebGear gives us complete freedom of altering data files generated in [**Auto-Generation Process**]()_, **But you've to  keep the following rules in mind:**
 
 ### C.1 :page_with_curl: Rules for Altering Data Files:
   
 * You allowed to alter/change code in all existing [default downloaded files](#auto-generation-process) at your convenience without any restrictions.
 * You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
-* You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) and [custom Mounted Data folders]().
+* You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) and [custom Mounted Data folders](#b1-using-webgear-with-custom-mounting-points).
 
 ### C.2 :page_with_curl: Rules for Altering Data Folders:  
   
-* You're allowed to add/mount any number of additional folder as shown in [this example above]().
+* You're allowed to add/mount any number of additional folder as shown in [this example above](#b1-using-webgear-with-custom-mounting-points).
 * You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
 
 &nbsp;
