@@ -234,7 +234,7 @@ optional arguments:
 _Visit the following links:_
 
 
-### [**A. Performance Tweaks**](#a-performance-tweaks-racing_car)
+### [**A. Performance Tweaks**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a-performance-tweaks-racing_car)
 * [A.1 Bare Minimum example with performance tweaks](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks) 
 ### [**B. Routing Tables Customizations**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b-routing-tables-customizations-pen)
 * [B.1 Using WebGear with Custom Mounting Points](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b1-using-webgear-with-custom-mounting-points)
