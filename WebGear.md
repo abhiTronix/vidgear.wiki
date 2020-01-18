@@ -23,6 +23,8 @@ In simple words, WebGear **acts as robust Live Video Streaming Server that can s
 
 &nbsp; 
 
+&nbsp;
+
 ## Data-Files Auto-Generation:
 
 On initializing WebGear API, it automatically checks for three critical data-files i.e `index.html`, `404.html` & `500.html` in `templates` folder at the [*default location*](#default-location):
@@ -68,6 +70,8 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 
 &nbsp; 
 
+&nbsp;
+
 ## Importing
 
 You can import WebGear as follows:
@@ -76,6 +80,8 @@ from vidgear.gears import WebGear
 ```
 
 &nbsp; 
+
+&nbsp;
 
 ## Outputs
 
@@ -104,10 +110,13 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web3.jpg" alt="VidGear Logo" width="60%"/>
 </h1>
 
+
 &nbsp; 
 
-# Usage:
+&nbsp;
 
+
+# Usage:
 
 ## Requirements
 
@@ -130,6 +139,7 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
  
 ## Basic Usage: (Bare-Minimum)
 
+
 ### A. Programmatically:
 You can access and run WebGear VideoStreamer Server programmatically in your python script in just a few lines of code  as follows:
 ```python
@@ -144,6 +154,9 @@ uvicorn.run(web(), host='0.0.0.0', port=8000)
 ```
 That's all. Now, just run that, and a live video stream can be accessed on any browser at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/) address.
 
+
+&nbsp;
+
 ### B. From Terminal command line:
 
 _You can access and run WebGear Server directly from the terminal command line, but **make sure your `PYTHON_PATH` is set to python 3.6+ versions only.**_
@@ -157,7 +170,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
 
 * **Advanced:** You can run `help` command to see all the advanced settings with `python3 -m vidgear.gears -h` command you'll see the following output:
 
-  ***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as shown in [this example](#terminal-command).***
+  ***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as shown in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#terminal-command).***
 
 ```sh
 usage: python -m vidgear.gears [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
@@ -209,13 +222,61 @@ optional arguments:
 
 &nbsp; 
 
+&nbsp;
+
 
 ## Advanced Usage
 
-_**Visit the following links:**_
-
-### [A. Performance Tweaks](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage/_edit#c2-page_with_curl-rules-for-altering-data-folders)
-### [B. Routing Tables Customizations](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b-routing-tables-customizations-pen)
-### [C. Altering Data-Files](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c-altering-data-files-scissors)
+_Visit the following links:_
 
 
+### [**A. Performance Tweaks**](#a-performance-tweaks-racing_car)
+* [A.1 Bare Minimum example with performance tweaks](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks) 
+### [**B. Routing Tables Customizations**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b-routing-tables-customizations-pen)
+* [B.1 Using WebGear with Custom Mounting Points](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b1-using-webgear-with-custom-mounting-points)
+* [B.2 Using WebGear with Custom Webpages Routes](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b2-using-webgear-with-custom-webpages-routes)
+### [**C. Altering Data-Files**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c-altering-data-files-scissors)
+* [Rules for Altering Data Files](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c1-page_with_curl-rules-for-altering-data-files)
+* [Rules for Altering Data Folders](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c2-page_with_curl-rules-for-altering-data-folders)  
+
+
+&nbsp; 
+
+&nbsp;
+
+## Attributes and Parameters: :wrench: 
+
+* ***WebGear provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user, thereby granting it exclusive power for streaming frames incoming from any device/source.*** 
+
+* ### WebGear specific parameters:
+* ** **options:**(_dict_) can be used in addition, to pass **user-defined parameter parameter** supported by VidGear's Stabilizer class. These parameters can be used to alter the properties of Stabilizer Class On-the-Fly.
+**Supported VidGear's Stabilizer class dict attributes are:** 
+
+  * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value can be between `0-90`, and the recommended value is `40`. **Its usage is as follows:**
+
+  ```python
+  options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
+  ```
+ 
+  * **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) video compression format in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto a server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
+
+    *  **`frame_jpeg_quality`**: _(int)_ _It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
+
+    ```python
+    options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
+    ```
+
+    * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. Its default value is `False`. **Its usage is as follows:**
+
+    ```python
+    options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
+    ```
+
+    * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode. Its default value is `False` means baseline mode. **Its usage is as follows:**
+
+     ```python
+     options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
+     ```
+  * **Usage:** The usage of these dictionary attribute can be seen in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks)
+
+* **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
