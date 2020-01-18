@@ -253,7 +253,7 @@ _Visit the following links:_
 * ***WebGear provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user, thereby granting it exclusive power for streaming frames incoming from any device/source.*** 
 
 ### WebGear specific parameters:
-* ** **options:**(_dict_) can be used in addition, to pass *user-defined parameter parameter* WebGear API. **Supported WebGear dict attributes are:**
+* ** **options:**(_dict_) can be used in addition, to pass *user-defined parameter* to WebGear API in the form of python dictionary. **Supported WebGear dictionary attributes are:**
 
   * **`custom_data_location`** _(str)_ Can be used to change/alter [*default location*](#default-location) path to somewhere else. **Its usage is as follows:**
 
