@@ -178,17 +178,17 @@ uvicorn.run(web(), host='0.0.0.0', port=8000)
 &nbsp;
 
 ## C. Altering Data-Files: :scissors: 
-_WebGear gives us complete freedom of altering data files generated in [**Auto-Generation Process**]()_, **But you've to  keep the following rules in mind:**
+_WebGear gives us complete freedom of altering data files generated in [**Auto-Generation Process**](https://github.com/abhiTronix/vidgear/wiki/WebGear/#auto-generation-process)_, **But you've to  keep the following rules in mind:**
 
 ### C.1 :page_with_curl: Rules for Altering Data Files:
   
-* You allowed to alter/change code in all existing [default downloaded files](#auto-generation-process) at your convenience without any restrictions.
-* You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](#default-location), otherwise, it will trigger [Auto-generation process](#auto-generation-process), and it will overwrite the existing files with Server ones.***
-* You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](#default-location) and [custom Mounted Data folders](#b1-using-webgear-with-custom-mounting-points).
+* You allowed to alter/change code in all existing [default downloaded files](https://github.com/abhiTronix/vidgear/wiki/WebGear/#auto-generation-process) at your convenience without any restrictions.
+* You allowed to delete/rename all existing data files except ***remember NOT to delete/rename three critical data-files i.e `index.html`, `404.html` & `500.html` present in `templates` folder at the [default location](https://github.com/abhiTronix/vidgear/wiki/WebGear/#default-location), otherwise, it will trigger [Auto-generation process](https://github.com/abhiTronix/vidgear/wiki/WebGear/#auto-generation-process), and it will overwrite the existing files with Server ones.***
+* You're allowed to add your own additional `.html`, `.css`, `.js`, etc. files in the respective folders at the [**default location**](https://github.com/abhiTronix/vidgear/wiki/WebGear/#default-location) and [custom Mounted Data folders](#b1-using-webgear-with-custom-mounting-points).
 
 ### C.2 :page_with_curl: Rules for Altering Data Folders:  
   
 * You're allowed to add/mount any number of additional folder as shown in [this example above](#b1-using-webgear-with-custom-mounting-points).
-* You're allowed to delete/rename existing folders at the [**default location**](#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](#auto-generation-process).***
+* You're allowed to delete/rename existing folders at the [**default location**](https://github.com/abhiTronix/vidgear/wiki/WebGear/#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](https://github.com/abhiTronix/vidgear/wiki/WebGear/#auto-generation-process).***
 
 &nbsp;
