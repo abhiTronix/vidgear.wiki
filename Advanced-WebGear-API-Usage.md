@@ -26,7 +26,7 @@ _This is a continuation of the WebGear API. I recommend you read the [previous w
 
 ## A. Performance Tweaks: :racing_car: 
 
-_On running bare-minimum example, you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) which are explained below:**
+_On running bare-minimum example, you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) which are explained below:**
 
 * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between `0-90`, where `0` means no reduction, while `90` means the output frame size will only be 10% of the original, and the recommended value is `40`. **Its usage is as follows:**
 
@@ -155,7 +155,7 @@ import uvicorn, asyncio
 from starlette.templating import Jinja2Templates
 from starlette.routing import Route
 from vidgear.gears import WebGear
-https://github.com/abhiTronix/vidgear/wiki/WebGear/_edit#requirements
+
 #Build out Jinja2 template render at `/home/foo/.vidgear/custom_template` path in which our `hello.html` file is located
 template = Jinja2Templates(directory='/home/foo/.vidgear/custom_template')
 
