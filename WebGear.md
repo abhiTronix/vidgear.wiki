@@ -34,8 +34,8 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 ### Default Location:
 * The _default location_ is the path of the directory where data files/folders are downloaded/generated/stored.
 * By default, the `.vidgear` the folder at the home directory of your machine _(for e.g `/home/foo/.vidgear` on Linux)_ serves as the _default location_.
-* But, You can also use WebGear's [`'custom_data_location'`](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) dictionary attribute to change/alter *default location* path to somewhere else.
-* **Tip:bulb:** You can turn [`logging=True`](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) in WebGear during initialization to see the selected _default location_, which will be something like this(on a Linux machine):
+* But, You can also use WebGear's [`'custom_data_location'`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) dictionary attribute to change/alter *default location* path to somewhere else.
+* **Tip:bulb:** You can turn [`logging=True`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) in WebGear during initialization to see the selected _default location_, which will be something like this(on a Linux machine):
   ```sh
   WebGear :: DEBUG :: `/home/foo/.vidgear` is the default location for saving WebGear data-files.
   ```
@@ -65,7 +65,7 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 ```
 * Finally these downloaded files thereby are verified for errors and API proceeds for instantiating the Starlette application normally.
 
-* **Tip:bulb:** You can also force trigger the Auto-generation process to overwrite existing data-files using [`'overwrite_default_files'`](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) dictionary attribute. ***Remember only downloaded default data files(given above) will be overwritten in this process, and any other file/folder will NOT be affected.***
+* **Tip:bulb:** You can also force trigger the Auto-generation process to overwrite existing data-files using [`'overwrite_default_files'`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) dictionary attribute. ***Remember only downloaded default data files(given above) will be overwritten in this process, and any other file/folder will NOT be affected.***
 
 
 &nbsp; 
@@ -104,7 +104,7 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
 ### 500.html: 
 *Appears when an API Error is encountered:*
 
-**:warning: Warning:** _If [`logging`](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) is enabled and an error occurs, then instead of displaying this 500 handler, WebGear will respond with a traceback response._
+**:warning: Warning:** _If [`logging`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) is enabled and an error occurs, then instead of displaying this 500 handler, WebGear will respond with a traceback response._
 
 <h1 align="center">
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/web3.jpg" alt="VidGear Logo" width="60%"/>
