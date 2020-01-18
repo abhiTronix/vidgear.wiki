@@ -5,7 +5,7 @@
 
 # Advanced WebGear API Usage
 
-_This is a continuation of the WebGear API. I recommend you read the [previous wiki](https://github.com/abhiTronix/vidgear/wiki/WebGear/_edit#webgear-api) to familiarize yourself with this API and see various requirements to run usage examples._
+_This is a continuation of the WebGear API. I recommend you read the [previous wiki](https://github.com/abhiTronix/vidgear/wiki/WebGear#webgear-api) to familiarize yourself with this API and see various requirements to run usage examples._
 
 &nbsp;
 
