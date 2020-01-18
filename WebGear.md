@@ -253,8 +253,7 @@ _Visit the following links:_
 * ***WebGear provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user, thereby granting it exclusive power for streaming frames incoming from any device/source.*** 
 
 * ### WebGear specific parameters:
-* ** **options:**(_dict_) can be used in addition, to pass **user-defined parameter parameter** supported by VidGear's Stabilizer class. These parameters can be used to alter the properties of Stabilizer Class On-the-Fly.
-**Supported VidGear's Stabilizer class dict attributes are:**
+* ** **options:**(_dict_) can be used in addition, to pass *user-defined parameter parameter* WebGear API. **Supported VidGear's Stabilizer class dict attributes are:**
 
   * **`custom_data_location`** _(str)_ Can be used to change/alter [*default location*](#default-location) path to somewhere else. **Its usage is as follows:**
 
@@ -269,7 +268,7 @@ _Visit the following links:_
     ```
     **:warning: Remember only [downloaded files](#auto-generation-process) will be overwritten in this process, and any other file/folder will NOT be affected/overwritten.**
 
-  * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value can be between `0-90`, and the recommended value is `40`. **Its usage is as follows:**
+  * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction _(in percentage)_ of the frame to be streamed on Server._ Its value can be between `0-90`, and the recommended value is `40`. **Its usage is as follows:**
 
     ```python
     options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
@@ -280,9 +279,9 @@ _Visit the following links:_
 
     *  **`frame_jpeg_quality`**: _(int)_ It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
 
-      ```python
-      options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
-      ```
+       ```python
+       options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
+       ```
 
     * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. Its default value is `False`. **Its usage is as follows:**
 
