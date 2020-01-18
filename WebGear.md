@@ -65,7 +65,7 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 ```
 * Finally these downloaded files thereby are verified for errors and API proceeds for instantiating the Starlette application normally.
 
-* **Tip:bulb:** You can also force trigger the Auto-generation process to overwrite existing data-files using [`'overwrite_default_files'`](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) dictionary attribute. **Remember only downloaded files(given above) will be overwritten in this process, and file/folder will NOT be affected/overwritten.**
+* **Tip:bulb:** You can also force trigger the Auto-generation process to overwrite existing data-files using [`'overwrite_default_files'`](https://github.com/abhiTronix/vidgear/wiki/VideoGear#attributes-and-parameters-wrench) dictionary attribute. ***Remember only downloaded default data files(given above) will be overwritten in this process, and any other file/folder will NOT be affected.***
 
 
 &nbsp; 
