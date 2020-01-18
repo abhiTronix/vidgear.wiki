@@ -260,7 +260,7 @@ _Visit the following links:_
  
   * **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) video compression format in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto a server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
 
-    *  **`frame_jpeg_quality`**: _(int)_ _It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
+    *  **`frame_jpeg_quality`**: _(int)_ It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
 
     ```python
     options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
