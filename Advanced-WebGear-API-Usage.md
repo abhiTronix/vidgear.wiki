@@ -71,8 +71,12 @@ options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_opt
 
 #initialize WebGear app  
 web = WebGear(source = "test.mp4", logging = True, **options)
+
 #run this app on Uvicorn server
 uvicorn.run(web(), host='0.0.0.0', port=8000)
+
+#close app safely
+web.shutdown
 ```
 
 #### Terminal Command:
@@ -121,6 +125,9 @@ web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/t
 
 #run this app on Uvicorn server
 uvicorn.run(web(), host='0.0.0.0', port=8000)
+
+#close app safely
+web.shutdown
 ```
 
 **Then you can use this folder in your HTML page, to host data-files. For example, if we have jQuery script `jquery-3.3.1.slim.min.js` in this folder and  want to integrate it, then, we can do something like this:**
@@ -176,6 +183,9 @@ web.routes.append(Route('/hello', endpoint=hello_world))
 
 #run this app on Uvicorn server
 uvicorn.run(web(), host='0.0.0.0', port=8000)
+
+#close app safely
+web.shutdown
 ```
 **And that's all, Now you can see output at [`http://0.0.0.0:8000/hello`](http://0.0.0.0:8000/hello) address.**
 
