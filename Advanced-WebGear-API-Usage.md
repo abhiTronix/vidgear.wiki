@@ -67,7 +67,7 @@ import uvicorn
 from vidgear.gears import WebGear
 
 #various performance tweaks
-options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
 
 #initialize WebGear app  
 web = WebGear(source = "test.mp4", logging = True, **options)
@@ -111,7 +111,7 @@ from starlette.staticfiles import StaticFiles
 from vidgear.gears import WebGear
 
 #various performance tweaks
-options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
 
 #initialize WebGear app  
 web = WebGear(source = "test.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
@@ -166,7 +166,7 @@ async def hello_world(request):
     return template.TemplateResponse(page, context)
 
 #add various performance tweaks as usual
-options = {"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
 
 #initialize WebGear app  
 web = WebGear(source = "/home/abhishek/vidtest/r.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
