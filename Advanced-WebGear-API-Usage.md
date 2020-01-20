@@ -101,6 +101,12 @@ python3 -m vidgear.gears --source test.avi --logging True --options '{"frame_siz
 
 _If you want to add your own files with new functionality, then you can employ WebGear's `routes` global variable, that provides us the freedom to easily tweak Routing Tables according to our applications._
 
+---
+
+**_:warning: Warning: You are free to append new routes but DO NOT attempt to modify/delete the original routes. Otherwise, it will result in a `Runtime` error._**
+
+---
+
 &nbsp; 
 
 ### B.1 Using WebGear with Custom Mounting Points
@@ -120,7 +126,7 @@ options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_opt
 #initialize WebGear app  
 web = WebGear(source = "test.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
 
-#modify route
+#append new route
 web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test` located at `/home/foo/.vidgear/test`
 
 #run this app on Uvicorn server
@@ -142,8 +148,6 @@ web.shutdown()
 ### B.2 Using WebGear with Custom Webpages Routes
 
 _With Webgear's flexible API, you can even add your own HTML webpage without any extra efforts._
-
-**_:warning: Warning: You are free to append new routes but DO NOT attempt to modify/delete the original routes. Otherwise, it will result in a `Runtime` error._**
 
 **Let's suppose we want to add a simple `hello world` webpage to our server, so we can create a bare-minimum `hello.html` file with HTML code as follows:**
 ```html
@@ -180,7 +184,7 @@ options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_opt
 #initialize WebGear app  
 web = WebGear(source = "/home/abhishek/vidtest/r.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
 
-#modify route to point our rendered webpage 
+#append new route to point our rendered webpage 
 web.routes.append(Route('/hello', endpoint=hello_world)) 
 
 #run this app on Uvicorn server
