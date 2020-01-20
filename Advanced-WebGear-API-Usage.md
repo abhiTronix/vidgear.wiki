@@ -143,6 +143,8 @@ web.shutdown()
 
 _With Webgear's flexible API, you can even add your own HTML webpage without any extra efforts._
 
+**_:warning: Warning: You are free to append new routes but DO NOT attempt to modify/delete the original routes. Otherwise, it will result in a `Runtime` error._**
+
 **Let's suppose we want to add a simple `hello world` webpage to our server, so we can create a bare-minimum `hello.html` file with HTML code as follows:**
 ```html
 <html>
