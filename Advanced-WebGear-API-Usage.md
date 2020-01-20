@@ -59,7 +59,7 @@ _On running bare-minimum example, you will notice a significant performance thro
 
 ### A.1 Bare Minimum example with performance tweaks:
 
-**Let's implement these performance tweaks we discussed above in our bare-minimum example:**
+#### Let's implement these performance tweaks we discussed above in our bare-minimum example:
 
 ```python
 #import libs
@@ -81,9 +81,13 @@ web.shutdown()
 
 #### Terminal Command:
 
-**You can also run this command directly through the terminal with the following command:**
+**You can also run this example directly through the terminal with the following command:**
 
-*:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as follows:*
+---
+
+***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as following***
+
+---
 
 ```sh. 
 
