@@ -154,7 +154,7 @@ web = WebGear(source = "test.mp4")
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 
 #close app safely
-web.shutdown
+web.shutdown()
 ```
 That's all. Now, just run that, and a live video stream can be accessed on any browser at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/) address.
 
