@@ -45,7 +45,7 @@ _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgea
      options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
      ```
 
-  * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs used while compiling OpenCV, recent versions of OpenCV uses TurboJPEG lib which is recommended for higher performance. Its default value is `False`. **Its usage is as follows:**
+  * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs which are used while compiling OpenCV binaries and recent versions of OpenCV uses [TurboJPEG library](https://libjpeg-turbo.org/) which is highly recommended for performance output. Its default value is `False`. **Its usage is as follows:**
 
     ```python
     options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
