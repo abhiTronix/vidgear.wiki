@@ -70,9 +70,9 @@ from vidgear.gears import WebGear
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
 
 #initialize WebGear app  
-web = WebGear(source = "test.mp4", logging = True, **options)
+web = WebGear(source = "foo.mp4", logging = True, **options)
 
-#run this app on Uvicorn server
+#run this app on Uvicorn server at address http://0.0.0.0:8000/
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 
 #close app safely
@@ -128,12 +128,12 @@ from vidgear.gears import WebGear
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
 
 #initialize WebGear app  
-web = WebGear(source = "test.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
+web = WebGear(source = "foo.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
 
 #append new route
 web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test` located at `/home/foo/.vidgear/test`
 
-#run this app on Uvicorn server
+#run this app on Uvicorn server at address http://0.0.0.0:8000/
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 
 #close app safely
@@ -185,13 +185,13 @@ async def hello_world(request):
 #add various performance tweaks as usual
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
 
-#initialize WebGear app  
-web = WebGear(source = "/home/abhishek/vidtest/r.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
+#initialize WebGear app with a valid source
+web = WebGear(source = "/home/foo/foo1.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
 
 #append new route to point our rendered webpage 
 web.routes.append(Route('/hello', endpoint=hello_world)) 
 
-#run this app on Uvicorn server
+#run this app on Uvicorn server at address http://0.0.0.0:8000/
 uvicorn.run(web(), host='0.0.0.0', port=8000)
 
 #close app safely
@@ -218,3 +218,62 @@ _WebGear gives us complete freedom of altering data files generated in [**Auto-G
 * You're allowed to delete/rename existing folders at the [**default location**](https://github.com/abhiTronix/vidgear/wiki/WebGear#default-location) except ***remember NOT to delete/rename `templates` folder where critical data-files i.e `index.html`, `404.html` & `500.html` are located, otherwise, it will trigger [Auto-generation process](https://github.com/abhiTronix/vidgear/wiki/WebGear#auto-generation-process).***
 
 &nbsp;
+
+
+&nbsp;
+
+
+## D. Bonus
+
+_Because of WebGear API's flexible internal wapper, it can easily access any parameter of [VideoGear](#videogear), [CamGear](#camgear), and [PiGear](#pigear) videocapture APIs._
+
+### D.1 Using WebGear API with the Raspberry Pi camera module:
+ 
+**Here's a bare-minimum example of using WebGear API with the Raspberry Pi camera module while tweaking its various properties in just one-liner:**
+
+
+```python
+#import libs
+import uvicorn
+from vidgear.gears import WebGear
+
+#various webgear performance and Rasbperry camera tweaks  
+options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False, "hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
+
+#initialize WebGear app  
+web = WebGear(enablePiCamera = True, resolution=(640, 480), framerate=60, logging = True, **options)
+
+#run this app on Uvicorn server at address http://0.0.0.0:8000/
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+
+#close app safely
+web.shutdown()
+```
+
+&nbsp;
+
+### D.2 Using WebGear API with real-time Video Stabilization:
+ 
+**Here's an example of using WebGear API with the real-time Video Stabilization turned ON:**
+
+
+```python
+#import libs
+import uvicorn
+from vidgear.gears import WebGear
+
+#various webgear performance tweaks  
+options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
+
+#initialize WebGear app  with a raw source and enable video stabilization(`stabilize = True`)
+web = WebGear(source = "foo.mp4", stabilize = True, logging = True, **options)
+
+#run this app on Uvicorn server at address http://0.0.0.0:8000/
+uvicorn.run(web(), host='0.0.0.0', port=8000)
+
+#close app safely
+web.shutdown()
+```
+
+&nbsp;
+ 
