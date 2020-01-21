@@ -17,8 +17,11 @@ _This is a continuation of the [WebGear API](https://github.com/abhiTronix/vidge
   * [B.1 Using WebGear with Custom Mounting Points](#b1-using-webgear-with-custom-mounting-points)
   * [B.2 Using WebGear with Custom Webpages Routes](#b2-using-webgear-with-custom-webpages-routes)
 * [C. Altering Data-Files](#c-altering-data-files-scissors)
-  * [Rules for Altering Data Files](#c1-page_with_curl-rules-for-altering-data-files)
-  * [Rules for Altering Data Folders](#c2-page_with_curl-rules-for-altering-data-folders)  
+  * [C.1 Rules for Altering Data Files](#c1-page_with_curl-rules-for-altering-data-files)
+  * [C.2 Rules for Altering Data Folders](#c2-page_with_curl-rules-for-altering-data-folders)
+* [D. Bonus](#d-bonus)
+  * [D.1 Using WebGear API with the Raspberry Pi camera module](#d1-using-webgear-api-with-the-raspberry-pi-camera-module)
+  * [D.2 Using WebGear API with real-time Video Stabilization enabled](#d2-using-webgear-api-with-real-time-video-stabilization-enabled)
 
 &nbsp;
 
@@ -252,7 +255,7 @@ web.shutdown()
 
 &nbsp;
 
-### D.2 Using WebGear API with real-time Video Stabilization:
+### D.2 Using WebGear API with real-time Video Stabilization enabled:
  
 **Here's an example of using WebGear API with the real-time Video Stabilization turned ON:**
 
