@@ -207,11 +207,7 @@ optional arguments:
                         in PiGear API.
   -f FRAMERATE, --framerate FRAMERATE
                         Sets the framerate for camera module in PiGear API.
-  -td TIME_DELAY, --time_delay TIME_DELAY  * **`custom_data_location`** _(str)) Can be used to change/alter [*default location*](#default-location) path to somewhere else. **Its usage is as follows:**
-
-    ```python
-    options = {"custom_data_location": "/home//foo1"} #setdefault location to '/home/foo/foo1'
-    ```
+  -td TIME_DELAY, --time_delay TIME_DELAY  
                         Sets the time delay(in seconds) before start reading
                         the frames.
   -ip IPADDRESS, --ipaddress IPADDRESS
