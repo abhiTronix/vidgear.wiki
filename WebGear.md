@@ -120,6 +120,8 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
 
 ## Requirements
 
+* **Python 3.6+ already installed.**
+
 * **Clone and install the testing branch as follows:**
   ```sh
   git clone https://github.com/abhiTronix/vidgear.git
