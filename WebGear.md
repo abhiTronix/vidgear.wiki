@@ -244,8 +244,11 @@ _Visit the following links:_
 * [B.1 Using WebGear with Custom Mounting Points](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b1-using-webgear-with-custom-mounting-points)
 * [B.2 Using WebGear with Custom Webpages Routes](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#b2-using-webgear-with-custom-webpages-routes)
 ### [**C. Altering Data-Files**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c-altering-data-files-scissors)
-* [Rules for Altering Data Files](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c1-page_with_curl-rules-for-altering-data-files)
-* [Rules for Altering Data Folders](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c2-page_with_curl-rules-for-altering-data-folders)  
+* [C.1 Rules for Altering Data Files](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c1-page_with_curl-rules-for-altering-data-files)
+* [C.2 Rules for Altering Data Folders](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#c2-page_with_curl-rules-for-altering-data-folders)  
+### [D. Bonus](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#d-bonus)
+  * [D.1 Using WebGear API with the Raspberry Pi camera module](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#d1-using-webgear-api-with-the-raspberry-pi-camera-module)
+  * [D.2 Using WebGear API with real-time Video Stabilization enabled](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#d2-using-webgear-api-with-real-time-video-stabilization-enabled)
 
 
 &nbsp; 
