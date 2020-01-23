@@ -44,24 +44,25 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 * On the first run, WebGear API creates `templates` and `static` folders along with `js`, `css`, `img` sub-folders at the [*default location*](#default-location)  
 * Thereby, the **default data files will be downloaded from [Github Server](https://github.com/abhiTronix/webgear_data)  in respective folders in the following order:**
 
-```sh
+```terminal
+	.vidgear
+	├── static
+	│   ├── css
+	│   │   ├── bootstrap.min.css
+	│   │   └── cover.css
+	│   ├── img
+	│   │   └── favicon-32x32.png
+	│   └── js
+	│       ├── bootstrap.min.js
+	│       ├── jquery-3.4.1.slim.min.js
+	│       └── popper.min.js
+	└── templates
+	    ├── 404.html
+	    ├── 500.html
+	    ├── base.html
+	    └── index.html
 
-    ├── static
-    │   ├── css
-    │   │   ├── bootstrap.min.css
-    │   │   └── cover.css
-    │   ├── img
-    │   │   └── favicon-32x32.png
-    │   └── js
-    │       ├── bootstrap.min.js
-    │       ├── jquery-3.4.1.slim.min.js
-    │       └── popper.min.js
-    └── templates
-        ├── 404.html
-        ├── 500.html
-        ├── base.html
-        └── index.html
-
+	5 directories, 10 files
 ```
 * Finally these downloaded files thereby are verified for errors and API proceeds for instantiating the Starlette application normally.
 
