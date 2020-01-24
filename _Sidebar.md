@@ -8,7 +8,7 @@
   * [**Non-Compression Mode: OpenCV**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)
 * [**ScreenGear**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear) 
 * [**NetGear**](https://github.com/abhiTronix/vidgear/wiki/NetGear)
-* [**WebGear**](https://github.com/abhiTronix/vidgear/wiki/WebGear)
+* [**WebGear**](https://github.com/abhiTronix/vidgear/wiki/WebGear) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 ### Auxiliary Classes
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
@@ -21,7 +21,7 @@
 
 ### Advanced Topics
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
-* [**Advanced WebGear API Usage**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage)
+* [**Advanced WebGear API Usage**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 * [**Multi-Server Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 * [**Secure Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API)
 * [**Bidirectional Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API)
