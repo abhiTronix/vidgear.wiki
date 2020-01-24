@@ -5,7 +5,7 @@
 
 
 ## What is VidGear?
-VidGear is a powerful python Video Processing library built with multi-threaded **Gears**(_a.k.a APIs_) each with a unique set of trailblazing features. These APIs provides a easy-to-use, highly extensible, and multi-threaded wrapper around many underlying state-of-the-art libraries such as *[OpenCV ➶](https://github.com/opencv/opencv), [FFmpeg ➶](https://ffmpeg.org/), [picamera ➶](https://gith:warning: Warning: If logging is enabled and an error occurs, then instead of displaying this 500 handler, WebGear will respond with a traceback response.ub.com/waveform80/picamera), [pafy ➶](https://github.com/mps-youtube/pafy), [pyzmq ➶](https://github.com/zeromq/pyzmq) and [python-mss ➶](https://github.com/BoboTiG/python-mss)*. **TL;DR**, *VidGear is an ultrafast, compact, flexible and easy-to-adapt complete Video Processing Python Library.*
+VidGear is a powerful python Video Processing library built with multi-threaded **Gears**(_a.k.a APIs_) each with a unique set of trailblazing features. These APIs provides a easy-to-use, highly extensible, and multi-threaded wrapper around many underlying state-of-the-art libraries such as *[OpenCV ➶](https://github.com/opencv/opencv), [FFmpeg ➶](https://ffmpeg.org/), [picamera ➶](https://github.com/waveform80/picamera), [pafy ➶](https://github.com/mps-youtube/pafy), [pyzmq ➶](https://github.com/zeromq/pyzmq) and [python-mss ➶](https://github.com/BoboTiG/python-mss)*. **TL;DR**, *VidGear is an ultrafast, compact, flexible and easy-to-adapt complete Video Processing Python Library.*
 
 &nbsp;
 
