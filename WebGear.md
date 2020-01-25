@@ -143,6 +143,8 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
 ## Basic Usage: (Bare-Minimum)
 
 
+
+
 ### A. Programmatically:
 You can access and run WebGear VideoStreamer Server programmatically in your python script in just a few lines of code  as follows:
 ```python
