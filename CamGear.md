@@ -36,25 +36,29 @@ from vidgear.gears import CamGear
 from vidgear.gears import CamGear
 import cv2
 
-stream = CamGear(source='myvideo.avi').start() # open any valid video stream(for e.g `myvideo.avi` file)
+# open any valid video stream(for e.g `myvideo.avi` file)
+stream = CamGear(source='myvideo.avi').start() 
 
 # loop
 while True:
-	frame = stream.read()
 	# read frames
-
+	frame = stream.read()
+	
 	# check if frame is None
 	if frame is None: break
 	
+
 	# do something with frame here
 
-	cv2.imshow("Output Frame", frame)
-	# Show output window
 
-	key = cv2.waitKey(1) & 0xFF
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
 	# check for 'q' key-press
+	key = cv2.waitKey(1) & 0xFF
 	if key == ord("q"):
 		break
+		
 # close output window
 cv2.destroyAllWindows()
 # safely close video stream.
