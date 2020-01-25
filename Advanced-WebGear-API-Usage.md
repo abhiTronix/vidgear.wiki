@@ -62,6 +62,12 @@ _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgea
 
 ### A.1 Bare Minimum example with performance tweaks:
 
+<p align="center">
+  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/webgear.gif" alt="WebGear in action!" width=120%/>
+  <br>
+  <sub><i>WebGear Video Server at <a href="http://0.0.0.0:8000/" title="default address">http://0.0.0.0:8000/</a> address.</i></sub>
+</p>
+
 #### Let's implement these performance tweaks we discussed above in our bare-minimum example:
 
 ```python
