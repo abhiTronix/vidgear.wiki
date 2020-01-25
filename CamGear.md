@@ -44,12 +44,9 @@ while True:
 	# read frames
 
 	# check if frame is None
-	if frame is None:
-		break
+	if frame is None: break
 	
-
 	# do something with frame here
-	
 
 	cv2.imshow("Output Frame", frame)
 	# Show output window
