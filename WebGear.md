@@ -86,7 +86,7 @@ from vidgear.gears import WebGear
 
 ## Outputs
 
-_The WebGear API by default uses simple & elegant **Bootstrap's [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html), by [@mdo](https://twitter.com/mdo)**_, **which looks something like this:**
+_The WebGear API by default uses simple & elegant **Bootstrap's [Cover template](https://github.com/twbs/bootstrap/blob/master/site/content/docs/4.3/examples/cover/index.html), by [@mdo](https://twitter.com/mdo):**_
 
 ### Index.html: 
 *Can be accessed by visiting WebGear APP server running at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):*
@@ -143,7 +143,7 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
 ## Basic Usage: (Bare-Minimum)
 
 
-_:warning: If you experience any performance-throttling/lag while running this bare-minimum example, then Kindly see [Performance Tweaks ➶](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a-performance-tweaks-racing_car)_ 
+**_:warning: If you experience any performance-throttling/lag while running this bare-minimum example, then Kindly see [Performance Tweaks ➶](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a-performance-tweaks-racing_car)_** 
 
 ### A. Programmatically:
 You can access and run WebGear VideoStreamer Server programmatically in your python script in just a few lines of code  as follows:
