@@ -24,7 +24,7 @@ WriteGear allows us to exploit almost all available parameters(_`framerate, bitr
    *For example, To use H.264 for producing a high-quality video using the encoder x264, we can tweak its parameters as following to produce lossless output video:  (See [H.264 FFmpeg docs](https://trac.ffmpeg.org/wiki/Encode/H.264) for more information on these parameters)*
 
   ```python
-   output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast", "tune": "zerolatency"} 
+   output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast", "-tune": "zerolatency"} 
   ```
   and then pass this dictionary to WriteGear as [**this example**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-writegear-apicompression-mode-with-vidgear-gears)
 
