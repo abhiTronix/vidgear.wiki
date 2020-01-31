@@ -6,7 +6,7 @@
 
 _PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly and also supports multiple camera modules such as in case of Raspberry Pi 3/3+ compute modules.
 
-### Important: :warning:  
+### Note: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
 * **_If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources._**
 
@@ -83,7 +83,7 @@ stream.stop()
 
    * **User-specific additional attributes:** A new threaded internal Timer function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. **This timeout can be controlled manually using following `dict` attribute:**
 
-     * **`HWFAILURE_TIMEOUT`(integer/float):**  Used to control the maximum time(in seconds) wait before Internal Timer exiting with a `SystemError`. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
+     * **`HWFAILURE_TIMEOUT`(integer/float):**  Used to control the maximum waiting time(in seconds) before the Internal Threaded Timer exits with a `SystemError` to save resources. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
 
        ```python
        options = {"HWFAILURE_TIMEOUT": 2.5} #to sets timeout to 2.5seconds
