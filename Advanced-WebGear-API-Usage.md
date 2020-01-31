@@ -45,13 +45,13 @@ _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgea
      options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
      ```
 
-  * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. These optimizations based on JPEG libs which are used while compiling OpenCV binaries and recent versions of OpenCV uses [TurboJPEG library](https://libjpeg-turbo.org/) which is highly recommended for performance output. Its default value is `False`. **Its usage is as follows:**
+  * **`frame_jpeg_optimize`**: _(bool)_ _It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc._ These optimizations based on JPEG libs which are used while compiling OpenCV binaries and recent versions of OpenCV uses [TurboJPEG library](https://libjpeg-turbo.org/) which is highly recommended for performance output. Its default value is `False`. **Its usage is as follows:**
 
     ```python
     options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
     ```
 
-  * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode, displays an image in such a way that it shows a blurry/low-quality photo in its entirety, and then becomes clearer as the image downloads, whereas in Baseline Mode, an image created using the JPEG compression algorithm that will start to display the image as the data is made available, line by line. Progressive Mode, can drastically improve the performance in WebGear but at the expense of additional CPU load, thereby suitable for powerful systems only. Its default value is `False` means baseline mode. **Its usage is as follows:**
+  * **`frame_jpeg_progressive`**: _(bool)_ _It enables **Progressive** JPEG encoding instead of the **Baseline**._   Progressive Mode, displays an image in such a way that it shows a blurry/low-quality photo in its entirety, and then becomes clearer as the image downloads, whereas in Baseline Mode, an image created using the JPEG compression algorithm that will start to display the image as the data is made available, line by line. Progressive Mode, can drastically improve the performance in WebGear but at the expense of additional CPU load, thereby suitable for powerful systems only. Its default value is `False` means baseline mode. **Its usage is as follows:**
 
 
     ```python
