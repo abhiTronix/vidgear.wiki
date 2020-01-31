@@ -276,7 +276,7 @@ _Visit the following links:_
     ```
     **:warning: Remember only [downloaded files](#auto-generation-process) will be overwritten in this process, and any other file/folder will NOT be affected/overwritten.**
 
-  * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction _(in percentage)_ of the frame to be streamed on Server._ Its value can be between `0-90`, and the recommended value is `40`. **Its usage is as follows:**
+  * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction _(in percentage)_ of the frame to be streamed on Server._ The value defaults to `20`, and must be no hi_gher than `90` (fastest, max compression, Barely visible frame-size)_ and no lower than `0` _(slowest, no compression, Original frame-size)_. Its recommended value is between `40-60`. **Its usage is as follows:**
 
     ```python
     options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
