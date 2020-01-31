@@ -31,7 +31,7 @@ _This is a continuation of the [WebGear API](https://github.com/abhiTronix/vidge
 
 _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgear/wiki/WebGear#basic-usage-bare-minimum), you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) which are explained below:**
 
-* **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. Its value can be between `0-90`, where `0` means no reduction, while `90` means the output frame size will only be 10% of the original, and the recommended value is `40`. **Its usage is as follows:**
+* **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. The value defaults to `20`, and must be no higher than `90` _(fastest, max compression, Barely Visible frame-size)_ and no lower than `0` _(slowest, no compression, Original frame-size)_. Its recommended value is between `40-60`. **Its usage is as follows:**
 
   ```python
   options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
