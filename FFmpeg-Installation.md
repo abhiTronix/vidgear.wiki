@@ -12,6 +12,7 @@
 
 
 &nbsp;
+
 &nbsp;
 
 ## Linux FFmpeg Installation
@@ -20,7 +21,7 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 
 ### A. Auto-Detection: (_Recommended Approach_)
 
-* If WriteGear API did not receives any input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Linux system, it tries to **auto-detects the required FFmpeg Installed binaries** through validation test that employs `subprocess` python module.
+* If WriteGear API did not receive any input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on Linux system, it tries to **auto-detects the required FFmpeg Installed binaries** through validation test that employs `subprocess` python module.
 
 * **Installation**:bulb:: You can install easily install official FFmpeg according to your Linux Distro by following [this post ➶](https://www.tecmint.com/install-ffmpeg-in-linux/)
 
@@ -34,6 +35,7 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!***
 
 &nbsp;
+
 &nbsp; 
 
 ## Windows FFmpeg Installation
@@ -70,7 +72,7 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 
 ### A. Auto-Detection: (_Recommended Approach_)
 
-* If WriteGear API did not receives any input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on macOS system, it tries to **auto-detects the required FFmpeg Installed binaries** through validation test that employs `subprocess` python module.
+* If WriteGear API did not receive any input from the user on parameter [**`custom_ffmpeg`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench), then on macOS system, it tries to **auto-detects the required FFmpeg Installed binaries** through validation test that employs `subprocess` python module.
 
 * **Installation**:bulb:: You can easily install FFmpeg on your macOS machine by following [this tutorial ➶](https://trac.ffmpeg.org/wiki/CompilationGuide/macOS)
 
@@ -84,3 +86,4 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!***
 
    
+&nbsp;
