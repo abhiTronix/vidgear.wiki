@@ -65,6 +65,7 @@ The WriteGear API supports ffmpeg's _Auto-Installation_ and _Manual Configuratio
 * ***Warning: :warning: If binaries were not found at the manually specified path, `WriteGear` will disable the Compression Mode!*** 
 
 &nbsp;
+
 &nbsp;
 
 ## MacOS FFmpeg Installation
@@ -87,3 +88,4 @@ The WriteGear API supports ffmpeg's _Auto-Detection_ and _Manual Configuration_ 
 
    
 &nbsp;
+
