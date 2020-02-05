@@ -181,7 +181,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
 
   ***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as shown in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#terminal-command).***
 
-```sh
+```bash
 usage: python -m vidgear.gears [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
 				[-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
 				[-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
