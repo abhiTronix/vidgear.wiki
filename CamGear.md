@@ -8,11 +8,9 @@ _CamGear supports a diverse range of video streams which **can handle/control vi
 &nbsp; 
 
 #### Tips: :bulb:  
-* *It is advised to turn logging parameter ON (i.e `logging = True`) on the first run, to easily identify run-time errors!*
+* *It is advised to enable logging (i.e `logging = True`) on the first run, to easily identify run-time errors!*
 
-* *[Threaded Queue Mode](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) is enabled by default for any Videocapture stream - including Network Streams (_except any Live Hardware Camera Feed/devices_).*
-
-* ***Use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.***
+* *Use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.*
 
 * ***:warning: CamGear API will throw `RuntimeError` if source provided is invalid!***
 
