@@ -44,7 +44,7 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 * On the first run, WebGear API creates `templates` and `static` folders along with `js`, `css`, `img` sub-folders at the [*default location*](#default-location)  
 * Thereby, the **default data files will be downloaded from [Github Server](https://github.com/abhiTronix/webgear_data)  in respective folders in the following order:**
 
-```terminal
+```shellsession
 	.vidgear
 	├── static
 	│   ├── css
@@ -181,7 +181,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
 
   ***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as shown in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#terminal-command).***
 
-```bash
+```shellsession
 usage: python -m vidgear.gears [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
 				[-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
 				[-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
