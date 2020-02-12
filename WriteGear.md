@@ -6,7 +6,9 @@
 
 WriteGear is undoubtedly the most powerful Video Processing Gear of them all. It solely handles various powerful FFmpeg tools that allow us to do almost anything you can imagine with multimedia files. _With WriteGear API, you can process real-time video frames into a lossless format and specification suitable for our playback in just a few lines of codes. These specifications include setting bitrate, codec, framerate, resolution, subtitles, compression, etc._ Furthermore, we can multiplex extracted audio at the output with compression and all that in real-time **_(see [this example](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio#a-live-audio-input-to-writegear-class))_**. In addition to this, WriteGear also provides flexible access to OpenCV's VideoWriter API which provide some basic tools for video frames encoding but without compression.
 
-### Modes:
+&nbsp; 
+
+## Modes:
 
 **WriteGear primarily operates in the following two modes:**
 
@@ -14,17 +16,22 @@ WriteGear is undoubtedly the most powerful Video Processing Gear of them all. It
 
   * **Non-Compression Mode:** In this mode, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter API**](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html). Similar to compression mode, WriteGear also supports all parameters manipulation available within OpenCV's VideoWriter API. But this mode lacks the ability to manipulate encoding parameters and other important features like video compression, audio encoding, etc. **You can learn about this mode [here](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)**.
 
----
+
+&nbsp; 
+
+----
 
 ### Warning: :warning: 
 * **DO NOT feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.**
 
-* **In case WriteGear API fails to detect valid FFmpeg executables** on your system(_even if Compression Mode is enabled_), **it will automatically fallbacks to Non-Compression Mode.**
+* **In case WriteGear API fails to detect valid FFmpeg executables** on your system(_even if Compression Mode is enabled_), **it will automatically fallbacks to Non-Compression Mode.** *Follow this [WIKI Page](FFmpeg-Installation) for FFmpeg installation.*
 
-* *Follow this [WIKI Page](FFmpeg-Installation) for FFmpeg installation.*
----
+----
 
 &nbsp; 
+
+&nbsp; 
+
 
 ## Importing:
 
@@ -35,17 +42,26 @@ from vidgear.gears import WriteGear
 
 &nbsp; 
 
-## Important WriteGear Functions: :chains: 
-1. **`write(self, frame, rgb_mode = False)`** : pipelines ndarray frames to valid Video File. 
+&nbsp; 
+
+
+## Functions: :chains: 
+1. **`write(frame, rgb_mode = False)`** : pipelines ndarray frames to valid Video File. 
    #### Parameters:
    * *`rgb_mode`*:  set this flag to enable **RGB Mode** - ***specifies that incoming frames are of RGB format(instead of default BGR)*** in Compression Mode. Its default value is `False`. See its usage example [here](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-writegearcompression-mode-with-rgb-mode).
 
-2. **`close(self)`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
+2. **`close()`**: It safely Terminates the Write process. Therefore it is compulsory to call this function at the end of the main function. 
 
-   ----
-   :warning: **Precaution:** *Heavy resolution multimedia files take time to render which can last up to _~.1-to-3 secs_, Kindly wait till the function exit itself and **DO NOT** try to kill the process instead.*
+&nbsp; 
 
-   ----
+---
+
+:warning: **Warning:** *Heavy resolution multimedia files take time to render which can last up to _~.1-to-3 secs_, Kindly wait till the function exit itself and **DO NOT** try to kill the process instead.*
+
+---
+
+&nbsp; 
+
 
 &nbsp; 
 
@@ -57,6 +73,9 @@ from vidgear.gears import WriteGear
 [**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#non-compression-mode-built-upon-opencv-videowriter-class)
 
 &nbsp; 
+
+&nbsp; 
+
 
 ## Parameters and Attributes: :wrench: 
 
