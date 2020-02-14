@@ -1,4 +1,4 @@
-# [VidGear Docs](https://github.com/abhiTronix/vidgear/wiki#vidgear)
+## [VidGear Docs](https://github.com/abhiTronix/vidgear/wiki#vidgear)
 ### [Gears](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
 * [**CamGear**](https://github.com/abhiTronix/vidgear/wiki/CamGear) 
 * [**PiGear**](https://github.com/abhiTronix/vidgear/wiki/PiGear)
