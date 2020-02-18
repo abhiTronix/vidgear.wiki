@@ -77,7 +77,8 @@ stream.stop()
 </p>
 
 
-Code to generate above VideoGear API Stabilized Video **(_See more details and usage examples [here](Real-time-Video-Stabilization#usage)_)** : 
+
+**Code to generate above VideoGear API Stabilized Video** : (_See more details and usage examples [here](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization)_)
 
 ```python
 # import libraries
