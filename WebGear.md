@@ -41,7 +41,7 @@ On initializing WebGear API, it automatically checks for three critical data-fil
   ```
 
 ### Auto-Generation process:
-* On this triggering process, WebGear API creates `templates` and `static` folders along with `js`, `css`, `img` sub-folders at the assigned [*default location*](#default-location).
+* On triggering this process, WebGear API creates `templates` and `static` folders along with `js`, `css`, `img` sub-folders at the assigned [*default location*](#default-location).
 * Thereby at this [*default location*](#default-location), **the necessary default data files will be downloaded from [Github Server](https://github.com/abhiTronix/webgear_data) in respective folders in the following order:**
 
 ```shellsession
