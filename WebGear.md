@@ -25,17 +25,17 @@ In simple words, WebGear can **acts as robust Live Video Streaming Server that t
 
 &nbsp;
 
-## Data-Files Auto-Generation:
+## Data-Files Auto-Generation WorkFlow:
 
 On initializing WebGear API, it automatically checks for three critical data-files i.e `index.html`, `404.html` & `500.html` in `templates` folder at the [*default location*](#default-location):
 * **If data-files found:** it will proceed normally for instantiating the Starlette application.
 * **If data-files not found:** it will trigger the [**Auto-Generation process**](#auto-generation-process)
 
 ### Default Location:
-* The _default location_ is the path of the directory where data files/folders are downloaded/generated/stored.
+* A _default location_ is the path of the directory where data files/folders are downloaded/generated/saved.
 * By default, the `.vidgear` the folder at the home directory of your machine _(for e.g `/home/foo/.vidgear` on Linux)_ serves as the _default location_.
 * But, _You can also use WebGear's [`custom_data_location`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) dictionary attribute to change/alter *default location* path to somewhere else._
-* **Tip:bulb:** You can turn [`logging=True`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) in WebGear during initialization to see the selected _default location_, which will be something like this _(on a Linux machine)_:
+* **Tip:bulb:** You can set [`logging=True`](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) during initialization, for easily identifying the selected _default location_, which will be something like this _(on a Linux machine)_:
   ```sh
   WebGear :: DEBUG :: `/home/foo/.vidgear` is the default location for saving WebGear data-files.
   ```
