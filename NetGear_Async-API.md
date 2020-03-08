@@ -6,11 +6,13 @@
 
 > **NetGear_Async is [NetGear](https://github.com/abhiTronix/vidgear/wiki/NetGear) API on steroids. :fire:**
 
-NetGear_Async is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.*
+NetGear_Async is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.* Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system.
 
 NetGear_Async is *asynchronous I/O API built on [**AsyncIO ZmQ API**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by state-of-the-art asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop), to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint.*
 
 NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation)._ It supports all four ZeroMQ messaging patterns: i.e `zmq.PAIR`, `zmq.REQ/zmq.REP`, `zmq.PUB/zmq.SUB`, and `zmq.PUSH/zmq.PULL` , whereas supported protocol are: `'tcp'` and `'ipc'`. 
+
+It addition to this, NetGear_Async also **provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api)**, which itself provides internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs thereby granting it exclusive power for streaming frames incoming from any connected device/source to the network.
 
 &nbsp; 
 
@@ -20,15 +22,14 @@ NetGear_Async provides _complete server-client handling and options to use varia
 
 * **NetGear_Async API is available for Python 3.6 and above versions only.**  
 * **NetGear_Async API as of now only available with the [Testing Branch](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository) only.**
-----
-
-&nbsp; 
+* **It is advised to comprehend [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear) before using this API.**
+---- 
 
 &nbsp;
 
 ## Importing
 
-You can import NetGear_Async as follows:
+You can import **NetGear_Async** from `async` as follows:
 ```python
 from vidgear.gears.async import NetGear_Async
 ```
@@ -36,3 +37,263 @@ from vidgear.gears.async import NetGear_Async
 &nbsp; 
 
 &nbsp;
+
+# Usage:
+
+## Requirements
+
+* **Python 3.6+ already installed.**
+
+* **Clone and install the testing branch as follows:**
+  ```sh
+  git clone https://github.com/abhiTronix/vidgear.git
+  cd vidgear
+  git checkout testing
+  sudo pip3 install .
+  cd
+  ```
+ 
+## Basic Usage: (Bare-Minimum)
+
+### A. Server End:
+
+Open your favorite terminal and execute the following python code:
+
+**Tip::bulb:** _You can end streaming anytime by pressing [Ctrl+C] on your keyboard!_ 
+
+```python
+# import library
+from vidgear.gears.async import NetGear_Async
+
+#initialize Server with suitable source
+server = NetGear_Async(source='/home/foo/foo1.mp4')
+
+#Launch the Server 
+server.launch()
+
+#finally close the Server
+server.close()
+```
+
+### B. Clients End:
+Then open another terminal on the same system and execute the following python code and see the output:
+
+**Tip::bulb:** _You can end client anytime by pressing [Ctrl+C] on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears.async import NetGear_Async
+import cv2, asyncio
+
+#define and launch Client with `receive_mode = True`
+client = NetGear_Async(receive_mode = True).launch()
+
+
+#Create a async function where you want to show/manipulate your received frames
+async def main():
+    # loop over Client's Asynchronous Frame Generator
+    async for frame in client.recv_generator():
+
+        
+        # do something with received frames here
+
+        
+        # Show output window
+        cv2.imshow("Output Frame", frame)
+        key = cv2.waitKey(1) & 0xFF
+
+        #await before continuing
+        await asyncio.sleep(0.01)
+
+
+if __name__ == '__main__':
+    #Set event loop to client's
+    asyncio.set_event_loop(client.loop)
+    try:
+        #run your main function task until it is complete
+        client.loop.run_until_complete(main())
+    except KeyboardInterrupt:
+        #wait for keyboard interrupt
+        pass
+        
+    # close all output window
+    cv2.destroyAllWindows()
+    # safely close client
+    client.close()
+```
+
+
+&nbsp; 
+
+&nbsp;
+
+
+# Advanced Usage:
+
+## 1. Use NetGear_Async with flexible parameter control
+
+### A. Client's End:
+**Open a terminal on the System(a Client, where you want to display the input frames received from the Server) and execute the following python code:** _Also, Remember the IP-address of this system(required at Server's end) by executing the command: `hostname -I` and also replace it in the following code._
+
+```python
+# import libraries
+from vidgear.gears.async import NetGear_Async
+import cv2, asyncio
+
+#define and launch Client with `receive_mode = True`. #change following IP address '192.168.x.xxx' with yours
+client = NetGear_Async(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 3, receive_mode = True, logging = True).launch()
+
+
+#Create a async function where you want to show/manipulate your received frames
+async def main():
+    # loop over Client's Asynchronous Frame Generator
+    async for frame in client.recv_generator():
+
+        
+        # do something with received frames here
+
+        
+        # Show output window
+        cv2.imshow("Output Frame", frame)
+        key = cv2.waitKey(1) & 0xFF
+
+        #await before continuing
+        await asyncio.sleep(0.01)
+
+
+if __name__ == '__main__':
+    #Set event loop to client's
+    asyncio.set_event_loop(client.loop)
+    try:
+        #run your main function task until it is complete
+        client.loop.run_until_complete(main())
+    except KeyboardInterrupt:
+        #wait for keyboard interrupt
+        pass
+        
+    # close all output window
+    cv2.destroyAllWindows()
+    # safely close client
+    client.close()
+```
+
+### B. Server End:
+**Now, Open the terminal on another System(_a Server, with a webcam connected to it at index `0`_) and execute the following python code:** _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_
+
+**Tip::bulb:** _You can end streaming anytime by pressing [Ctrl+C] on your keyboard!_  
+
+```python
+# import library
+from vidgear.gears.async import NetGear_Async
+
+#initialize Server with suitable source and IP address '192.168.x.xxx' copied earlier
+server = NetGear_Async(source=0, address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 3, receive_mode = True, logging = True)
+
+#Launch the Server 
+server.launch()
+
+#finally close the Server
+server.close()
+```
+&nbsp; 
+
+## 2. Use NetGear_Async with custom Server Source _(using OpenCV)_
+
+_NetGear_Async allows you to easily define your own custom Source at Server-end that you want to use to manipulate your frames before sending them onto the network._ **Let us implement a bare-minimum example with a custom source in OpenCV:**
+
+### A. Server End:
+
+Open your favorite terminal and execute the following python code:
+
+**Tip::bulb:** _You can end streaming anytime by pressing [Ctrl+C] on your keyboard!_ 
+
+```python
+# import library
+from vidgear.gears.async import NetGear_Async
+import cv2, asyncio
+
+#initialize Server
+server = NetGear_Async()
+
+#Create a async frame generator as custom source
+async def my_frame_generator(self):
+
+        #Open any video stream such as live webcam video stream on first index(i.e. 0) device
+        stream = cv2.VideoCapture(0) 
+
+        # loop over stream until its terminated
+        while True:
+
+            # read frames
+            (grabbed, frame) = stream.read()
+
+            # check if frame empty
+            if not grabbed:
+                #if True break the infinite loop
+                break
+
+
+            # do something with frame to be sent here
+
+
+            # yield frame
+            yield frame
+            # sleep for sometime
+            await asyncio.sleep(0.01)
+
+#Add your custom source generator to NetGear_Async API
+server.config["generator"] = my_frame_generator()  
+
+#Launch the Server 
+server.launch()
+
+#finally close the Server
+server.close()
+```
+
+### B. Clients End:
+Then open another terminal on the same system and execute the following python code and see the output:
+
+**Tip::bulb:** _You can end client anytime by pressing [Ctrl+C] on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears.async import NetGear_Async
+import cv2, asyncio
+
+#define and launch Client with `receive_mode = True`
+client = NetGear_Async(receive_mode = True).launch()
+
+
+#Create a async function where you want to show/manipulate your received frames
+async def main():
+    # loop over Client's Asynchronous Frame Generator
+    async for frame in client.recv_generator():
+
+        
+        # do something with received frames here
+
+        
+        # Show output window
+        cv2.imshow("Output Frame", frame)
+        key = cv2.waitKey(1) & 0xFF
+
+        #await before continuing
+        await asyncio.sleep(0.01)
+
+
+if __name__ == '__main__':
+    #Set event loop to client's
+    asyncio.set_event_loop(client.loop)
+    try:
+        #run your main function task until it is complete
+        client.loop.run_until_complete(main())
+    except KeyboardInterrupt:
+        #wait for keyboard interrupt
+        pass
+        
+    # close all output window
+    cv2.destroyAllWindows()
+    # safely close client
+    client.close()
+```
