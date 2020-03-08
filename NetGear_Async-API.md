@@ -241,7 +241,7 @@ async def my_frame_generator(self):
             # sleep for sometime
             await asyncio.sleep(0.01)
 
-#Add your custom source generator to NetGear_Async API
+#Add your custom source generator to Server configuration
 server.config["generator"] = my_frame_generator()  
 
 #Launch the Server 
