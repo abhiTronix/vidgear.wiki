@@ -6,11 +6,11 @@
 
 > **NetGear_Async is [NetGear](https://github.com/abhiTronix/vidgear/wiki/NetGear) API on steroids. :fire:**
 
-NetGear_Async is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.* Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system.
+**NetGear_Async** is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.* Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system.
 
-NetGear_Async is *asynchronous I/O API built on [**AsyncIO ZmQ API**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by state-of-the-art asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop), to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint.*
+**NetGear_Async** is *asynchronous I/O API built on [**AsyncIO ZmQ API**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by state-of-the-art asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop), to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint.*
 
-NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation)._ It supports all four ZeroMQ messaging patterns: 
+**NetGear_Async** provides _complete server-client handling and options to use variable protocols/patterns but **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation)._ It supports all four ZeroMQ messaging patterns: 
 - [`zmq.PAIR`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html) _(ZMQ Pair Pattern)_
 - [`zmq.REQ/zmq.REP`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html) _(ZMQ Request/Reply Pattern)_
 - [`zmq.PUB/zmq.SUB`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html) _(ZMQ Publish/Subscribe Pattern)_ 
