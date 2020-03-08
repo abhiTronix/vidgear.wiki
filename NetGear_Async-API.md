@@ -59,7 +59,7 @@ from vidgear.gears.async import NetGear_Async
 
 Open your favorite terminal and execute the following python code:
 
-**Tip::bulb:** _You can end streaming anytime by pressing [Ctrl+C] on your keyboard!_ 
+**Tip::bulb:** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
 
 ```python
 # import library
@@ -78,7 +78,7 @@ server.close()
 ### B. Clients End:
 Then open another terminal on the same system and execute the following python code and see the output:
 
-**Tip::bulb:** _You can end client anytime by pressing [Ctrl+C] on your keyboard!_ 
+**Tip::bulb:** _You can end client anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
 
 ```python
 # import libraries
