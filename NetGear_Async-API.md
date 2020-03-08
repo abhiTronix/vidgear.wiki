@@ -10,7 +10,7 @@ NetGear_Async is invented for *uninterrupted network performance with excellent 
 
 NetGear_Async is *asynchronous I/O API built on [**AsyncIO ZmQ API**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by state-of-the-art asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop), to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint.*
 
-NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but NO  support for any NetGear API modes._ It supports all four ZeroMQ messaging patterns: i.e `zmq.PAIR`, `zmq.REQ/zmq.REP`, `zmq.PUB/zmq.SUB`, and `zmq.PUSH/zmq.PULL` , whereas supported protocol are: `'tcp'` and `'ipc'`. 
+NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation)._ It supports all four ZeroMQ messaging patterns: i.e `zmq.PAIR`, `zmq.REQ/zmq.REP`, `zmq.PUB/zmq.SUB`, and `zmq.PUSH/zmq.PULL` , whereas supported protocol are: `'tcp'` and `'ipc'`. 
 
 &nbsp; 
 
