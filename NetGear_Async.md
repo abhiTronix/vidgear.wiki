@@ -49,7 +49,7 @@ In addition to all this, NetGear_Async also **provides a special internal wrappe
 
 You can import **NetGear_Async** from `async` as follows:
 ```python
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 ```
 
 &nbsp; 
@@ -68,7 +68,7 @@ from vidgear.gears.async import NetGear_Async
   git clone https://github.com/abhiTronix/vidgear.git
   cd vidgear
   git checkout testing
-  sudo pip3 install .[async]
+  sudo pip3 install .[asyncio]
   cd
   ```
  
