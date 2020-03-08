@@ -4,7 +4,7 @@
 
 # NetGear_Async API 
 
-> **NetGear_Async is [NetGear]() API on steroids. :fire:**
+> **NetGear_Async is [NetGear](https://github.com/abhiTronix/vidgear/wiki/NetGear) API on steroids. :fire:**
 
 NetGear_Async is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.*
 
@@ -26,3 +26,13 @@ NetGear_Async provides _complete server-client handling and options to use varia
 
 &nbsp;
 
+## Importing
+
+You can import NetGear_Async as follows:
+```python
+from vidgear.gears.async import NetGear_Async
+```
+
+&nbsp; 
+
+&nbsp;
