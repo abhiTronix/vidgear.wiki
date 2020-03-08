@@ -5,6 +5,8 @@
 # NetGear_Async API 
 
 > **NetGear_Async is [NetGear](https://github.com/abhiTronix/vidgear/wiki/NetGear) API on steroids. :fire:**
+> Upto 10~20x performance boost as compared to NetGear API @ only half memory consumption.
+
 
 **NetGear_Async** is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.* Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system.
 
@@ -30,6 +32,16 @@ In addition to all this, NetGear_Async also **provides a special internal wrappe
 * **NetGear_Async API as of now only available with the [Testing Branch](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository) only.**
 * **It is advised to comprehend [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear) before using this API.**
 ---- 
+
+&nbsp;
+
+&nbsp;
+
+## Table of content:
+
+* 
+
+&nbsp;
 
 &nbsp;
 
