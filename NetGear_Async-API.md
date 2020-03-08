@@ -1,0 +1,13 @@
+<h1 align="center">
+  <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
+</h1>
+
+# NetGear_Async API :fire: 
+
+> **NetGear_Async is [NetGear]() API on steroids.**
+
+NetGear_Async is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.*
+
+NetGear_Async is *asynchronous I/O API built on AsyncIO ZmQ API and powered by state-of-the-art asyncio event loop called [`uvloop`](https://github.com/MagicStack/uvloop), to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint.*
+
+NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but NO  support for any NetGear API modes._ It supports all four ZeroMQ messaging patterns: i.e `zmq.PAIR`, `zmq.REQ/zmq.REP`, `zmq.PUB/zmq.SUB`, and `zmq.PUSH/zmq.PULL` , whereas supported protocol are: `'tcp'` and `'ipc'`. 
