@@ -82,7 +82,7 @@ Open your favorite terminal and execute the following python code:
 
 ```python
 # import library
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 
 #initialize Server with suitable source
 server = NetGear_Async(source='/home/foo/foo1.mp4')
@@ -101,7 +101,7 @@ Then open another terminal on the same system and execute the following python c
 
 ```python
 # import libraries
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 import cv2, asyncio
 
 #define and launch Client with `receive_mode = True`
@@ -156,7 +156,7 @@ if __name__ == '__main__':
 
 ```python
 # import libraries
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 import cv2, asyncio
 
 #define and launch Client with `receive_mode = True`. #change following IP address '192.168.x.xxx' with yours
@@ -203,7 +203,7 @@ if __name__ == '__main__':
 
 ```python
 # import library
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 
 #initialize Server with suitable source and IP address '192.168.x.xxx' copied earlier
 server = NetGear_Async(source=0, address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 3, receive_mode = True, logging = True)
@@ -228,7 +228,7 @@ Open your favorite terminal and execute the following python code:
 
 ```python
 # import library
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 import cv2, asyncio
 
 #initialize Server
@@ -277,7 +277,7 @@ Then open another terminal on the same system and execute the following python c
 
 ```python
 # import libraries
-from vidgear.gears.async import NetGear_Async
+from vidgear.gears.asyncio import NetGear_Async
 import cv2, asyncio
 
 #define and launch Client with `receive_mode = True`
