@@ -10,7 +10,13 @@ NetGear_Async is invented for *uninterrupted network performance with excellent 
 
 NetGear_Async is *asynchronous I/O API built on [**AsyncIO ZmQ API**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by state-of-the-art asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop), to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint.*
 
-NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation)._ It supports all four ZeroMQ messaging patterns: i.e `zmq.PAIR`, `zmq.REQ/zmq.REP`, `zmq.PUB/zmq.SUB`, and `zmq.PUSH/zmq.PULL` , whereas supported protocol are: `'tcp'` and `'ipc'`. 
+NetGear_Async provides _complete server-client handling and options to use variable protocols/patterns but **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation)._ It supports all four ZeroMQ messaging patterns: 
+- [`zmq.PAIR`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html) _(ZMQ Pair Pattern)_
+- [`zmq.REQ/zmq.REP`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html) _(ZMQ Request/Reply Pattern)_
+- [`zmq.PUB/zmq.SUB`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html) _(ZMQ Publish/Subscribe Pattern)_ 
+- [`zmq.PUSH/zmq.PULL`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pushpull.html#push-pull) _(ZMQ Push/Pull Pattern)_
+
+whereas supported protocol are: `'tcp'` and `'ipc'`. 
 
 In addition to all this, NetGear_Async also **provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api)**, which itself provides internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs thereby granting it exclusive power for streaming frames incoming from any connected device/source to the network.
 
@@ -37,6 +43,7 @@ from vidgear.gears.async import NetGear_Async
 &nbsp; 
 
 &nbsp;
+
 
 # Usage:
 
@@ -297,3 +304,28 @@ if __name__ == '__main__':
     # safely close client
     client.close()
 ```
+
+&nbsp; 
+
+&nbsp; 
+
+## Attributes and Parameters: :wrench: 
+
+* ***NetGear_Async provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user, thereby granting it exclusive power for streaming frames incoming from any device/source.*** 
+
+### NetGear_Async specific parameters:
+
+1. **address** (_string_): sets the valid network address of the server/client. Network addresses unique identifiers across the network. Its default value is based on current primary mode, _i.e `'localhost'` for Send Mode and `'*'` for Receive Mode._
+
+2. **port** (_string_): sets the valid network port of the server/client. A network port is a number that identifies one side of a connection between two devices on the network. It is used determine to which process or application a message should be delivered. Its default value is '5555'.
+
+3. **protocol** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp'and 'ipc'`.** Its default value is `'tcp'`.
+
+4. **pattern** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are the network-oriented architectural pattern that describes the flow of communication between interconnecting systems. NetGear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. Its default value is `0`(_i.e `zmq.PAIR`_). **All supported ZMQ patterns are:**
+   * **`0` (_.i.e. zmq.PAIR_):** (PAIR) In this pattern, the communication is bidirectional. There is no specific state stored within the socket. There can only be one connected peer. The server listens on a certain port and a client connects to it.
+   * **`1` (_.i.e. zmq.REQ/zmq.REP_):** (Request/Reply) In this pattern, it employs `ZMQ REQ` sockets that can connect to many servers. The requests will be interleaved or distributed to both the servers. socket `zmq.REQ` will block send unless it has successfully received a reply back and socket `zmq.REP` will block on recv() unless it has received a request.
+   * **`2` (_.i.e. zmq.PUB/zmq.SUB_):** (Publish/Subscribe) is another classic pattern where senders of messages, called _publishers_, do not program the messages to be sent directly to specific receivers, called _subscribers_. Messages are published without the knowledge of what or if any subscriber of that knowledge exists. A `ZMQ.SUB` can connect to multiple `ZMQ.PUB` (publishers). No single publisher overwhelms the subscriber. The messages from both publishers are interleaved.
+
+   * **`3` (_.i.e. zmq.PUSH/zmq.PULL_):**(Push/Pull) sockets let you distribute messages to multiple workers, arranged in a pipeline. A Push socket will distribute sent messages to its Pull clients evenly. This is equivalent to the producer/consumer model but the results computed by the consumer are not sent upstream but downstream to another pull/consumer socket.
+
+5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
