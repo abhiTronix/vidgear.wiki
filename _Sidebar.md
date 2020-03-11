@@ -8,9 +8,9 @@
   * [**Non-Compression Mode: OpenCV**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV)
 * [**ScreenGear**](https://github.com/abhiTronix/vidgear/wiki/ScreenGear) 
 * [**NetGear**](https://github.com/abhiTronix/vidgear/wiki/NetGear)
-* **Asyncio Gears**
-  * [**WebGear**](https://github.com/abhiTronix/vidgear/wiki/WebGear) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-  * [**NetGear_Async**](https://github.com/abhiTronix/vidgear/wiki/NetGear_Async) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* **Asyncio Gears**  <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+  * [**WebGear**](https://github.com/abhiTronix/vidgear/wiki/WebGear)
+  * [**NetGear_Async**](https://github.com/abhiTronix/vidgear/wiki/NetGear_Async)
 
 ### Auxiliary Classes
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
