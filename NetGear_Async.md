@@ -230,9 +230,98 @@ if __name__ == '__main__':
 		# finally close the server
 		server.close()
 ```
+
 &nbsp; 
 
-## 2. Use NetGear_Async with custom Server Source _(using OpenCV)_
+## 2. Use NetGear_Async with Other gears_
+
+_NetGear_Async can be used with WriteGear API directly without any compatibility issues as follows:_
+
+### A. Server End:
+
+Open your favorite terminal and execute the following python code:
+
+**Tip::bulb:** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears.asyncio import NetGear_Async
+import asyncio
+
+#initialize Server with suitable source
+server = NetGear_Async(source='/home/foo/foo1.mp4').launch()
+
+if __name__ == '__main__':
+	#set event loop
+	asyncio.set_event_loop(server.loop)
+	try:
+		#run your main function task until it is complete
+		server.loop.run_until_complete(server.task)
+	except KeyboardInterrupt:
+		#wait for keyboard interrupt
+		pass
+	finally:
+		# finally close the server
+		server.close()
+```
+
+### B. Clients End:
+Then open another terminal on the same system and execute the following python code and see the output:
+
+**Tip::bulb:** _You can end client anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears.asyncio import NetGear_Async
+import cv2, asyncio
+
+#define and launch Client with `receive_mode = True`
+client = NetGear_Async(receive_mode = True).launch()
+#Define writer with output filename 'Output.mp4' 
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) 
+
+
+#Create a async function where you want to show/manipulate your received frames
+async def main():
+    # loop over Client's Asynchronous Frame Generator
+    async for frame in client.recv_generator():
+
+        
+        # do something with received frames here
+
+        # write a modified frame to writer
+        writer.write(gray) 
+
+        
+        # Show output window
+        cv2.imshow("Output Frame", frame)
+        key = cv2.waitKey(1) & 0xFF
+
+        #await before continuing
+        await asyncio.sleep(0.00001)
+
+
+if __name__ == '__main__':
+    #Set event loop to client's
+    asyncio.set_event_loop(client.loop)
+    try:
+        #run your main function task until it is complete
+        client.loop.run_until_complete(main())
+    except KeyboardInterrupt:
+        #wait for keyboard interrupt
+        pass
+        
+    # close all output window
+    cv2.destroyAllWindows()
+    # safely close client
+    client.close()
+    # safely close writer
+    writer.close()
+```
+
+&nbsp; 
+
+## 3. Use NetGear_Async with custom Server Source _(using OpenCV)_
 
 _NetGear_Async allows you to easily define your own custom Source at Server-end that you want to use to manipulate your frames before sending them onto the network._ **Let us implement a bare-minimum example with a custom source in OpenCV:**
 
@@ -364,3 +453,5 @@ if __name__ == '__main__':
    * **`3` (_.i.e. zmq.PUSH/zmq.PULL_):**(Push/Pull) sockets let you distribute messages to multiple workers, arranged in a pipeline. A Push socket will distribute sent messages to its Pull clients evenly. This is equivalent to the producer/consumer model but the results computed by the consumer are not sent upstream but downstream to another pull/consumer socket.
 
 5. **receive_mode** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
+
+6. **timeout**  (_float/int_): In NetGear_Async, the Receiver-end keeps tracks if frames are received from Server-end within this specified timeout value _(in seconds)_, Otherwise Timeout Error will be raised. It Helps to close the Receiver-end safely if the Server has lost connection prematurely. Its default value is `10.0`.
