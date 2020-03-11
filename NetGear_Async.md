@@ -5,7 +5,7 @@
 # NetGear_Async API 
 
 > **NetGear_Async is [NetGear](https://github.com/abhiTronix/vidgear/wiki/NetGear) API on steroids. :fire:**
-> Upto 10~20x performance boost as compared to NetGear API @ only half memory consumption.
+> Upto 1.5~2x times performance boost as compared to NetGear API at only 1/3rd memory consumption as compare to NetGear.
 
 
 **NetGear_Async** is invented for *uninterrupted network performance with excellent system-resources handling, insignificant latency, and no fancy stuff.* Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system.
@@ -81,17 +81,25 @@ Open your favorite terminal and execute the following python code:
 **Tip::bulb:** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
 
 ```python
-# import library
+# import libraries
 from vidgear.gears.asyncio import NetGear_Async
+import asyncio
 
 #initialize Server with suitable source
-server = NetGear_Async(source='/home/foo/foo1.mp4')
+server = NetGear_Async(source='/home/foo/foo1.mp4').launch()
 
-#Launch the Server 
-server.launch()
-
-#finally close the Server
-server.close()
+if __name__ == '__main__':
+	#set event loop
+	asyncio.set_event_loop(server.loop)
+	try:
+		#run your main function task until it is complete
+		server.loop.run_until_complete(server.task)
+	except KeyboardInterrupt:
+		#wait for keyboard interrupt
+		pass
+	finally:
+		# finally close the server
+		server.close()
 ```
 
 ### B. Clients End:
@@ -122,7 +130,7 @@ async def main():
         key = cv2.waitKey(1) & 0xFF
 
         #await before continuing
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.00001)
 
 
 if __name__ == '__main__':
@@ -177,7 +185,7 @@ async def main():
         key = cv2.waitKey(1) & 0xFF
 
         #await before continuing
-        await asyncio.sleep(0.01)
+        await asyncio.sleep(0.00001)
 
 
 if __name__ == '__main__':
@@ -202,17 +210,25 @@ if __name__ == '__main__':
 **Tip::bulb:** _You can end streaming anytime by pressing [Ctrl+C] on your keyboard!_  
 
 ```python
-# import library
+# import libraries
 from vidgear.gears.asyncio import NetGear_Async
+import asyncio
 
-#initialize Server with suitable source and IP address '192.168.x.xxx' copied earlier
-server = NetGear_Async(source=0, address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 3, receive_mode = True, logging = True)
+#initialize Server with suitable source
+server = NetGear_Async(source=0, address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 3, receive_mode = True, logging = True).launch()
 
-#Launch the Server 
-server.launch()
-
-#finally close the Server
-server.close()
+if __name__ == '__main__':
+	#set event loop
+	asyncio.set_event_loop(server.loop)
+	try:
+		#run your main function task until it is complete
+		server.loop.run_until_complete(server.task)
+	except KeyboardInterrupt:
+		#wait for keyboard interrupt
+		pass
+	finally:
+		# finally close the server
+		server.close()
 ```
 &nbsp; 
 
@@ -232,7 +248,7 @@ from vidgear.gears.asyncio import NetGear_Async
 import cv2, asyncio
 
 #initialize Server
-server = NetGear_Async()
+server = NetGear_Async(logging = True)
 
 #Create a async frame generator as custom source
 async def my_frame_generator(self):
@@ -251,23 +267,30 @@ async def my_frame_generator(self):
                 #if True break the infinite loop
                 break
 
-
-            # do something with frame to be sent here
-
+            # do something with the frame to be sent here
 
             # yield frame
             yield frame
             # sleep for sometime
-            await asyncio.sleep(0.01)
+            await asyncio.sleep(0.00001)
 
-#Add your custom source generator to Server configuration
-server.config["generator"] = my_frame_generator()  
 
-#Launch the Server 
-server.launch()
-
-#finally close the Server
-server.close()
+if __name__ == '__main__':
+	#set event loop
+	asyncio.set_event_loop(server.loop)
+	#Add your custom source generator to Server configuration
+	server.config["generator"] = my_frame_generator() 
+	#Launch the Server 
+	server.launch()
+	try:
+		#run your main function task until it is complete
+		server.loop.run_until_complete(server.task)
+	except KeyboardInterrupt:
+		#wait for keyboard interrupt
+		pass
+	finally:
+		# finally close the server
+		server.close()
 ```
 
 ### B. Clients End:
@@ -281,7 +304,7 @@ from vidgear.gears.asyncio import NetGear_Async
 import cv2, asyncio
 
 #define and launch Client with `receive_mode = True`
-client = NetGear_Async(receive_mode = True).launch()
+client = NetGear_Async(receive_mode = True, logging = True).launch()
 
 
 #Create a async function where you want to show/manipulate your received frames
