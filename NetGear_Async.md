@@ -35,13 +35,17 @@ In addition to all this, NetGear_Async also **provides a special internal wrappe
 
 &nbsp;
 
-&nbsp;
-
 ## Table of content:
 
-* 
-
-&nbsp;
+* Importing
+* Requirements
+* Basic Usage: (Bare-Minimum)
+* Advanced Usage
+  * 1. Using NetGear_Async with flexible parameter control
+  * 2. Using NetGear_Async with Other gears
+  * 3. Use NetGear_Async with custom Server Source (using OpenCV) 
+* Attributes and Parameters
+  * NetGear_Async specific parameters
 
 &nbsp;
 
@@ -58,6 +62,8 @@ from vidgear.gears.asyncio import NetGear_Async
 
 
 # Usage:
+
+&nbsp;
 
 ## Requirements
 
@@ -155,7 +161,7 @@ if __name__ == '__main__':
 &nbsp;
 
 
-# Advanced Usage:
+# Advanced Usage
 
 ## 1. Use NetGear_Async with flexible parameter control
 
@@ -435,7 +441,7 @@ if __name__ == '__main__':
 
 ## Attributes and Parameters: :wrench: 
 
-* ***NetGear_Async provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user, thereby granting it exclusive power for streaming frames incoming from any device/source.*** 
+**:warning: NetGear_Async provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user, thereby granting it exclusive power for streaming frames incoming from any device/source. :warning:**
 
 ### NetGear_Async specific parameters:
 
