@@ -61,7 +61,7 @@ from vidgear.gears.asyncio import NetGear_Async
 
 ## Requirements
 
-* **Python 3.6+ already installed.**
+* ***Python 3.6+ already installed.***
 
 * **Clone and install the testing branch as follows:**
   ```sh
@@ -233,9 +233,9 @@ if __name__ == '__main__':
 
 &nbsp; 
 
-## 2. Use NetGear_Async with Other gears_
+## 2. Use NetGear_Async with Other gears
 
-_NetGear_Async can be used with WriteGear API directly without any compatibility issues as follows:_
+_NetGear_Async can be used with any other Gear directly without any compatibility issues. **Let's implement a bare-minimum example where we are sending stabilized frames from Server-end and saving them at Client's end with [WriteGear](writegear) as follows:**_
 
 ### A. Server End:
 
@@ -323,7 +323,7 @@ if __name__ == '__main__':
 
 ## 3. Use NetGear_Async with custom Server Source _(using OpenCV)_
 
-_NetGear_Async allows you to easily define your own custom Source at Server-end that you want to use to manipulate your frames before sending them onto the network._ **Let us implement a bare-minimum example with a custom source in OpenCV:**
+_NetGear_Async allows you to easily define your own custom Source at Server-end that you want to use to manipulate your frames before sending them onto the network._ **Let us implement a bare-minimum example with a custom source with NetGear_Async and OpenCV:**
 
 ### A. Server End:
 
