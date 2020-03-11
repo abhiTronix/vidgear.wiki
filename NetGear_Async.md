@@ -37,15 +37,18 @@ In addition to all this, NetGear_Async also **provides a special internal wrappe
 
 ## Table of content:
 
-* Importing
-* Requirements
-* Basic Usage: (Bare-Minimum)
-* Advanced Usage
-  * 1. Using NetGear_Async with flexible parameter control
-  * 2. Using NetGear_Async with Other gears
-  * 3. Use NetGear_Async with custom Server Source (using OpenCV) 
-* Attributes and Parameters
-  * NetGear_Async specific parameters
+* [Importing](#importing)
+
+* [Usage](#usage)
+  * [Requirements](#requirements)
+  * [Basic Usage: (Bare-Minimum)](#basic-usage-bare-minimum)
+  * [Advanced Usage](#advanced-usage)
+    * [1. Using NetGear_Async with flexible parameter control](#1-use-netgear_async-with-flexible-parameter-control)
+    * [2. Using NetGear_Async with Other gears](#2-use-netgear_async-with-other-gears)
+    * [3. Use NetGear_Async with custom Server Source (using OpenCV)](#3-use-netgear_async-with-custom-server-source-using-opencv)
+
+* [Attributes and Parameters](#attributes-and-parameters-wrench)
+  * [NetGear_Async specific parameters](#netgear_async-specific-parameters)
 
 &nbsp;
 
@@ -61,7 +64,7 @@ from vidgear.gears.asyncio import NetGear_Async
 &nbsp;
 
 
-# Usage:
+# Usage
 
 &nbsp;
 
