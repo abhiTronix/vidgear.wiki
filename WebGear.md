@@ -128,7 +128,7 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
   git clone https://github.com/abhiTronix/vidgear.git
   cd vidgear
   git checkout testing
-  sudo pip3 install .[asyncio] #install all necessary requirements
+  sudo pip3 install .[asyncio] #install all necessary asyncio requirements
   cd
   ```
 
