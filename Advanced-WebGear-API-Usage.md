@@ -73,7 +73,7 @@ _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgea
 ```python
 #import libs
 import uvicorn
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 
 #various performance tweaks
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
@@ -100,7 +100,7 @@ web.shutdown()
 
 ```sh. 
 
-python3 -m vidgear.gears --source test.avi --logging True --options '{"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}'
+python3 -m vidgear.gears.asyncio --source test.avi --logging True --options '{"frame_size_reduction": 50, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}'
 
 ```
 
@@ -131,7 +131,7 @@ _If you want to add your own files with new functionality, then you can employ W
 import uvicorn
 from starlette.routing import Mount
 from starlette.staticfiles import StaticFiles
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 
 #various performance tweaks
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
@@ -180,7 +180,7 @@ _With Webgear's flexible API, you can even add your own HTML webpage without any
 import uvicorn, asyncio
 from starlette.templating import Jinja2Templates
 from starlette.routing import Route
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 
 #Build out Jinja2 template render at `/home/foo/.vidgear/custom_template` path in which our `hello.html` file is located
 template = Jinja2Templates(directory='/home/foo/.vidgear/custom_template')
@@ -244,7 +244,7 @@ _Because of WebGear API's flexible internal wapper, it can easily access any par
 ```python
 #import libs
 import uvicorn
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 
 #various webgear performance and Rasbperry camera tweaks  
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False, "hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
@@ -269,7 +269,7 @@ web.shutdown()
 ```python
 #import libs
 import uvicorn
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 
 #various webgear performance tweaks  
 options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_optimize": True, "frame_jpeg_progressive": False}
