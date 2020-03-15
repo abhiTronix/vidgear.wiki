@@ -18,7 +18,7 @@ In simple words, WebGear can **acts as robust Live Video Streaming Server that t
 ### Important :warning:
 
 * **WebGear API is available for Python 3.6 and above versions only.**  
-* **WebGear API as of now only available with the [Testing Branch](https://github.com/abhiTronix/vidgear/tree/testing#option-3-clone-the-repository) only.**
+* **WebGear API as of now only available with the [Testing Branch](#requirements) only.**
 ----
 
 &nbsp; 
