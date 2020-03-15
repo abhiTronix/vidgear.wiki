@@ -11,11 +11,11 @@
 
 ### Features:
 
-* Uninterrupted network streaming  with excellent system-resources handling, insignificant latency.*
+* Uninterrupted network streaming  with excellent system-resources handling and insignificant latency.
 
 * Complete server-client handling and options to use variable protocols/patterns **similiar to [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear)** 
 
-* **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation).
+* **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation) yet.
 
 * **Supports [all four ZeroMQ messaging patterns](#attributes-and-parameters-wrench):** 
   - [`zmq.PAIR`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html) _(ZMQ Pair Pattern)_
