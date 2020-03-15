@@ -33,12 +33,12 @@ VidGear is built with [ultrafast ➶](https://github.com/abhiTronix/vidgear/wiki
 
 **C. Network Gears:**
 
-  * [**NetGear:**](netgear) _Targets synchronous video frames transferring between interconnecting systems over the network._
+  * [**NetGear:**](netgear) _Targets synchronous video frames transferring between interconnecting systems over the network with ZMQ._
   
   * **Asynchronous Network Gears:**
 
     * [**WebGear:**](webgear) _A powerful asynchronous ASGI Video Server that transfers live video frames to any web browser on the network._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-    * [**NetGear_Async**](NetGear_Async) _an asynchronous video-frame messaging framework built on AsyncIO (**TL;DR** [NetGear:](netgear) on Steroids :fire:)._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+    * [**NetGear_Async**](NetGear_Async) _an asynchronous video-frame messaging framework built on AsyncIO._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 &nbsp;
 
