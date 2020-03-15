@@ -84,7 +84,7 @@ sudo pip3 install -U opencv-python       #or install opencv-contrib-python simil
 from vidgear.gears import CamGear
 import cv2
 
-stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube =True,  time_delay=1, logging=True).start() # YouTube Video URL as input
+stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube=True, logging=True).start() # Any YouTube Video URL as input
 
 # infinite loop
 while True:
