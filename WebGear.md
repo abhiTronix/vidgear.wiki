@@ -18,7 +18,7 @@ In simple words, WebGear can **acts as robust Live Video Streaming Server that t
 ### Important :warning:
 
 * **WebGear API is available for Python 3.6 and above versions only.**  
-* **WebGear API as of now only available with the [Testing Branch](https://github.com/abhiTronix/vidgear#option-3-clone-the-repository) only.**
+* **WebGear API as of now only available with the [Testing Branch](https://github.com/abhiTronix/vidgear/tree/testing#option-3-clone-the-repository) only.**
 ----
 
 &nbsp; 
@@ -77,7 +77,7 @@ On initializing WebGear API, it automatically checks for three critical data-fil
 
 You can import WebGear as follows:
 ```python
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 ```
 
 &nbsp; 
@@ -128,7 +128,7 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
   git clone https://github.com/abhiTronix/vidgear.git
   cd vidgear
   git checkout testing
-  sudo pip3 install .
+  sudo pip3 install .[asyncio] #install all necessary requirements
   cd
   ```
 
@@ -146,7 +146,7 @@ You can access and run WebGear VideoStreamer Server programmatically in your pyt
 ```python
 #import libs
 import uvicorn
-from vidgear.gears import WebGear
+from vidgear.gears.asyncio import WebGear
 
 #initialize WebGear app  
 web = WebGear(source = "test.mp4")
@@ -168,7 +168,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
 
 * **Basic Command:** The following command will run a WebGear VideoStreamer server at [`http://0.0.0.0:8000/`](http://0.0.0.0:8000/):
   ```sh
-  python3 -m vidgear.gears --source test.avi 
+  python3 -m vidgear.gears.asyncio --source test.avi 
 
   ```
   which can be accessed on any browser on the network.
@@ -178,7 +178,7 @@ _You can access and run WebGear Server directly from the terminal command line, 
   ***:warning: Warning: If you're using `--options/-op` flag then kindly wrap your dictionary value in single `''` or double `""` quotes as shown in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#terminal-command).***
 
 ```shellsession
-usage: python -m vidgear.gears [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
+usage: python -m vidgear.gears.asyncio [-h] [-s SOURCE] [-ep ENABLEPICAMERA] [-S STABILIZE]
 				[-cn CAMERA_NUM] [-yt Y_TUBE] [-b BACKEND] [-cs COLORSPACE]
 				[-r RESOLUTION] [-f FRAMERATE] [-td TIME_DELAY]
 				[-ip IPADDRESS] [-pt PORT] [-l LOGGING] [-op OPTIONS]
