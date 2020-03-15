@@ -51,8 +51,8 @@
   * [Basic Usage: (Bare-Minimum)](#basic-usage-bare-minimum)
   * [Advanced Usage](#advanced-usage)
     * [1. Using NetGear_Async with flexible parameter control](#1-use-netgear_async-with-flexible-parameter-control)
-    * [2. Using NetGear_Async with Other gears](#2-use-netgear_async-with-other-gears)
-    * [3. Use NetGear_Async with custom Server Source (using OpenCV)](#3-use-netgear_async-with-custom-server-source-using-opencv)
+    * [2. Use NetGear_Async with custom Server Source (using OpenCV)](#2-use-netgear_async-with-custom-server-source-using-opencv)
+    * [3. Using NetGear_Async with Other gears](#3-use-netgear_async-with-other-gears)
 
 * [Attributes and Parameters](#attributes-and-parameters-wrench)
   * [NetGear_Async specific parameters](#netgear_async-specific-parameters)
@@ -249,95 +249,7 @@ if __name__ == '__main__':
 
 &nbsp; 
 
-## 2. Use NetGear_Async with Other gears
-
-_NetGear_Async can be used with any other Gear directly without any compatibility issues. **Let's implement a bare-minimum example where we are sending stabilized frames from Server-end and saving them at Client's end with [WriteGear](https://github.com/abhiTronix/vidgear/wiki/WriteGear) as follows:**_
-
-### A. Server End:
-
-Open your favorite terminal and execute the following python code:
-
-**Tip::bulb:** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
-
-```python
-# import libraries
-from vidgear.gears.asyncio import NetGear_Async
-import asyncio
-
-#initialize Server with suitable source
-server = NetGear_Async(source='/home/foo/foo1.mp4').launch()
-
-if __name__ == '__main__':
-	#set event loop
-	asyncio.set_event_loop(server.loop)
-	try:
-		#run your main function task until it is complete
-		server.loop.run_until_complete(server.task)
-	except KeyboardInterrupt:
-		#wait for keyboard interrupt
-		pass
-	finally:
-		# finally close the server
-		server.close()
-```
-
-### B. Clients End:
-Then open another terminal on the same system and execute the following python code and see the output:
-
-**Tip::bulb:** _You can end client anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
-
-```python
-# import libraries
-from vidgear.gears.asyncio import NetGear_Async
-import cv2, asyncio
-
-#define and launch Client with `receive_mode = True`
-client = NetGear_Async(receive_mode = True).launch()
-#Define writer with output filename 'Output.mp4' 
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) 
-
-
-#Create a async function where you want to show/manipulate your received frames
-async def main():
-    # loop over Client's Asynchronous Frame Generator
-    async for frame in client.recv_generator():
-
-        
-        # do something with received frames here
-
-        # write a modified frame to writer
-        writer.write(gray) 
-
-        
-        # Show output window
-        cv2.imshow("Output Frame", frame)
-        key = cv2.waitKey(1) & 0xFF
-
-        #await before continuing
-        await asyncio.sleep(0.00001)
-
-
-if __name__ == '__main__':
-    #Set event loop to client's
-    asyncio.set_event_loop(client.loop)
-    try:
-        #run your main function task until it is complete
-        client.loop.run_until_complete(main())
-    except KeyboardInterrupt:
-        #wait for keyboard interrupt
-        pass
-        
-    # close all output window
-    cv2.destroyAllWindows()
-    # safely close client
-    client.close()
-    # safely close writer
-    writer.close()
-```
-
-&nbsp; 
-
-## 3. Use NetGear_Async with custom Server Source _(using OpenCV)_
+## 2. Use NetGear_Async with custom Server Source _(using OpenCV)_
 
 _NetGear_Async allows you to easily define your own custom Source at Server-end that you want to use to manipulate your frames before sending them onto the network._ **Let us implement a bare-minimum example with a custom source with NetGear_Async and OpenCV:**
 
@@ -443,6 +355,94 @@ if __name__ == '__main__':
     cv2.destroyAllWindows()
     # safely close client
     client.close()
+```
+
+&nbsp; 
+
+## 3. Use NetGear_Async with Other gears
+
+_NetGear_Async can be used with any other Gear directly without any compatibility issues. **Let's implement a bare-minimum example where we are sending stabilized frames from Server-end and saving them at Client's end with [WriteGear](https://github.com/abhiTronix/vidgear/wiki/WriteGear) as follows:**_
+
+### A. Server End:
+
+Open your favorite terminal and execute the following python code:
+
+**Tip::bulb:** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears.asyncio import NetGear_Async
+import asyncio
+
+#initialize Server with suitable source
+server = NetGear_Async(source='/home/foo/foo1.mp4').launch()
+
+if __name__ == '__main__':
+	#set event loop
+	asyncio.set_event_loop(server.loop)
+	try:
+		#run your main function task until it is complete
+		server.loop.run_until_complete(server.task)
+	except KeyboardInterrupt:
+		#wait for keyboard interrupt
+		pass
+	finally:
+		# finally close the server
+		server.close()
+```
+
+### B. Clients End:
+Then open another terminal on the same system and execute the following python code and see the output:
+
+**Tip::bulb:** _You can end client anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
+
+```python
+# import libraries
+from vidgear.gears.asyncio import NetGear_Async
+import cv2, asyncio
+
+#define and launch Client with `receive_mode = True`
+client = NetGear_Async(receive_mode = True).launch()
+#Define writer with output filename 'Output.mp4' 
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) 
+
+
+#Create a async function where you want to show/manipulate your received frames
+async def main():
+    # loop over Client's Asynchronous Frame Generator
+    async for frame in client.recv_generator():
+
+        
+        # do something with received frames here
+
+        # write a modified frame to writer
+        writer.write(gray) 
+
+        
+        # Show output window
+        cv2.imshow("Output Frame", frame)
+        key = cv2.waitKey(1) & 0xFF
+
+        #await before continuing
+        await asyncio.sleep(0.00001)
+
+
+if __name__ == '__main__':
+    #Set event loop to client's
+    asyncio.set_event_loop(client.loop)
+    try:
+        #run your main function task until it is complete
+        client.loop.run_until_complete(main())
+    except KeyboardInterrupt:
+        #wait for keyboard interrupt
+        pass
+        
+    # close all output window
+    cv2.destroyAllWindows()
+    # safely close client
+    client.close()
+    # safely close writer
+    writer.close()
 ```
 
 &nbsp; 
