@@ -84,7 +84,7 @@ from vidgear.gears.asyncio import NetGear_Async
   git clone https://github.com/abhiTronix/vidgear.git
   cd vidgear
   git checkout testing
-  sudo pip3 install .[asyncio]
+  sudo pip3 install .[asyncio] #install all necessary asyncio requirements
   cd
   ```
  
