@@ -28,7 +28,7 @@ Due to a recent logic [bug](https://github.com/abhiTronix/vidgear/issues/113) in
 PiGear :: ERROR :: an integer is required (got type NoneType)
 ```
 
-**Solution:** Luckily, This bug is already patched in [`testing`](https://github.com/abhiTronix/vidgear/tree/development#option-3-clone-the-repository) branch which can be cloned and thereby can install as follows::
+**Solution:** Luckily, This bug is already patched in [`testing`](https://github.com/abhiTronix/vidgear/tree/development#option-3-clone-the-repository) branch which can be cloned and thereby can install as follows:
 
 ```sh
 git clone https://github.com/abhiTronix/vidgear.git
