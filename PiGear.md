@@ -19,6 +19,29 @@ from vidgear.gears import PiGear
 ```
 &nbsp; 
 
+---
+
+### **Important Warning :warning:** 
+
+Due to a recent logic [bug](https://github.com/abhiTronix/vidgear/issues/113) in the `PiGear` color conversion, that makes PiGear try to perform said operation even though no colorspace was defined and results in following Error:
+```sh
+PiGear :: ERROR :: an integer is required (got type NoneType)
+```
+
+**Solution:** Luckily, This bug is already patched in [`testing`](https://github.com/abhiTronix/vidgear/tree/development#option-3-clone-the-repository) branch which can be cloned and thereby can install as follows::
+
+```sh
+git clone https://github.com/abhiTronix/vidgear.git
+cd vidgear
+git checkout testing
+sudo pip install .
+cd
+```
+
+---
+
+&nbsp; 
+
 ## Usage: :hammer: 
 PiGear API supports all tweak parameters and attributes available within [Picamera API](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary when it's being initiated. **The complete example is as follows:**
 
