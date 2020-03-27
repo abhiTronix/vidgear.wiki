@@ -23,7 +23,7 @@ from vidgear.gears import PiGear
 
 ### **Important Warning :warning:** 
 
-Due to a recent logic [bug](https://github.com/abhiTronix/vidgear/issues/113) in the `PiGear` color conversion, that makes PiGear try to perform said operation even though no colorspace was defined and thereby resulting in following [Error](https://github.com/abhiTronix/vidgear/issues/113#issue-577321725):
+Due to a recently discovered logic [bug](https://github.com/abhiTronix/vidgear/issues/113) in the `PiGear` color conversion, that makes PiGear try to perform said operation even though no colorspace was defined and thereby resulting in following [Error](https://github.com/abhiTronix/vidgear/issues/113#issue-577321725):
 ```sh
 PiGear :: ERROR :: an integer is required (got type NoneType)
 ```
