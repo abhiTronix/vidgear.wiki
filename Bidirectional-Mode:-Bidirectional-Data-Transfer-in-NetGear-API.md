@@ -180,7 +180,7 @@ client.close()
 
 &nbsp; 
 
-## 2. Advanced Bi-Directional Mode implementation with Custom Address Example:
+## 2. Advanced Bi-Directional Mode implementation with Custom IP Address:
 
 **Tip:bulb:: Remember you can send any type of data of any datatype for example, `dict, list, tuple,string, int etc` in this mode!**
 
