@@ -6,9 +6,11 @@
 
 _PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly and also supports multiple camera modules such as in case of Raspberry Pi 3/3+ compute modules.
 
-### Note: :warning:  
+### Important Information: :warning:  
 * ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
-* **_If you pulled Camera cable out accidentally when running PiGear API in your script, it will now exit safely with `SystemError` to save resources._**
+* **_Because of its exception error-handling, If you pulled Camera cable out accidentally when running PiGear API in your script, it will terminate safely with `SystemError` to save resources, without going into a possible Kernel panic._**
+
+&nbsp;
 
 &nbsp;
  
@@ -17,6 +19,8 @@ You can import PiGear as follows:
 ```python
 from vidgear.gears import PiGear
 ```
+&nbsp;
+
 &nbsp; 
 
 ---
@@ -43,22 +47,65 @@ cd
 &nbsp; 
 
 ## Usage: :hammer: 
-PiGear API supports all tweak parameters and attributes available within [Picamera API](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary when it's being initiated. **The complete example is as follows:**
+
+### 1. Bare-Minimum Example:
 
 ```python
 # import libraries
 from vidgear.gears import PiGear
 import cv2
 
-options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
+# open and start stream with default parameters
+stream = PiGear().start() 
 
-stream = PiGear(resolution=(320, 240), framerate=60, time_delay=1,  logging = True, **options).start() # define various attributes and start the stream
+# loop
+while True:
+	# read frames
+	frame = stream.read()
+	
+	# check if frame is None
+	if frame is None: break
+	
+
+	# do something with frame here
+
+
+	# Show output window
+	cv2.imshow("Output Frame", frame)
+
+	# check for 'q' key-press
+	key = cv2.waitKey(1) & 0xFF
+	if key == ord("q"):
+		break
+		
+# close output window
+cv2.destroyAllWindows()
+# safely close video stream.
+stream.stop()
+```
+
+&nbsp; 
+
+### 2. PiGear API with Variable Properties:
+
+PiGear API supports all tweak parameters and attributes available within [**Picamera API**](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary when it's being initiated. **The complete example is as follows:**
+
+```python
+# import libraries
+from vidgear.gears import PiGear
+import cv2
+
+# add various Picamera tweak attributes to dictionary
+options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
+
+# define various API parameters and start the stream
+stream = PiGear(resolution=(320, 240), framerate=60, time_delay=1,  logging = True, **options).start() 
 
 # infinite loop
 while True:
-	
-	frame = stream.read()
+
 	# read frames
+	frame = stream.read()
 
 	# check if frame is None
 	if frame is None:
@@ -82,7 +129,10 @@ cv2.destroyAllWindows()
 stream.stop()
 # safely close video stream.
 ```
+
 &nbsp; 
+
+&nbsp;
 
 ## Attributes and Parameters: :wrench: 
 1. **`camera_num`**(*integer*): selects the camera module index that will be used by API. **Its default value is `0` and :warning: shouldn't be altered until unless if you using [Raspberry Pi 3/3+ compute module](https://www.raspberrypi.org/products/compute-module-3/) in your project along with multiple camera modules.** Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
