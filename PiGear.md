@@ -88,7 +88,7 @@ stream.stop()
 
 ### 2. PiGear API with Variable Properties:
 
-PiGear API supports all tweak parameters and attributes available within [**Picamera API**](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through `**options` dictionary when it's being initiated. **The complete example is as follows:**
+PiGear API supports all tweak parameters and attributes available within [**Picamera API**](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through its [`**options`](#attributes-and-parameters-wrench) dictionary when it's being initiated. **The complete example is as follows:**
 
 ```python
 # import libraries
