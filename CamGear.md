@@ -4,17 +4,25 @@
 
 # CamGear API 
 
-_CamGear supports a diverse range of video streams which **can handle/control video stream almost any IP/USB Cameras,  multimedia video file format ([_upto 4k tested_](https://github.com/abhiTronix/vidgear/blob/62f32ad6663c871ec6aa4890ca1b55cd1286511a/vidgear/tests/benchmark_tests/test_benchmark_playback.py#L31-L71)), any network stream URL such as `http(s), rtp, rstp, rtmp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video/livestreams URLs](#2-camgear-api-with-live-youtube-pipelining-using-video-url).**_ To implement this, CamGear API provides a flexible, high-level multi-threaded wrapper around `OpenCV's` [VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) with access almost all of its available [parameters](Supported-CamGear-Input-Parameters) and also employs `pafy` API for seamless [YouTube streaming](#2-camgear-api-with-live-youtube-piplineing-using-video-url). Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
+_CamGear supports a diverse range of video streams which **can handle/control video stream almost any IP/USB Cameras,  multimedia video file format ([_upto 4k tested_](https://github.com/abhiTronix/vidgear/blob/62f32ad6663c871ec6aa4890ca1b55cd1286511a/vidgear/tests/benchmark_tests/test_benchmark_playback.py#L31-L71)), any network stream URL such as `http(s), rtp, rstp, rtmp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video/livestreams URLs](#2-camgear-api-with-live-youtube-pipelining-using-video-url).**_ 
+
+To implement these tasks, CamGear API provides a flexible, high-level multi-threaded wrapper around `OpenCV's` [VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) with access almost all of its available [parameters](Supported-CamGear-Input-Parameters) and also employs `pafy` API for seamless [YouTube streaming](#2-camgear-api-with-live-youtube-piplineing-using-video-url). 
+
+Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
+
 &nbsp; 
 
-#### Tips: :bulb:  
-* *It is advised to enable logging (i.e `logging = True`) on the first run, to easily identify run-time errors!*
-
-* *Use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.*
+#### Important Information: :bulb:  
+* *It is advised to enable logging (i.e `logging = True`) on the first run, to easily identify any runtime errors.*
 
 * ***:warning: CamGear API will throw `RuntimeError` if source provided is invalid!***
 
+* *You can use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.*
+
+
 &nbsp; 
+
+&nbsp;
 
 ## Importing:
 
@@ -24,6 +32,8 @@ from vidgear.gears import CamGear
 ```
 
 &nbsp; 
+
+&nbsp;
 
 ## Usage: :hammer: 
 
@@ -178,10 +188,11 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
 
 &nbsp; 
 
-## Parameters and Attributes: :wrench: 
-**1. `source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input can be one of the following:
+&nbsp;
 
-   ***:warning: `RuntimeError` will be thrown if the `source` value is invalid!***
+
+## Parameters and Attributes: :wrench: 
+**1. `source`**: take the source value. Its default value is `0`. This attribute can be used to directly input the path of the video. Valid Input can be one of the following: ***:warning: `RuntimeError` will be thrown if the `source` value is invalid!***
 
   * **Index (*integer*):** _Valid index of the connected video device. For e.g `0`, or `1`, or `2` etc. as follows:_
      ```python
@@ -234,7 +245,7 @@ CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation
 **5. `**options`** (_dict_) : provides the ability to tweak properties supported by [OpenCV's VideoCapture API properties](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) for any given input video stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear API using this `dict` as follows:
 
    ```python
-   options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
+     options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
    ```
 
    :bulb: **All supported parameters are listed [here](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).**
