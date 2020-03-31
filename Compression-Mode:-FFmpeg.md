@@ -257,6 +257,7 @@ ffmpeg  -hide_banner -encoders | grep vaapi
 
 &nbsp;
 
+#### Example Code:
 
 ```python
 # import libraries
