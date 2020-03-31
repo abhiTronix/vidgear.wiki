@@ -10,12 +10,16 @@ _**Warning: :warning: DO NOT feed frames to WriteGear with different dimensions 
 
 &nbsp; 
 
+&nbsp; 
+
 ## FFmpeg Installation:
 * *WriteGear must requires FFmpeg installation for Compression capabilities.* ***Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation.***
 
-* **Warning: :warning:** In case WriteGear fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).
+* ***Warning: :warning: In case WriteGear fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it can automatically fallbacks to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).***
 
 &nbsp; 
+
+&nbsp;
 
 ## Output Parameters(Compression-Mode Only):
 WriteGear allows us to exploit almost all available parameters(_`framerate, bitrate, codecs, format, and size, etc.`_) supported by FFmpeg, effortlessly and flexibly. To provide this functionality, `WriteGear` contains `**output_param` dictionary parameter, in which the desired FFmpeg Parameters can be passed as follows:
@@ -56,6 +60,8 @@ WriteGear allows us to exploit almost all available parameters(_`framerate, bitr
             ```python
             output_params = {"-output_dimensions": (1280,720)} #to produce a 1280x720 resolution/scale output video
             ```
+
+&nbsp;
 
 &nbsp;
 
@@ -219,13 +225,23 @@ writer.close()
 
 &nbsp; 
 
+&nbsp;
+
 ## Advanced Usage(Compression-Mode Only): :hammer_and_wrench: 
 
 ### 1. Use hardware encoders with WriteGear API(Compression Mode):
 
-By default, WriteGear API uses `libx264` or `libx265` encoders when no `-vcodec` parameter is passed in [output_param](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-usage) dict. But you can change encoder to your suitable type by using its `-vcodec` parameter. Also, you can specify the additional properties/features of your device/hardware GPU easily. 
+By default, WriteGear API uses **`libx264` encoder** when no **`-vcodec`** parameter value is passed in [**output_param**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-usage) dict. But you can change encoder to your suitable type by using this parameter. In addition to this, you can also specify the additional properties/features of your device/hardware GPU easily as **follows:** 
 
-_In this example, we will use `h264_vaapi` hardware encoder and optionally specify our device hardware (i.e. `'-vaapi_device':'/dev/dri/renderD128'`) and other features such as `'-vf':'format=nv12,hwupload'` in output_param dict. **:warning: But first, remember to check if your FFmpeg is compiled with VAAPI encoders support, with command as follows and check output as follows:**_
+
+_In this example, we will use `h264_vaapi` hardware encoder and optionally specify our device hardware (i.e. `'-vaapi_device':'/dev/dri/renderD128'`) and other features such as `'-vf':'format=nv12,hwupload'` in output_param dict._ 
+
+
+&nbsp;
+
+---
+
+**:warning: But first, remember to check if your FFmpeg is compiled with VAAPI encoders support by executing following command in your terminal:**
 
 ```sh
 ffmpeg  -hide_banner -encoders | grep vaapi 
@@ -237,7 +253,10 @@ ffmpeg  -hide_banner -encoders | grep vaapi
  V..... vp8_vaapi            VP8 (VAAPI) (codec vp8)
 ```
 
-**Then use this example code:**
+---
+
+&nbsp;
+
 
 ```python
 # import libraries
@@ -289,6 +308,7 @@ stream.stop()
 writer.close()
 # safely close writer
 ```
+
 &nbsp; 
 
 
