@@ -181,9 +181,9 @@ stream.stop()
 &nbsp; 
 
 ### 4. Camgear API with Colorspace Manipulation for Video Source:
-CamGear API supports [On-the-fly Video Source ColorSpace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation-for-video-source). 
+CamGear API also supports [on-the-fly Video Source ColorSpace conversion/manipulation](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation-for-video-source). 
 
-- **[See here for its details and complete example](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#basic-usage-hammer)**
+- **[See this Wiki-page for its complete example](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation)**
 
 
 &nbsp; 
