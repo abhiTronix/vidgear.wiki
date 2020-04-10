@@ -11,7 +11,7 @@ NetGear as of now **seamlessly supports three ZeroMQ messaging patterns:**
 * [**`zmq.REQ/zmq.REP`**](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html) _(ZMQ Request/Reply Pattern)_
 * [**`zmq.PUB/zmq.SUB`**](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html) _(ZMQ Publish/Subscribe Pattern)_
 
-whereas the **supported protocol are:** _**`tcp, upd, pgm, inproc, ipc`**_.
+whereas the **supported protocol are:** _**`tcp` and `ipc`**_.
 
 &nbsp; 
 
