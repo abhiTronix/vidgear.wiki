@@ -72,6 +72,9 @@ from vidgear.gears import WriteGear
 ### 2. WriteGear API(Non-Compression Mode: OpenCV):
 [**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#non-compression-mode-built-upon-opencv-videowriter-class)
 
+### Bonus: Custom FFmpeg Commands in WriteGear API
+[**See here for details and complete example**](https://github.com/abhiTronix/vidgear/wiki/Custom-FFmpeg-Commands-in-WriteGear-API#custom-ffmpeg-commands-in-writegear-api)
+
 &nbsp; 
 
 &nbsp; 
