@@ -91,43 +91,46 @@ stream.stop()
 PiGear API supports all tweak parameters and attributes available within [**Picamera API**](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) which can be applied to the given camera stream through its [`**options`](#attributes-and-parameters-wrench) dictionary when it's being initiated. **The complete example is as follows:**
 
 ```python
-# import libraries
-from vidgear.gears import PiGear
+# import required libraries
+from vidgear.gears import ScreenGear
 import cv2
 
-# add various Picamera tweak attributes to dictionary
+# add various Picamera tweak parameters to dictionary
 options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
 
-# define various API parameters and start the stream
-stream = PiGear(resolution=(320, 240), framerate=60, time_delay=1,  logging = True, **options).start() 
+# open video stream with defined parameters
+stream = PiGear(resolution=(640, 480), framerate=60, logging = True, **options).start() 
 
-# infinite loop
+# open video stream with default parameters
+stream = ScreenGear().start()
+
+# loop over
 while True:
 
-	# read frames
-	frame = stream.read()
+    # read frames from stream
+    frame = stream.read()
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
-	
-	cv2.imshow("Output Frame", frame)
-	# Show output window
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
 
-cv2.destroyAllWindows()
+    # {do something with the frame here}
+
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
+# safely close video stream
 stream.stop()
-# safely close video stream.
 ```
 
 &nbsp; 
