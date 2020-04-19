@@ -101,9 +101,6 @@ options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compens
 # open video stream with defined parameters
 stream = PiGear(resolution=(640, 480), framerate=60, logging = True, **options).start() 
 
-# open video stream with default parameters
-stream = ScreenGear().start()
-
 # loop over
 while True:
 
