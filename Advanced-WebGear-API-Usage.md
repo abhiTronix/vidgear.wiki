@@ -71,7 +71,7 @@ _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgea
 #### Let's implement these performance tweaks we discussed above in our bare-minimum example:
 
 ```python
-#import libs
+# import required libraries
 import uvicorn
 from vidgear.gears.asyncio import WebGear
 
