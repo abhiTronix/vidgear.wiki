@@ -81,49 +81,58 @@ stream.stop()
 **Code to generate above VideoGear API Stabilized Video** : (_See more details and usage examples [here](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization)_)
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import VideoGear
 import numpy as np
 import cv2
 
-stream_stab = VideoGear(source='test.mp4', stabilize = True).start() # To open any valid video stream with `stabilize` flag set to True.
-stream_org = VideoGear(source='test.mp4').start() # open same stream without stabilization for comparison
+# open any valid video stream with stabilization enabled(`stabilize = True`)
+stream_stab = VideoGear(source="test.mp4", stabilize=True).start()
 
-# infinite loop
+# open same stream without stabilization for comparison
+stream_org = VideoGear(source="test.mp4").start()
+
+# loop over
 while True:
-  
-  frame_stab = stream_stab.read()
-  # read stabilized frames
 
-  # check if frame is None
-  if frame_stab is None:
-    #if True break the infinite loop
-    break
-  
-  #read original frame
-  frame_org = stream_org.read()
+    # read stabilized frames
+    frame_stab = stream_stab.read()
 
-  #concatenate both frames
-  output_frame = np.concatenate((frame_org, frame_stab), axis=1)
+    # check for stablizied frame if Nonetype
+    if frame_stab is None:
+        break
 
-  #put text
-  cv2.putText(output_frame, "Before", (10, output_frame.shape[0] - 10),cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255,0), 2)
-  cv2.putText(output_frame, "After", (output_frame.shape[1]//2+10, frame.shape[0] - 10),cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255,0), 2)
-  
-  cv2.imshow("Stabilized Frame", output_frame)
-  # Show output window
+    # read unstablized frame
+    frame_org = stream_org.read()
 
-  key = cv2.waitKey(1) & 0xFF
-  # check for 'q' key-press
-  if key == ord("q"):
-    #if 'q' key-pressed break out
-    break
+    # concatenate both frames
+    output_frame = np.concatenate((frame_org, frame_stab), axis=1)
 
-cv2.destroyAllWindows()
+    # put text over concatenated frame
+    cv2.putText(
+        output_frame, "Before", (10, output_frame.shape[0] - 10), cv2.FONT_HERSHEY_SIMPLEX,
+        0.6, (0, 255, 0), 2,
+    )
+    cv2.putText(
+        output_frame, "After", (output_frame.shape[1] // 2 + 10, output_frame.shape[0] - 10),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.6, (0, 255, 0), 2,
+    )
+
+    # Show output window
+    cv2.imshow("Stabilized Frame", output_frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
+
+# safely close both video streams
 stream_org.stop()
-stream_stab.stop()
-# safely close video streams.
+stream_stab.stop().
 ```
 
 &nbsp; 
