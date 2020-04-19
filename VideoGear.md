@@ -98,11 +98,11 @@ while True:
     # read stabilized frames
     frame_stab = stream_stab.read()
 
-    # check for stablizied frame if Nonetype
+    # check for stabilized frame if Nonetype
     if frame_stab is None:
         break
 
-    # read unstablized frame
+    # read un-stabilized frame
     frame_org = stream_org.read()
 
     # concatenate both frames
@@ -132,7 +132,7 @@ cv2.destroyAllWindows()
 
 # safely close both video streams
 stream_org.stop()
-stream_stab.stop().
+stream_stab.stop()
 ```
 
 &nbsp; 
