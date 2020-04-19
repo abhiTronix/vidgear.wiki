@@ -92,13 +92,13 @@ PiGear API supports all tweak parameters and attributes available within [**Pica
 
 ```python
 # import required libraries
-from vidgear.gears import ScreenGear
+from vidgear.gears import PiGear
 import cv2
 
 # add various Picamera tweak parameters to dictionary
 options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
 
-# open video stream with defined parameters
+# open pi video stream with defined parameters
 stream = PiGear(resolution=(640, 480), framerate=60, logging = True, **options).start() 
 
 # loop over
