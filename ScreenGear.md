@@ -47,6 +47,10 @@ while True:
     if frame is None:
         break
 
+
+    # {do something with the frame here}
+
+
     # Show output window
     cv2.imshow("Output Frame", frame)
 
