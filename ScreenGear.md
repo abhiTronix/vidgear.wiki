@@ -30,37 +30,36 @@ from vidgear.gears import ScreenGear
 Code to generate the above result:
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import ScreenGear
 import cv2
 
+# open video stream with default parameters
 stream = ScreenGear().start()
 
-# infinite loop
+# loop over
 while True:
-  
-  frame = stream.read()
-  # read frames
 
-  # check if frame is None
-  if frame is None:
-    #if True break the infinite loop
-    break
-  
-  cv2.imshow("Output Frame", frame)
-  # Show output window
+    # read frames from stream
+    frame = stream.read()
 
-  key = cv2.waitKey(1) & 0xFF
-  # check for 'q' key-press
-  if key == ord("q"):
-    #if 'q' key-pressed break out
-    break
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-cv2.destroyAllWindows()
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
+# safely close video stream
 stream.stop()
-# safely close video stream.
 ```
 &nbsp; 
 
