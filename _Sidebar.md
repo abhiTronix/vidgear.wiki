@@ -15,13 +15,13 @@
 ### Auxiliary Classes
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
-## Help
+### Help
 * [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
 * [**Contribution Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#contributing-guidlines)
 * [**Gitter channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 * [**Reporting an Issue**](reporting-issue)
 
-##⚠️ Advanced Topics 
+### ⚠️ Advanced Topics 
 
 **Stabilization:**
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
