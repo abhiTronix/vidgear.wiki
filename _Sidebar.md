@@ -1,5 +1,7 @@
 ## [VidGear Docs](https://github.com/abhiTronix/vidgear/wiki#vidgear)
+
 ### [Gears:](https://github.com/abhiTronix/vidgear/wiki#gears-what-are-these)
+
 * [**CamGear**](https://github.com/abhiTronix/vidgear/wiki/CamGear) 
 * [**PiGear**](https://github.com/abhiTronix/vidgear/wiki/PiGear)
 * [**VideoGear**](https://github.com/abhiTronix/vidgear/wiki/VideoGear)
@@ -12,7 +14,7 @@
   * [**WebGear**](https://github.com/abhiTronix/vidgear/wiki/WebGear)
   * [**NetGear_Async**](https://github.com/abhiTronix/vidgear/wiki/NetGear_Async)
 
-### Auxiliary Classes
+### Auxiliary Classes:
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
 ### Help
