@@ -49,3 +49,5 @@
 **Bonus:**
 * [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
+
+&nbsp;
