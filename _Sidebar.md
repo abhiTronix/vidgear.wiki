@@ -25,28 +25,28 @@
 
 ### ⚠️ Advanced Topics 
 
-**Stabilization:**
+**Stabilization Topics:**
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
 
-**WebGear:**
+**WebGear Topics:**
 
 * [**Advanced WebGear API Usage**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
-**NetGear:**
+**NetGear Topics:**
 * [**Multi-Server Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
 * [**Secure Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Secure-Mode:-Authentication-&-Data-Encryption-in-NetGear-API)
 * [**Bidirectional Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Bidirectional-Mode:-Bidirectional-Data-Transfer-in-NetGear-API)
 * [**Compression in NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Compression-in-NetGear-API#frame-encodingdecoding-compression-capabilities-for-netgear-api)
 
-**WriteGear:**
+**WriteGear Topics:**
 * [**Custom Commands in WriteGear API**](https://github.com/abhiTronix/vidgear/wiki/Custom-FFmpeg-Commands-in-WriteGear-API#custom-ffmpeg-commands-in-writegear-api)
 * [**Working with Audio in WriteGear API**](https://github.com/abhiTronix/vidgear/wiki/Working-with-Audio)
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
 
-**CamGear:**
+**CamGear Topics:**
 * [**Supported CamGear API Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
 
-**Bonus:**
+**Bonus Topics:**
 * [**Threaded Queue Mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode)
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
 
