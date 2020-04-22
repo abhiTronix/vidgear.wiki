@@ -257,7 +257,7 @@ stream.stop()
      
      > _CamGear API also supports GStreamer Pipeline._
 
-     **:warning: Important:** It needs your OpenCV to be built with GStreamer support. You can easily check it by running `print(cv2.getBuildInformation())` python command and checking if output contains something similar as follows:
+     **:warning: Important:** It needs your OpenCV to be built with GStreamer support. You can easily check it by running `print(cv2.getBuildInformation())` python command and see if output contains something similar as follows:
 
        ```sh
        Video I/O:
