@@ -24,7 +24,7 @@ WriteGear is undoubtedly the most powerful Video Processing Gear of them all. It
 ### Warning: :warning: 
 * **DO NOT feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.**
 
-* **In case WriteGear API fails to detect valid FFmpeg executables** on your system(_even if Compression Mode is enabled_), **it will automatically fallbacks to Non-Compression Mode.** *Follow this [WIKI Page](FFmpeg-Installation) for FFmpeg installation.*
+* **In case WriteGear API fails to detect valid FFmpeg executables** on your system(_even if Compression Mode is enabled_), **it will automatically fallback to Non-Compression Mode.** *Follow this [WIKI Page](FFmpeg-Installation) for FFmpeg installation.*
 
 ----
 
