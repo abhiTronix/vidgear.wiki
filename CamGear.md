@@ -228,7 +228,7 @@ stream.stop()
 
 ## Parameters and Attributes: :wrench: 
 
-1. **`source`**: defines the source for the stream and its default value is `0`. Its valid input can be one of the following: 
+* **`source`**: defines the source for the stream and its default value is `0`. Its valid input can be one of the following: 
 
   * **Index (*integer*):** _Valid index of the connected video device, for e.g `0`, or `1`, or `2` etc. as follows:_
 
@@ -276,18 +276,18 @@ stream.stop()
        ```
 
 
-2. **`y_tube`** (_boolean_) : controls the YouTube Mode. If this parameter is enabled(i.e. `y_tube=True`), CamGear will interpret the given `source` input as YouTube URL address. Its default value is `False`.
+* **`y_tube`** (_boolean_) : controls the YouTube Mode. If this parameter is enabled(i.e. `y_tube=True`), CamGear will interpret the given `source` input as YouTube URL address. Its default value is `False`.
 
 
-3. **`colorspace`** (_string_) : set the colorspace of the source stream. Its default value is `None`. **Check out its detailed Usage [here ➶](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**.
+* **`colorspace`** (_string_) : set the colorspace of the source stream. Its default value is `None`. **Check out its detailed Usage [here ➶](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**.
 
 
-4. **`backend`** (_int_) : set the [backend of the OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d) (*only if specified*). Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. Its default value is `0` 
+* **`backend`** (_int_) : set the [backend of the OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d) (*only if specified*). Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. Its default value is `0` 
 
    :bulb: **All supported backends are listed [here ➶](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d).**
 
 
-5. **`**options`** (_dict_) : provides the ability to tweak parameters to given input source stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear API using this parameter, as follows:
+* **`**options`** (_dict_) : provides the ability to tweak parameters to given input source stream directly. All the [supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to CamGear API using this parameter, as follows:
 
    ```python
      options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} 
@@ -296,9 +296,9 @@ stream.stop()
    :bulb: **All supported parameters are listed [here ➶](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).**
 
 
-6. **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
+* **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
 
 
-7. **`time_delay`** (_integer_) : set the time delay _(in seconds)_ before start reading the frames. This delay is essentially required if the source required warm-up delay before starting up. Its default value is `0`.
+* **`time_delay`** (_integer_) : set the time delay _(in seconds)_ before start reading the frames. This delay is essentially required if the source required warm-up delay before starting up. Its default value is `0`.
 
 &nbsp; 
