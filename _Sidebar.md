@@ -17,10 +17,10 @@
 ### Auxiliary Classes:
 * [**Stabilizer Class**](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class)
 
-### Help
-* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+### Help <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
 * [**Contribution Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#contributing-guidlines)
-* [**Gitter channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* [**Gitter channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) 
 * [**Reporting an Issue**](reporting-issue)
 
 ### ⚠️ Advanced Topics 
