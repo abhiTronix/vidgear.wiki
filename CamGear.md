@@ -279,7 +279,7 @@ stream.stop()
 2. **`y_tube`** (_boolean_) : controls the YouTube Mode. If this parameter is enabled(i.e. `y_tube=True`), CamGear will interpret the given `source` input as YouTube URL address. Its default value is `False`.
 
 
-3. **`colorspace`** (_string_) : set the colorspace of the source stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**.
+3. **`colorspace`** (_string_) : set the colorspace of the source stream. Its default value is `None`. **Check out its detailed Usage [here ➶](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**.
 
 
 4. **`backend`** (_int_) : set the [backend of the OpenCV's VideoCapture class](https://docs.opencv.org/3.4/d4/d15/group__videoio__flags__base.html#ga023786be1ee68a9105bf2e48c700294d) (*only if specified*). Its value can be for e.g. `backend = cv2.CAP_DSHOW` in case of Direct Show input. Its default value is `0` 
