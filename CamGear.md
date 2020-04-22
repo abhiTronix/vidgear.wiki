@@ -4,7 +4,7 @@
 
 # CamGear API 
 
-_CamGear supports a diverse range of video streams which **can handle/control video stream almost any IP/USB Cameras,  multimedia video file format ([_upto 4k tested_](https://github.com/abhiTronix/vidgear/blob/62f32ad6663c871ec6aa4890ca1b55cd1286511a/vidgear/tests/benchmark_tests/test_benchmark_playback.py#L31-L71)), any network stream URL such as `http(s), rtp, rstp, rtmp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video/livestreams URLs](#2-camgear-api-with-live-youtube-pipelining-using-video-url).**_ 
+> _CamGear supports a diverse range of video streams which **can handle/control video stream almost any IP/USB Cameras,  multimedia video file format ([_upto 4k tested_](https://github.com/abhiTronix/vidgear/blob/62f32ad6663c871ec6aa4890ca1b55cd1286511a/vidgear/tests/benchmark_tests/test_benchmark_playback.py#L31-L71)), any network stream URL such as `http(s), rtp, rstp, rtmp, mms, etc.` In addition to this, it also supports live [Gstreamer's RAW pipelines](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/using.html) and [YouTube video/livestreams URLs](#2-camgear-api-with-live-youtube-pipelining-using-video-url).**_ 
 
 To implement these tasks, CamGear API provides a flexible, high-level multi-threaded wrapper around **`OpenCV's` [VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80)** with access almost all of its available [**parameters**](Supported-CamGear-Input-Parameters) and also internally employs `pafy` with `youtube-dl` backend for seamless [**YouTube streaming**](#2-camgear-api-with-live-youtube-piplineing-using-video-url). 
 
@@ -12,10 +12,11 @@ Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Qu
 
 &nbsp; 
 
-#### Important Information: :bulb:  
-* *It is advised to enable logging (i.e `logging = True`) on the first run, to easily identify any runtime errors.*
+### Important Information: :bulb:  
 
 * ***:warning: CamGear API will throw `RuntimeError` if source provided is invalid!***
+
+* *It is advised to enable logging (i.e `logging = True`) on the first run, to easily identify any runtime errors.*
 
 * *You can use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.*
 
@@ -40,36 +41,40 @@ from vidgear.gears import CamGear
 ### 1. Bare-Minimum Example:
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import CamGear
 import cv2
+
 
 # open any valid video stream(for e.g `myvideo.avi` file)
 stream = CamGear(source='myvideo.avi').start() 
 
-# loop
+# loop over
 while True:
-	# read frames
-	frame = stream.read()
-	
-	# check if frame is None
-	if frame is None: break
-	
 
-	# do something with frame here
+    # read frames from stream
+    frame = stream.read()
+
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
 
-	# Show output window
-	cv2.imshow("Output Frame", frame)
+    # {do something with the frame here}
 
-	# check for 'q' key-press
-	key = cv2.waitKey(1) & 0xFF
-	if key == ord("q"):
-		break
-		
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
 cv2.destroyAllWindows()
-# safely close video stream.
+
+# safely close video stream
 stream.stop()
 ```
 
@@ -90,39 +95,40 @@ sudo pip3 install -U opencv-python       #or install opencv-contrib-python simil
 ---
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import CamGear
 import cv2
 
-stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube=True, logging=True).start() # Any YouTube Video URL as input
+# Add YouTube Video URL as input source of your choice
+stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube=True, logging=True).start() 
 
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
-	
-	cv2.imshow("Output Frame", frame)
-	# Show output window
+    # read frames from stream
+    frame = stream.read()
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-cv2.destroyAllWindows()
+
+    # {do something with the frame here}
+
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
+# safely close video stream
 stream.stop()
-# safely close video stream.
 ```
 
 &nbsp; 
@@ -141,41 +147,42 @@ CamGear API supports various tweak [**parameters and attributes**](https://githu
 **Tip :bulb: All the supported parameters can be found in [this Wiki](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).**
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import CamGear
 import cv2
 
 options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60} # define tweak parameters foryour stream.
 
-stream = CamGear(source=0, logging = True, **options).start() # To open video stream on first index(i.e. 0) device
+# To open live video stream on webcam at first index(i.e. 0) device
+stream = CamGear(source=0, **options).start() 
 
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
-	
-	cv2.imshow("Output Frame", frame)
-	# Show output window
+    # read frames from stream
+    frame = stream.read()
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-cv2.destroyAllWindows()
+
+    # {do something with the frame here}
+
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
+# safely close video stream
 stream.stop()
-# safely close video stream.
 ```
 
 &nbsp; 
