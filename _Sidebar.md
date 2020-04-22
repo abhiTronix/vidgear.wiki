@@ -21,7 +21,7 @@
 * [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
 * [**Contribution Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#contributing-guidlines)
 * [**Gitter channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) 
-* [**Reporting an Issue**](reporting-issue)
+* [**Reporting an Issue**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#reporting-an-issue)
 
 ### ⚠️ Advanced Topics 
 
