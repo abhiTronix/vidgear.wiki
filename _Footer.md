@@ -14,8 +14,11 @@
 
 ***If you think VidGear library is helpful and would like to help in return - then you can be a :star2:[stargazer](https://github.com/abhiTronix/vidgear/stargazers):star2:. By starring this project, you're making it easier for others to find & trust this library. Thank you.***
 
-### Donate to Project development :heart_decoration:
+## Donate :heart:
 
-***If you would like to help the continued efforts of this project, any size donations are welcomed and highly appreciated:***
+***Love using VidGear? Consider supporting the project to fund new features and improvements***
 
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?logo=paypal&style=for-the-badge)](https://paypal.me/AbhiTronix)&nbsp;
+[![ko-fi][kofi-badge]][kofi]
+
+[kofi-badge]:https://www.ko-fi.com/img/githubbutton_sm.svg
+[kofi]: https://ko-fi.com/W7W8WTYO
