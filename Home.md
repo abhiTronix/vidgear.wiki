@@ -5,18 +5,25 @@
 
 
 ## What is VidGear?
-VidGear is a powerful python Video Processing library built with multi-threaded **Gears**(_a.k.a APIs_) each with a unique set of trailblazing features. These APIs provides a easy-to-use, highly extensible, and multi-threaded wrapper around many underlying state-of-the-art libraries such as *[OpenCV ➶](https://github.com/opencv/opencv), [FFmpeg ➶](https://ffmpeg.org/), [starlette ➶](https://www.starlette.io/), [picamera ➶](https://github.com/waveform80/picamera), [pafy ➶](https://github.com/mps-youtube/pafy), [pyzmq ➶](https://github.com/zeromq/pyzmq) and [python-mss ➶](https://github.com/BoboTiG/python-mss)*. **TL;DR**, *VidGear is an ultrafast, compact, flexible and easy-to-adapt complete Video Processing Python Library.*
+
+> **TL;DR**, *VidGear is an ultrafast, compact, flexible and easy-to-adapt complete Video Processing Python Library.*
+
+VidGear is a powerful python Video Processing library built with multiple APIs *(a.k.a [**Gears**](#gears))* each with a unique set of trailblazing features. These APIs provides an easy-to-use, highly extensible, multi-threaded & asyncio wrapper around many underlying state-of-the-art libraries such as  *[OpenCV ➶](https://github.com/opencv/opencv), [FFmpeg ➶](https://ffmpeg.org/), [starlette ➶](https://www.starlette.io/), [picamera ➶](https://github.com/waveform80/picamera), [pafy ➶](https://github.com/mps-youtube/pafy), [pyzmq ➶](https://github.com/zeromq/pyzmq) and [python-mss ➶](https://github.com/BoboTiG/python-mss)*
+
 
 &nbsp;
 
 ## Why is VidGear a thing?
 
-The original motivation and thinking behind creating this project was to build an ultrafast extensible and bugfree python Video Processing library with experimental features like real-time Video-Stabilization, lossless Video-Encoding, and Multi-Threading, etc. But also keeping it simple at the same time, thereby it must let programmers and software developers to easily integrate and perform complex Video Processing tasks in their existing or new applications, without going through various underlying python library's documentation independently and by using just a few lines of code. [continue ...](Project-Motivation#why-is-vidgear-a-thing)
+The original motivation and thinking behind creating this project was to build an ultrafast extensible and bug-free python Video Processing library with experimental features like real-time Video-Stabilization, lossless Video-Encoding, and Multi-Threading, etc. But also keeping it simple at the same time, thereby it must let programmers and software developers to easily integrate and perform complex Video Processing tasks in their existing or new applications, without going through various underlying python library's documentation independently and by using just a few lines of code. [continue ...](Project-Motivation#why-is-vidgear-a-thing)
 
 &nbsp;
 
 ## Gears, What are these?
-VidGear is built with [ultrafast ➶](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting#2-vidgear-is-ultrafast-but-how) multi-threaded **Gears** each with some unique function/mechanism. Each **Gear** is designed exclusively to handle/control different device/application specific video streams, network streams, and media encoders. These Gear APIs provides an easy-to-use, highly extensible, and multi-threaded + asyncio wrapper around many underlying various python libraries to exploit their features and functions directly while providing robust error-handling. 
+
+> **VidGear is built with multiple APIs *(a.k.a Gears)*, each with some unique function/mechanism.**
+
+Each of these APIs is exclusively designed to handle/control different device-specific video streams, network streams, and media encoders. These APIs provide an easy-to-use, highly extensible, multi-threaded and asyncio wrapper around state-of-the-art libraries under the hood to exploit their internal parameters and methods flexibly while providing robust error-handling and unparalleled performance.
 
 **These Gears can be classified as follows:**
 
@@ -43,9 +50,10 @@ VidGear is built with [ultrafast ➶](https://github.com/abhiTronix/vidgear/wiki
 &nbsp;
 
 ## Need Help?
-* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting)
+
+* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting) _(Recommended)_ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 * [**Contribution Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#contributing-guidlines)
 * [**Gitter Community channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-* [**Reporting Issue**](reporting-issue)
+* [**Reporting an Issue**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#reporting-an-issue)
 
 &nbsp;
