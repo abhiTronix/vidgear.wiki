@@ -119,6 +119,7 @@ sudo pip3 install -U opencv-python       #or install opencv-contrib-python simil
 from vidgear.gears import CamGear
 import cv2
 
+
 # Add YouTube Video URL as input source of your choice
 stream = CamGear(source='https://youtu.be/dQw4w9WgXcQ', y_tube=True, logging=True).start() 
 
@@ -176,6 +177,7 @@ These source tweak parameters can be applied to stream when it's being initiated
 # import required libraries
 from vidgear.gears import CamGear
 import cv2
+
 
 # define suitable tweak parameters for your stream.
 options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60}
