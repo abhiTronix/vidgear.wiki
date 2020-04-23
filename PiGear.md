@@ -197,3 +197,6 @@ supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_came
       ```python
       options = {"HWFAILURE_TIMEOUT": 2.5} # sets timeout to 2.5 seconds
       ```
+
+&nbsp; 
+
