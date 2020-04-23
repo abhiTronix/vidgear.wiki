@@ -37,21 +37,11 @@ In addition to this, WriteGear also provides flexible access to [**OpenCV's Vide
 
 ----
 
-&nbsp; 
-
-&nbsp; 
-
-
-## Importing:
-
-You can import WriteGear as follows:
-```python
-from vidgear.gears import WriteGear
-```
 
 &nbsp; 
 
 &nbsp; 
+
 
 ### Table of Contents:
 
@@ -65,6 +55,18 @@ from vidgear.gears import WriteGear
 &nbsp; 
 
 &nbsp;
+
+
+## Importing:
+
+You can import WriteGear as follows:
+```python
+from vidgear.gears import WriteGear
+```
+
+&nbsp; 
+
+&nbsp; 
 
 ## Usage: :hammer: 
 
