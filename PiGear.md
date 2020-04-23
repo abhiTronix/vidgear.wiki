@@ -174,8 +174,6 @@ stream.stop()
 
 * **`time_delay`** (_integer_) : set the time delay _(in seconds)_ before start reading the frames. This delay is essentially required if the source required warm-up delay before starting up. Its default value is `0`.
 
-supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API in the
-
 * **`**options`** (*dict*) : provides the ability to tweak any properties `like brightness, saturation, senor_mode, resolution, etc.` of input RasPi camera module source stream easily. Any [PiCamera supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to PiGear API for tweaking those properties, as follows:
 
     ```python
@@ -183,8 +181,6 @@ supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_came
     ```
 
     :bulb: **All supported parameters are listed in [PiCamera Docs](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)!**
-
-    
 
     #### User-specific attributes:
 
