@@ -3,82 +3,107 @@
 </h1>
 
 # VideoGear API
-_VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class. Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs separated by a special [**`enablePiCamera`**](#1-basic-usage) flag._ Thereby, this API holds the exclusive power for any incoming VideoStream from any source, whether it is real-time or not, to stabilize it directly with minimum latency and memory requirements.
+
+> VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class.
+
+Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs separated by a special [**`enablePiCamera`**](#1-basic-usage) flag. Thereby, this API holds the exclusive power for any incoming VideoStream from any source, whether it is real-time or not, to stabilize it directly with minimum latency and memory requirements.
+
+&nbsp;
 
 ### Tip: :bulb:  
 
-* *It is advised to turn logging parameter ON (i.e `logging =True`) on the first run, to easily identify runtime errors!*
+* *It is advised to turn logging parameter ON (i.e `logging = True`) on the first run, to easily identify runtime errors!*
+
 
 &nbsp; 
+
+&nbsp;
+
+### Table of Contents:
+
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [VidGear: Basic Usage](#1-basic-usage)
+  * [VidGear: Using Real-Time Video Stabilizer](#2-using-real-time-video-stabilizer)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
+
+&nbsp;
 
 ## Importing:
 
 You can import VideoGear as follows:
+
 ```python
 from vidgear.gears import VideoGear
 ```
+
+&nbsp; 
 
 &nbsp; 
 
 ## Usage: :hammer: 
 
 ### 1. Basic Usage:
-VideoGear contains special [**`enablePiCamera`**](#attributes-and-parameters-wrench) flag that provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs and thereby only one of them can be accessed at a given instance. _**Also, the additional attributes and parameters of VideoGear are based on one of the API currently being accessed**_. Those parameters for PiGear API is discussed [here](PiGear#parameters-and-attributes-wrench) and CamGear API [here](CamGear#parameters-and-attributes-wrench) can be substituted directly as shown below:
 
-_In this example code we are accessing the Raspberry Pi camera module stream through VideoGear API directly by using `enablePiCamera` flag._ 
+> VideoGear contains special [**`enablePiCamera`**](#attributes-and-parameters-wrench) flag that provide internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs and thereby only one of them can be accessed at a given instance.
+
+The additional parameters of VideoGear are based on one of the API _([PiGear API](PiGear#parameters-and-attributes-wrench) and [CamGear API](CamGear#parameters-and-attributes-wrench))_ whichever currently being accessed, thereby can be substituted directly as follows:
+
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import VideoGear
 import cv2
 
-options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
+# add various Picamera tweak parameters to dictionary
+options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
 
-stream = VideoGear(enablePiCamera = True, resolution=(320, 240), framerate=60, logging = True, **options).start() # define various attributes and start the stream
+# open pi video stream with defined parameters
+stream = VideoGear(resolution=(640, 480), framerate=60, logging = True, **options).start() 
 
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
-	
-	cv2.imshow("Output Frame", frame)
-	# Show output window
+    # read frames from stream
+    frame = stream.read()
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-cv2.destroyAllWindows()
+
+    # {do something with the frame here}
+
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
+# safely close video stream
 stream.stop()
-# safely close video stream.
 ```
 &nbsp; 
 
-### 2. Using Real-Time Video Stabilizer: <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+### 2. Using Real-Time Video Stabilizer:
 
-**Below is a snapshot of a VideoGear Stabilizer in action:**
+> VideoGear API provides a special internal wrapper around VidGear's exclusive [**Video Stabilizer**](Stabilizer-Class) class.
+
+**Below is a snapshot of a VideoGear Stabilizer in action:** (_See more details [here](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization)_)
 
 <p align="center">
   <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/stabilizer.gif" alt="VideoGear Stabilizer in action!" />
   <br>
   <sub><i>Original Video Courtesy <a href="http://liushuaicheng.org/SIGGRAPH2013/database.html" title="opensourced video samples database">@SIGGRAPH2013</a></i></sub>
 </p>
-
-
-
-**Code to generate above VideoGear API Stabilized Video** : (_See more details and usage examples [here](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization)_)
 
 ```python
 # import required libraries
@@ -137,33 +162,46 @@ stream_stab.stop()
 
 &nbsp; 
 
+&nbsp; 
+
 ## Attributes and Parameters: :wrench: 
 
-* **`enablePiCamera`**(_boolean_): set this flag to access [PiGear](PiGear) or [CamGear](CamGear) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`. See usage example [above](#1-basic-usage)
+* **`enablePiCamera`** (_boolean_) : set this flag to access [PiGear](PiGear) or [CamGear](CamGear) API respectively. _This means the if `enablePiCamera` flag is `True`, `PiGear` API will be accessed and if `False`, the `CamGear` API will be accessed._ Its default value is `False`. See usage example [above](#1-basic-usage).
 
-* ***Plus any of the parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user. See usage example [above](#1-basic-usage)*** 
+* ***Plus any of the parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently being accessed by the user. See usage example [above](#1-basic-usage).*** 
 
-* **stabilize:**(_boolean_) set this flag to enable access to VidGear's Stabilizer Class. This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`.
+* **`stabilize`** (_boolean_) : set this flag to enable access to [Stabilizer Class](Stabilizer-Class#stabilizer-class-api). This flag can be easily set to `True`(_to enable_) or unset to `False`(_to disable_) this mode. Its default value is `False`.
 
-* ** **options:**(_dict_) can be used in addition, to pass **user-defined parameter parameter** supported by VidGear's Stabilizer class. These parameters can be used to alter the properties of Stabilizer Class On-the-Fly.
+* **`**options`** (_dict_) : can be used in addition, to pass *User-defined parameters* supported by [Stabilizer Class](Stabilizer-Class#stabilizer-class-api). These parameters can be used to alter the properties of Stabilizer Class easily as follows:
 
-  * **Supported valid dict keys are:** 
+  **Supported valid dict keys are:** 
 
-    * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa.
-    * **`BORDER_SIZE`** (_int_) :  to change extended border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders).
+    * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It basically handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. You can easily pass this parameter as follows:
 
-    * **`CROP_N_ZOOM`**(_bool_): enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the feature available in Adobe AfterEffects)_
-. It works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled  `BORDER_SIZE` will be used for cropping border instead of making them.
+      ```python
+      options = {'SMOOTHING_RADIUS': 25}
+      ```
+
+    * **`BORDER_SIZE`** (_int_) : enables the feature to extend border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders). You can easily pass this parameter as follows:
+
+      ```python
+      options = {'BORDER_SIZE': 10}
+      ```
+
+    * **`CROP_N_ZOOM`**(_bool_): enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the Stabilized, cropped and Auto-Scaled feature available in Adobe AfterEffects)_. It simply works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled,  `BORDER_SIZE` will be used for cropping border instead of extending them. You can easily pass this parameter as follows:
+
+      ```python
+      options = {'BORDER_SIZE': 10, 'CROP_N_ZOOM' : True}
+      ```
 	
-    * **`BORDER_TYPE`** (_string_) : to change the extended border style. Valid border types are `'black', 'reflect', 'reflect_101', 'replicate' and 'wrap'`. You can learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5).
+    * **`BORDER_TYPE`** (_string_) : to change the extended border style. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`, learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5). You can easily pass this parameter as follows:
 
-      ***:warning: Altering `BORDER_TYPE` parameter is disabled while `CROP_N_ZOOM` is enabled!***
-  
-    * **Usage:** You can easily pass these parameters to `**options` dict as follows:
+      ```python
+      options = {'BORDER_TYPE': 'black'}
+      ```
 
-    ```python
-    options = {'SMOOTHING_RADIUS': 25, 'BORDER_SIZE': 10, 'CROP_N_ZOOM' : True,  'BORDER_TYPE': 'black'}
-    ```
+      :warning: *Altering `BORDER_TYPE` parameter is disabled while `CROP_N_ZOOM` is enabled!*
 
-* **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
+* **`logging`** (_boolean_) : set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
 
+&nbsp; 
