@@ -4,13 +4,31 @@
 
 # PiGear API
 
-_PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly and also supports multiple camera modules such as in case of Raspberry Pi 3/3+ compute modules.
+> _PiGear is similar to CamGear but exclusively made to support various Raspberry Pi Camera Modules (such as [OmniVision OV5647 Camera Module](https://github.com/techyian/MMALSharp/wiki/OmniVision-OV5647-Camera-Module) and [Sony IMX219 Camera Module](https://github.com/techyian/MMALSharp/wiki/Sony-IMX219-Camera-Module))._ 
 
-### Important Information: :warning:  
-* ***Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API.***
-* **_Because of its exception error-handling, If you pulled Camera cable out accidentally when running PiGear API in your script, it will terminate safely with `SystemError` to save resources, without going into a possible Kernel panic._**
+To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly and also supports multiple camera modules such as in case of Raspberry Pi 3/3+ compute modules.
+
+&nbsp; 
+
+### Important Information: :warning: 
+
+* _Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API._
+
+* _Because of its exception error-handling, If you pulled Camera cable out accidentally when running PiGear API in your script, it will terminate safely with `SystemError` to save resources, without going into a possible Kernel panic._
 
 &nbsp;
+
+&nbsp;
+
+### Table of Contents:
+
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Bare-Minimum Example](#1-bare-minimum-example)
+  * [PiGear API with Variable Properties](#2-pigear-api-with-variable-properties)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
 
 &nbsp;
  
@@ -19,13 +37,19 @@ You can import PiGear as follows:
 ```python
 from vidgear.gears import PiGear
 ```
+
 &nbsp;
+
+&nbsp; 
+
+
+## Usage: :hammer:
 
 &nbsp; 
 
 ---
 
-### **Important Warning :warning:** 
+### Warning :warning: 
 
 Due to a recently discovered [**logic bug**](https://github.com/abhiTronix/vidgear/issues/113) in the `PiGear` color conversion, that makes PiGear try to perform said operation even though no colorspace was defined and thereby resulting in following [**Error**](https://github.com/abhiTronix/vidgear/issues/113#issue-577321725):
 ```sh
@@ -46,41 +70,43 @@ cd
 
 &nbsp; 
 
-## Usage: :hammer: 
-
 ### 1. Bare-Minimum Example:
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import PiGear
 import cv2
 
-# open and start stream with default parameters
+
+# open pi video stream with default parameters
 stream = PiGear().start() 
 
-# loop
+# loop over
 while True:
-	# read frames
-	frame = stream.read()
-	
-	# check if frame is None
-	if frame is None: break
-	
 
-	# do something with frame here
+    # read frames from stream
+    frame = stream.read()
+
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
 
-	# Show output window
-	cv2.imshow("Output Frame", frame)
+    # {do something with the frame here}
 
-	# check for 'q' key-press
-	key = cv2.waitKey(1) & 0xFF
-	if key == ord("q"):
-		break
-		
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
 cv2.destroyAllWindows()
-# safely close video stream.
+
+# safely close video stream
 stream.stop()
 ```
 
@@ -135,31 +161,39 @@ stream.stop()
 &nbsp;
 
 ## Attributes and Parameters: :wrench: 
-1. **`camera_num`**(*integer*): selects the camera module index that will be used by API. **Its default value is `0` and :warning: shouldn't be altered until unless if you using [Raspberry Pi 3/3+ compute module](https://www.raspberrypi.org/products/compute-module-3/) in your project along with multiple camera modules.** Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
+
+* **`camera_num`** (*integer*) : selects the camera module index which will be used as source. *Its default value is `0` and :warning: shouldn't be altered until unless if you using [Raspberry Pi 3/3+ compute module](https://www.raspberrypi.org/products/compute-module-3/) in your project along with multiple camera modules.* Furthermore, Its value can only be greater than zero, otherwise, it will throw `ValueError` for any negative value.
   
-2. **`resolution`**(*tuple*): sets the resolution `(width,height)`. Its default value is `(640,480)`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution).
+* **`resolution`** (*tuple*) : sets the resolution `(width,height)` of stream. Its default value is `(640,480)`. **For more information read [here ➶](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.resolution)**.
 
-3. **`framerate`**(integer): sets the framerate.  Its default value is `30`. More information [here](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.framerate).
+* **`framerate`** (*integer*) : sets the framerate.  Its default value is `30`. **For more information read [here ➶](https://picamera.readthedocs.io/en/release-1.13/api_camera.html#picamera.PiCamera.framerate)**.
 
-4. **`colorspace`**(string): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
+* **`colorspace`** (_string_) : set the colorspace of the source stream. Its default value is `None`. **Check out its detailed Usage [here ➶](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**.
 
-5. **`logging`**(boolean): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+* **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
 
-6. **`time_delay`**(int): set the time delay(in seconds) before start reading the frames. This delay is essentially required for the Raspi camera to warm-up. Its default value is `0`.
+* **`time_delay`** (_integer_) : set the time delay _(in seconds)_ before start reading the frames. This delay is essentially required if the source required warm-up delay before starting up. Its default value is `0`.
 
-7. **`**options`**(dict): can be used to tweak any parameter supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API to the input raspicam video stream. These attributes provide the flexibility to manipulate raspicam video stream various properties `like brightness, saturation, senor_mode, resolution, etc.` easily. **These parameters can be passed using this `**option` dict as follows:**
+supported by [PiCamera](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) API in the
 
-   ```python
-   options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
-   ```
-   * **All supported `dict` attribute parameters are listed in [PiCamera Docs.](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)**
+* **`**options`** (*dict*) : provides the ability to tweak any properties `like brightness, saturation, senor_mode, resolution, etc.` of input RasPi camera module source stream easily. Any [PiCamera supported parameters](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters) can be passed to PiGear API for tweaking those properties, as follows:
 
-   * **User-specific additional attributes:** A new threaded internal Timer function is introduced in PiGear API to handle any hardware failures/frozen threads robustly. This function will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. **This timeout can be controlled manually using following `dict` attribute:**
+    ```python
+    options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} 
+    ```
 
-     * **`HWFAILURE_TIMEOUT`(integer/float):**  Used to control the maximum waiting time(in seconds) before the Internal Threaded Timer exits with a `SystemError` to save resources. Its value can only be between `1.0`(min) and `10.0`(max) and its default value is `2.0`. It usage is as follows: 
+    :bulb: **All supported parameters are listed in [PiCamera Docs](https://picamera.readthedocs.io/en/release-1.13/api_camera.html)!**
 
-       ```python
-       options = {"HWFAILURE_TIMEOUT": 2.5} #to sets timeout to 2.5seconds
-       ```
+    
 
+    #### User-specific attributes:
 
+    > A new Internal Threaded Timer is introduced in PiGear API to handle any hardware failures/frozen threads robustly. 
+
+    This Timer will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. The given timeout value for this Timer can be controlled manually using following exclusive dictionary attribute:
+
+    * **`HWFAILURE_TIMEOUT`**: can be used to control the maximum waiting time _(in seconds)_ before the Internal Threaded Timer exits with a `SystemError` to save resources. Its value can only be between `1.0` _(min)_ and `10.0` _(max)_ and its default value is `2.0`. It usage is as follows: 
+
+      ```python
+      options = {"HWFAILURE_TIMEOUT": 2.5} # sets timeout to 2.5 seconds
+      ```
