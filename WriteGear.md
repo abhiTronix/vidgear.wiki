@@ -117,7 +117,6 @@ from vidgear.gears import WriteGear
    * [**For Compression Mode ➶**](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
    * [**For Non-Compression Mode ➶**](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#output-parametersnon-compression-mode-only)
 
-
-**5. logging**(_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+* **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
 
 &nbsp; 
