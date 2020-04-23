@@ -107,7 +107,7 @@ from vidgear.gears import WriteGear
 
 * **`custom_ffmpeg`** (_string_) : In Compression Mode, this parameter assigns the custom _path/directory_ where the custom FFmpeg executables are located.
 
-  :bulb: _On Windows Machine, if custom binaries path is not provided through `custom_ffmpeg` parameter in Compression Mode, then WriteGear will [automatically download and extract suitable Static FFmpeg binaries to Temporary directory](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation#a-auto-installation-recommended-approach)._
+  :bulb: _On Windows Machine, if custom FFmpeg executables path/directory is not provided through `custom_ffmpeg` parameter in Compression Mode, then WriteGear will [automatically download and extract suitable Static FFmpeg binaries to Temporary directory](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation#a-auto-installation-recommended-approach)._
 
 
 * **`**output_params`** (_dict_) : provides the complete flexibility to pass all the supported parameters to [**FFmpeg** _(in Compression Mode)_](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only) or [**OpenCV's VideoWriter** _(in Non-Compression Mode)_](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-supported-encoders-and-parameters), whichever being accessed by the user. In addition to these parameters, other [special parameters](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#2-supported-encoders-and-parameters) to manipulate WriteGear's internal properties, are also supported. 
