@@ -23,7 +23,7 @@
 * [**Gitter channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) 
 * [**Reporting an Issue**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#reporting-an-issue)
 
-### ⚠️ Advanced Topics 
+### :warning: Advanced Topics 
 
 **Stabilization Topics:**
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
