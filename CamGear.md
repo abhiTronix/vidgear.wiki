@@ -12,6 +12,7 @@ Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Qu
 
 &nbsp; 
 
+---
 ### Important :bulb:  
 
 * :warning: ***CamGear API will throw `RuntimeError` if source provided is invalid!***
@@ -19,6 +20,7 @@ Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Qu
 * *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 
 * *You can use `framerate` class variable to [retrieve framerate](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegearcompression-mode-control-framerate) of the input video stream.*
+---
 
 
 &nbsp;
