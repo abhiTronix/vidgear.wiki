@@ -129,7 +129,7 @@ import cv2
 options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
 
 # open pi video stream with defined parameters
-stream = PiGear(resolution=(640, 480), framerate=60, logging = True, **options).start() 
+stream = PiGear(resolution=(640, 480), framerate=60, logging=True, **options).start() 
 
 # loop over
 while True:
