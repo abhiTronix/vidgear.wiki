@@ -39,7 +39,7 @@ Best of all, WriteGear grants the freedom to play with any FFmpeg parameter with
 * [**Output Parameters**](#output-parameters)
   * [Supported Parameters](#supported-parameters)
   * [Supported Encoders](#supported-encoders)
-* [**Basic Usage**](#basic-usage-hammer)
+* [**Basic Usage**](#basic-usage)
   * [Bare-Minimum Example (Compression Mode)](#1-bare-minimum-example-compression-mode)
   * [WriteGear(Compression Mode) with RGB Mode](#2-writegearcompression-mode-with-rgb-mode)
   * [WriteGear(Compression Mode) control FrameRate](#3-writegearcompression-mode-control-framerate)
@@ -100,7 +100,7 @@ All the encoders that are compiled with FFmpeg in use, is supported by WriteGear
 
 &nbsp;
 
-## Basic Usage: :hammer:
+## Basic Usage
 
 ### 1. Bare-Minimum Example (Compression Mode):
 
@@ -442,7 +442,16 @@ stream = cv2.VideoCapture(0)
 # Define writer with defined parameters and suitable output filename for e.g. `Output.mp4`
 writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params)
 
-# infinite loop
+# loop over
+while True:
+
+    # read frames from stream
+    frame = stream.read()
+
+    # check for frame if Nonetype
+    if frame is None:
+        break
+
     # {do something with the frame here}
     # lets convert frame to gray for this example
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
