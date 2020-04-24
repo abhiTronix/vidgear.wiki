@@ -9,23 +9,25 @@
 
 **NetGear_Async** _is an asynchronous videoframe messaging framework built on [**AsyncIO ZmQ**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by high-performance asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop) to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint. Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system._
 
+&nbsp;
+
 ### Features:
 
-* Uninterrupted network streaming  with excellent system-resources handling and insignificant latency.
+* _Uninterrupted network streaming  with excellent system-resources handling and insignificant latency._
 
-* Complete server-client handling and options to use variable protocols/patterns **similar to [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear)** 
+* _Complete server-client handling and options to use variable protocols/patterns **similar to [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear)**_ 
 
-* **NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation) yet.
+* _**NO**  support for any [**NetGear Exclusive modes**](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation) yet._
 
-* **Supports [all four ZeroMQ messaging patterns](#attributes-and-parameters-wrench):** 
+* ***Supports [all four ZeroMQ messaging patterns](#attributes-and-parameters-wrench):***
   - [`zmq.PAIR`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pair.html) _(ZMQ Pair Pattern)_
   - [`zmq.REQ/zmq.REP`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/client_server.html) _(ZMQ Request/Reply Pattern)_
   - [`zmq.PUB/zmq.SUB`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pubsub.html) _(ZMQ Publish/Subscribe Pattern)_ 
   - [`zmq.PUSH/zmq.PULL`](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pushpull.html#push-pull) _(ZMQ Push/Pull Pattern)_
 
-* **Supported protocol are:** `tcp` and `ipc`.
+* _**Supported protocol are:** `tcp` and `ipc`._
 
-* In addition to all this, NetGear_Async also **provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api)**, which itself provides internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs thereby granting it exclusive power for streaming frames incoming from any connected device/source to the network.
+* _In addition to all this, NetGear_Async also **provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api)**, which itself provides internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs thereby granting it exclusive power for streaming frames incoming from any connected device/source to the network._
 
 &nbsp; 
 
