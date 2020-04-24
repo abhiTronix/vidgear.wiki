@@ -6,7 +6,7 @@
 
 > _In WriteGear, When `compression_mode` parameter is disabled(.i.e [**`compression_mode = False`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench)), WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter API**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) for encoding multimedia files._
 
-This class supports tweaking all available parameters/properties supported by OpenCV's [**VideoWriter API**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5), but this mode lacks the ability to control output quality and other important features like `lossless video compression, audio encoding, etc.`, which are available with WriteGear's [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
+This class supports tweaking all available parameters/properties supported by OpenCV's [**VideoWriter API**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5), but this mode lacks the ability to control output quality and other important features like _lossless video compression, audio encoding, etc._, which are available with WriteGear's [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
 
 &nbsp; 
 
