@@ -488,7 +488,7 @@ from imutils import build_montages
 import cv2
 
 # activate multiserver_mode add filter for port `5567`
-options = {'multiserver_mode': True, 'filter': 5567}
+options = {'multiserver_mode': True, 'filter': '5567'}
 
 # Define Netgear Client with `port` addresses of all unique Server((4567,5567) in our case). Also, Remember to change following IP address '192.168.x.xxx' with yours, plus activate Request/Reply(`1`) pattern, `recieve_mode`:
 client = NetGear(address = '192.168.x.x', port = (4567,5567), protocol = 'tcp', pattern = 1, receive_mode = True, **options) 
