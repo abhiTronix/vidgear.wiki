@@ -26,7 +26,7 @@ _whereas the supported protocol are: `tcp` and `ipc`_.
 
 NetGear API primarily has two modes of operations:
 
-:warning: _Remember, Only one of the above primary mode can be activated during Netgear API initialization, using [`receive_mode`](#parameters-and-attributes-wrench) boolean parameter._
+:warning: _Remember, Only one of the following primary mode can be activated during Netgear API initialization, using [`receive_mode`](#parameters-and-attributes-wrench) boolean parameter._
   
 * **Send Mode:** _which employs `send()` function to send video frames over the network in real-time. **Activate this mode by setting parameter `receive_mode = False`.**_
   
