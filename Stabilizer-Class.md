@@ -65,7 +65,7 @@ from vidgear.stabilizer import Stabilizer
 [**See here for details and complete example ➶**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer-)
 ### 2. Using Stabilizer Class Directly with OpenCV
 [**See here for details and complete example ➶**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-stabilizer-class-directly-with-opencv)
-### 3. Real-Time Stabilization with other VidGear Multi-Threaded Gears
+### 3. Using Stabilizer Class with other Gears
 [**See here for details and complete example ➶**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#3-real-time-stabilization-with-other-gears)
 
 
