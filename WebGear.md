@@ -327,7 +327,7 @@ _Visit the following links:_
       options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
       ```
 
-    * **Usage:** The usage of these dictionary attribute can be seen in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks)
+    * **Usage:** The usage of these dictionary attribute can be seen in [this example].(https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks)
 
 * **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
 
