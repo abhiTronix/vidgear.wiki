@@ -15,6 +15,8 @@ To interface with these modules correctly, PiGear provides a flexible multi-thre
 
 * _Make sure to [enable Raspberry Pi hardware-specific settings](https://picamera.readthedocs.io/en/release-1.13/quickstart.html) prior using this API._
 
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
+
 * _Because of its exception error-handling, If you pulled Camera cable out accidentally when running PiGear API in your script, it will terminate safely with `SystemError` to save resources, without going into a possible Kernel panic._
 ---
 
