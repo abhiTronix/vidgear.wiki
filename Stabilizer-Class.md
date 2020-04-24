@@ -41,7 +41,7 @@ The basic idea behind it is to tracks and save the salient feature array for the
 * [**Usage**](#usage-hammer)
   * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated)
   * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
-  * [Real-Time Stabilization with other VidGear Multi-Threaded Gears](#3-real-time-stabilization-with-other-vidgear-multi-threaded-gears)
+  * [Using Stabilizer Class with other Gears](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization/_edit#3-using-stabilizer-class-with-other-gears)
 * [**Parameters and Attributes**](#parameters-and-attributes-wrench)
 
 &nbsp; 
