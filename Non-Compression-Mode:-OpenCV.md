@@ -4,215 +4,268 @@
 
 # Non-Compression Mode: Built upon OpenCV VideoWriter Class
 
-When [**`compression_mode = False`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench) is set, WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter class**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) in this mode. This class also supports parameters/properties supported OpenCV VideoWriter API, but this mode lacks the ability to control output quality and other important features like `lossless video compression, audio encoding, etc` which are available with [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
+> _In WriteGear, When `compression_mode` parameter is disabled(.i.e [**`compression_mode = False`**](https://github.com/abhiTronix/vidgear/wiki/WriteGear#parameters-and-attributes-wrench)), WriteGear utilizes basic OpenCV's inbuilt [**VideoWriter API**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) for encoding multimedia files._
+
+This class supports tweaking all available parameters/properties supported by OpenCV's [**VideoWriter API**](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5), but this mode lacks the ability to control output quality and other important features like `lossless video compression, audio encoding, etc.`, which are available with WriteGear's [Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg) only.
 
 &nbsp; 
 
-### Warning: :warning: 
-* _**DO NOT feed frames to WriteGear with different dimensions or channels, otherwise WriteGear will exit with `ValueError`.**_
-* ***In case WriteGear class fails to detect valid FFmpeg executables on your system(*even if Compression Mode is enabled*), it automatically fallbacks to this(Non-Compression) Mode.***
+&nbsp; 
 
+----
+
+### Important: :warning: 
+
+* ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
+
+* *In case WriteGear API fails to detect valid FFmpeg executables on your system, it will automatically switches to this(Non-Compression) Mode.*
+
+----
 
 &nbsp; 
 
-## Output Parameters(Non-Compression-Mode Only):
-WriteGear provides us flexible control over its output through its `**output_param` dictionary parameter, which accepts all parameters supported by [OpenCV's VideoWriter API](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) which can be passed as follows:
+&nbsp;
 
-#### 1. Usage:
-   *For example, To use [`MJPG`](http://www.fourcc.org/mjpg/) as FOURCC within WriteGear, we can pass parameters as following to produce output video:*
+### Table of Contents:
+
+* [**Output Parameters**](#output-parameters)
+  * [Supported FOURCC Codecs](#supported-fourcc-codecs)
+  * [Supported Parameters](#supported-parameters)
+* [**Basic Usage**](#basic-usage)
+  * [Bare-Minimum Example (Non-Compression Mode)](#bare-minimum-example-non-compression-mode)
+* [**Advanced Usage (Non-Compression Mode)**](#advanced-usage-non-compression-mode)
+  * [WriteGear API(Non-Compression Mode) with Variable Output Parameters](#1-writegear-apinon-compression-mode-with-variable-output-parameters)
+  * [WriteGear API (Non-Compression Mode) with OpenCV directly](#2-writegear-api-non-compression-mode-with-opencv-directly)
+
+&nbsp; 
+
+&nbsp;
+
+
+## Output Parameters:
+
+> WriteGear provides us flexible control over OpenCV's VideoWriter API in Non-Compression Mode.
+
+To provide this functionality, WriteGear API provides `**output_param` dictionary parameter, which accepts all parameters supported by [OpenCV's VideoWriter API](https://docs.opencv.org/master/dd/d9e/classcv_1_1VideoWriter.html#ad59c61d8881ba2b2da22cff5487465b5) which can be passed as follows:
+
+*For example, To use [`MJPG`](http://www.fourcc.org/mjpg/) as FOURCC codec in Non-Compression Mode, we can pass required parameters as follows:*
 
 ```python
 output_params = {"-fourcc":"MJPG", "-fps": 30} 
 ```
-and then pass this dictionary to WriteGear as [this example](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#1-writegear-apinon-compression-mode-with-vidgear-gears).
-
-----
-
-#### Important :warning:: 
-
-* *Read [FOURCC docs](http://www.fourcc.org/codecs.php) carefully, before passing any values to `output_param`, Otherwise wrong values may result in Error or no output at all.*
-
-* *Furthermore, Remember not all the [FOURCC](http://www.fourcc.org/codecs.php) and extensions are compatible and supported by OpenCV VideoWriter Class. You’ll need to try different combinations of FourCC and file extensions. Furthermore, OpenCV does not return any helpful error messages regarding this problem, so it’s pretty much based on trial and error.*
-
-----
-
-#### 2. Supported FOURCC and Parameters:
-
-  1. **FOURCC:** It is a 4-character code of codec used to compress the frames. All List of codes can be obtained at Video Codecs by [**FOURCC**](http://www.fourcc.org/codecs.php) page, But remember we **CAN NOT** manipulate its compression properties as possible with [Compression Mode(FFmpeg)](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
-
-  2. **Parameters:**  Only a limited number of parameters are supported by WriteGear Class, which are as follows:
-
-     | *Parameters* | *Description* |
-     |:-----------:|:-------------:|
-     |`-fourcc`| 4-character code of codec used to compress the frames|
-     |`-fps`| set the framerate of output video(*Default value: 25*)|
-     |`-backend`|In case of multiple backends, this parameter allows us to specify API backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`(if enabled)  |
-     |`-color`| (optional) If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only).|
-
-     ***Note: `-height` and `-width` parameter are no longer supported and are automatically derived from the input data.*** 
+and thereby, you can pass this dictionary to WriteGear API as shown in [this example](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#1-writegear-apinon-compression-mode-with-vidgear-gears).
 
 &nbsp;
 
-## Basic Usage(Non-Compression Mode Only) :hammer:
+### Supported FOURCC Codecs:
 
-### 1. WriteGear Bare-Minimum example(Non-Compression Mode):
+**FOURCC** is a 4-character code of the codec used to encode video frames in Non-Compression Mode. But remember we can't manipulate its compression properties as possible with [Compression Mode encoders](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg).
+
+Tip:bulb:: _List of all supported FOURCC codecs can found [here ➶](http://www.fourcc.org/codecs.php)_
+
+&nbsp;
+
+### Supported Parameters:
+
+Non-Compression Mode only gives access to a limited number of parameters, which are as follows:
+
+| *Parameters* | *Description* |
+|:-----------:|-------------|
+|`-fourcc`| _4-character code of codec used to encode frames_ |
+|`-fps`| _controls the framerate of output video(Default value: 25)_ |
+|`-backend`| (optional) _In case of multiple backends, this parameter allows us to specify VideoWriter API's backends to use. Its valid values are `CAP_FFMPEG` or `CAP_GSTREAMER`(if enabled)_  |
+|`-color`| (optional) _If it is not zero(0), the encoder will expect and encode color frames, otherwise it will work with grayscale frames (the flag is currently supported on Windows only)_ |
+
+***:warning: Note: `-height` and `-width` parameter are no longer supported and are automatically derived from the input data.*** 
+
+&nbsp; 
+
+&nbsp;
+
+## Basic Usage
+
+### Bare-Minimum Example (Non-Compression Mode):
+
 ```python
-from vidgear.gears import VideoGear
+# import required libraries
+from vidgear.gears import CamGear
 from vidgear.gears import WriteGear
 import cv2
 
-stream = VideoGear(source=0).start() #Open live webcam video stream on first index(i.e. 0) device
+# open any valid video stream(for e.g `myvideo.avi` file)
+stream = CamGear(source='myvideo.avi').start() 
 
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False) #Define writer 
+# Define writer with Non-compression mode and suitable output filename for e.g. `Output.mp4`
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode=False) 
 
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
+    # read frames from stream
+    frame = stream.read()
 
-	# do something with frame here
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	# write frame to writer
-        writer.write(frame) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # {do something with the frame here}
 
-cv2.destroyAllWindows()
+
+    # write frame to writer
+    writer.write(frame)
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.stop()
 # safely close video stream
-writer.close()
+stream.stop()
+
 # safely close writer
+writer.close()
 ```
+
+&nbsp; 
+
+&nbsp; 
+
+## Advanced Usage (Non-Compression Mode): 
+
+&nbsp; 
+
 ---
 ### Important Note: :warning: 
 
-* **Always use `writer.close()` at the end of the main code. NEVER USE IT INBETWEEN CODE to avoid undesired behavior.**
+* *Always use `writer.close()` at the very end of the main code. **NEVER USE IT INBETWEEN CODE** to avoid undesired behavior.*
 ---
 
 &nbsp; 
 
-## Advanced Usage(Non-Compression Mode Only): :hammer_and_wrench: 
 
-### 1. WriteGear API(Non-Compression Mode) with VidGear Gears: 
-WriteGear can be used in conjunction with any of Video Capture Gears(APIs) without any problems. The complete example with `compression_mode = False` is as follows:
+### 1. WriteGear API(Non-Compression Mode) with Variable Output Parameters:
+
+> Non-Compression mode provides flexible control over OpenCV's VideoWriter API and also can be used in conjunction with any of Video Capture Gears. 
+
+The complete example with `compression_mode = False` is as follows:
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
 
 
-options = {"CAP_PROP_FRAME_WIDTH":640, "CAP_PROP_FRAME_HEIGHT":480, "CAP_PROP_FPS ":30} # define tweak parameters for video source
+# define suitable tweak parameters for your stream.
+options = {"CAP_PROP_FRAME_WIDTH ":320, "CAP_PROP_FRAME_HEIGHT":240, "CAP_PROP_FPS ":60}
 
-output_params = {"-fourcc":"MJPG", "-fps": 30} #define OpenCV tweak parameters for writer
+# define suitable tweak parameters for writer
+output_params = {"-fourcc":"MJPG", "-fps": 30}
+
+# open live video stream on webcam at first index(i.e. 0) device and apply source tweak parameters
+stream = VideoGear(source=0, logging=True, **options).start()
+
+# Define writer with defined parameters and suitable output filename for e.g. `Output.mp4`
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode=False, logging = True, **output_params)
 
 
-stream = VideoGear(source=0, time_delay=1, logging=True, **options).start() #Open live webcam video stream on first index(i.e. 0) device
-
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
-
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
+    # read frames from stream
+    frame = stream.read()
 
-	# {do something with frame here}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	# write a modified frame to writer
-        writer.write(gray) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # {do something with the frame here}
+    # lets convert frame to gray for this example
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-cv2.destroyAllWindows()
+    # write gray frame to writer
+    writer.write(frame)
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.stop()
 # safely close video stream
-writer.close()
+stream.stop()
+
 # safely close writer
+writer.close()
 ```
 &nbsp; 
 
-### 2. WriteGear Class(Non-Compression Mode) with OpenCV directly: 
-You can use WriterGear directly with any Video Processing library (For e.g OpenCV itself). The complete example with `compression_mode = False` is as follows:
+### 2. WriteGear API (Non-Compression Mode) with OpenCV directly: 
+
+> You can easily use WriterGear directly with any Video Processing library(_For e.g OpenCV itself_).  
+
+The complete example with `compression_mode = False` is as follows:
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import WriteGear
 import cv2
 
+# define suitable tweak parameters for writer
 output_params = {"-fourcc":"MJPG", "-fps": 30}
 
-stream = cv2.VideoCapture(0) #Open live webcam video stream on first index(i.e. 0) device
+# Open suitable video stream, such as webcam on first index(i.e. 0)
+stream = cv2.VideoCapture(0) 
 
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = False, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
+# Define writer with defined parameters and suitable output filename for e.g. `Output.mp4`
+writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params)
 
-# infinite loop
+# loop over
 while True:
-	
-	(grabbed, frame) = stream.read()
-	# read frames
 
-	# check if frame empty
-	if not grabbed:
-		#if True break the infinite loop
-		break
-	
+    # read frames from stream
+    frame = stream.read()
 
-	# {do something with frame here}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	# write a modified frame to writer
-        writer.write(gray) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
+    # {do something with the frame here}
+    # lets convert frame to gray for this example
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # write gray frame to writer
+    writer.write(frame)
 
-cv2.destroyAllWindows()
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.release()
 # safely close video stream
-writer.close()
+stream.stop()
+
 # safely close writer
+writer.close()
 ```
 
-
+&nbsp; 
