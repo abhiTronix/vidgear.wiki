@@ -79,7 +79,7 @@ from vidgear.gears.asyncio import NetGear_Async
 
 &nbsp;
 
-## Requirements
+### Requirements
 
 * ***Python 3.6+ already installed.***
 
