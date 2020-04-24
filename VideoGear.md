@@ -176,25 +176,25 @@ stream_stab.stop()
 
   **Supported valid dict keys are:** 
 
-    * **`SMOOTHING_RADIUS`** (_int_) : to alter averaging window size. It basically handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. You can easily pass this parameter as follows:
+    * **`SMOOTHING_RADIUS`** (_integer_) : to alter averaging window size. It basically handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. Its default value is `25`. You can easily pass this parameter as follows:
 
       ```python
       options = {'SMOOTHING_RADIUS': 25}
       ```
 
-    * **`BORDER_SIZE`** (_int_) : enables the feature to extend border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders). You can easily pass this parameter as follows:
+    * **`BORDER_SIZE`** (_integer_) : enables the feature to extend border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders). You can easily pass this parameter as follows:
 
       ```python
       options = {'BORDER_SIZE': 10}
       ```
 
-    * **`CROP_N_ZOOM`**(_bool_): enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the Stabilized, cropped and Auto-Scaled feature available in Adobe AfterEffects)_. It simply works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled,  `BORDER_SIZE` will be used for cropping border instead of extending them. You can easily pass this parameter as follows:
+    * **`CROP_N_ZOOM`**(_boolean_): enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the Stabilized, cropped and Auto-Scaled feature available in Adobe AfterEffects)_. It simply works in conjunction with the `BORDER_SIZE` attribute, i.e. when this attribute is enabled,  `BORDER_SIZE` will be used for cropping border instead of extending them. Its default value is `False.` You can easily pass this parameter as follows:
 
       ```python
       options = {'BORDER_SIZE': 10, 'CROP_N_ZOOM' : True}
       ```
 	
-    * **`BORDER_TYPE`** (_string_) : to change the extended border style. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`, learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5). You can easily pass this parameter as follows:
+    * **`BORDER_TYPE`** (_string_) : to change the extended border style. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`, learn more about it [here](https://docs.opencv.org/3.1.0/d2/de8/group__core__array.html#ga209f2f4869e304c82d07739337eae7c5). Its default value is `'black'`. You can easily pass this parameter as follows:
 
       ```python
       options = {'BORDER_TYPE': 'black'}
