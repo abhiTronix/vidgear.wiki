@@ -286,13 +286,13 @@ _Visit the following links:_
 
 * ** **options:**(_dict_) can be used in addition, to pass *user-defined parameter* to WebGear API in the form of python dictionary. **Supported WebGear dictionary attributes are:**
 
-  * **`custom_data_location`** _(str)_ Can be used to change/alter [*default location*](#default-location) path to somewhere else. **Its usage is as follows:**
+  * **`custom_data_location`** _(string)_ Can be used to change/alter [*default location*](#default-location) path to somewhere else. **Its usage is as follows:**
 
     ```python
     options = {"custom_data_location": "/home/foo/foo1"} #setdefault location to '/home/foo/foo1'
     ```
 
-  * **`overwrite_default_files`** _(bool)_ Can be used to force trigger the [Auto-generation process](#auto-generation-process) to overwrite existing data-files. **Its usage is as follows:**
+  * **`overwrite_default_files`** _(boolean)_ Can be used to force trigger the [Auto-generation process](#auto-generation-process) to overwrite existing data-files. **Its usage is as follows:**
 
     ```python
     options = {"overwrite_default_files": True} #force trigger the Auto-generation process
@@ -308,19 +308,19 @@ _Visit the following links:_
   * **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) video compression format in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto a server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
 
 
-    *  **`frame_jpeg_quality`**: _(int)_ It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
+    *  **`frame_jpeg_quality`**: _(integer)_ It controls the JPEG encoder quality and value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
 
        ```python
        options = {"frame_jpeg_quality": 80} #JPEG will be encoded at 80% quality.
        ```
 
-    * **`frame_jpeg_optimize`**: _(bool)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. Its default value is `False`. **Its usage is as follows:**
+    * **`frame_jpeg_optimize`**: _(boolean)_ It enables various JPEG compression optimizations such as Chroma subsampling, Quantization table, etc. Its default value is `False`. **Its usage is as follows:**
 
       ```python
       options = {"frame_jpeg_optimize": True} #JPEG optimizations are enabled.
       ```
 
-    * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode. Its default value is `False` means baseline mode. **Its usage is as follows:**
+    * **`frame_jpeg_progressive`**: _(boolean)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode. Its default value is `False` means baseline mode. **Its usage is as follows:**
 
       ```python
       options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
