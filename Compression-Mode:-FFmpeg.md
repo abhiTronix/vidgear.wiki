@@ -448,9 +448,9 @@ while True:
     # read frames from stream
     (grabbed, frame) = stream.read()
 
-    # check for frame if Nonetype
-    if frame is None:
-        break
+    # check for frame if not grabbed
+    if not grabbed:
+      break
 
     # {do something with the frame here}
     # lets convert frame to gray for this example
