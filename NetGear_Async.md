@@ -91,6 +91,9 @@ from vidgear.gears.asyncio import NetGear_Async
   sudo pip3 install .[asyncio] #install all necessary asyncio requirements
   cd
   ```
+
+&nbsp;
+
  
 ## Basic Usage: (Bare-Minimum)
 
