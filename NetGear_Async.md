@@ -466,7 +466,7 @@ if __name__ == '__main__':
 
 * **`port`** (_string_): sets the valid Network Port of the Server/Client. A network port is a number that identifies one side of a connection between two devices on the network and is used determine to which process or application a message should be delivered. Its default value is `'5555'`.
 
-* **`protocol`** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp'and 'ipc'`.** Its default value is `'tcp'`.
+* **`protocol`** (_string_): sets the valid messaging protocol between server and client. A network protocol is a set of established rules that dictates how to format, transmit and receive data so computer network devices - from servers and routers to endpoints - can communicate regardless of the differences in their underlying infrastructures, designs or standards. **Supported protocol are: `'tcp'` and `'ipc'`.** Its default value is `'tcp'`.
 
 * **`pattern`** (_int_): sets the supported messaging pattern(flow of communication) between server and client. Messaging patterns are the network-oriented architectural pattern that describes the flow of communication between interconnecting systems. NetGear provides access to ZeroMQ's pre-optimized sockets which enables you to take advantage of these patterns. Its default value is `0`(_i.e `zmq.PAIR`_). **All supported ZMQ patterns are:**
    * **`0` (_.i.e. zmq.PAIR_):** (PAIR) In this pattern, the communication is bidirectional. There is no specific state stored within the socket. There can only be one connected peer. The server listens on a certain port and a client connects to it.
@@ -477,7 +477,7 @@ if __name__ == '__main__':
 
 * **`receive_mode`** (_boolean_): set this flag to select the Netgear's Mode of operation. This basically activates `Receive Mode`(_if `True`_) and `Send Mode`(_if `False`_). Furthermore, `recv()` function will only work when this flag is enabled(_i.e. `Receive Mode`_) and `send()` function will only work when this flag is disabled(_i.e.`Send Mode`_). Its default value is `False`(_i.e. Send Mode is activated by default_).
 
-* **`timeout`**  (_float/int_): In NetGear_Async, the Receiver-end keeps tracks if frames are received from Server-end within this specified timeout value _(in seconds)_, Otherwise Timeout Error will be raised. It Helps to close the Receiver-end safely if the Server has lost connection prematurely. Its default value is `10.0`.
+* **`timeout`**  (_float/int_): In NetGear_Async, the Receiver-end keeps tracks if frames are received from Server-end within this specified timeout value _(in seconds)_, Otherwise `TimeoutError` will be raised. It Helps to close the Receiver-end safely if the Server has lost connection prematurely. Its default value is `10.0`.
 
 &nbsp; 
 
