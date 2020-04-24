@@ -4,13 +4,46 @@
 
 # ScreenGear API 
 
-With ScreenGear, we can easily define an area on the computer screen or an open window to record the live screen frames in real-time at the expense of insignificant latency. To achieve this, ScreenGear provides a high-level multi-threaded wrapper around [**`mss`**](https://github.com/BoboTiG/python-mss) python library API and also supports the flexible direct parameter manipulation. Furthermore, ScreenGear relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast live frame handling and which is enabled by default.
+> *ScreenGear API act as Screen Recorder, that can grab frames from your monitor in real-time either by define an area on the computer screen or fullscreen at the expense of insignificant latency. It also provide seamless support for capturing frames from multiple monitors.*
+
+<p align="center">
+  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/screengear.gif" alt="ScreenGear in action!" />
+  <br>
+  <sub><i>snapshot of a ScreenGear API in action</i></sub>
+</p>
+
+
+With ScreenGear, we can easily define an area on the computer screen or an open window to record the live screen frames in real-time at the expense of insignificant latency. To achieve this, ScreenGear provides a high-level multi-threaded wrapper around [**`mss`**](https://github.com/BoboTiG/python-mss) python library API and also supports the flexible direct parameter manipulation. Furthermore, ScreenGear relies on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for ultra-fast live frame handling by default.
+
+&nbsp; 
+
+### Important :bulb:  
+
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
+
+
+&nbsp;
+
+&nbsp;
+
+
+### Table of Contents:
+
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Bare-Minimum Example](#1-bare-minimum-example)
+  * [ScreenGear with flexible parameters control](#2-screengear-with-flexible-parameters-control)
+  * [ScreenGear with WriteGear API](#3-screengear-with-writegear-api)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
 
 &nbsp; 
 
 ## Importing:
 
 You can easily import ScreenGear as follows:
+
 ```python
 from vidgear.gears import ScreenGear
 ```
@@ -19,15 +52,7 @@ from vidgear.gears import ScreenGear
 
 ## Usage: :hammer: 
 
-### 1. Basic Usage:
-
-**Below is a snapshot of a ScreenGear API in action:**
-
-<p align="center">
-  <img src="https://github.com/abhiTronix/Imbakup/raw/master/Images/screengear.gif" alt="ScreenGear in action!" />
-</p>
-
-Code to generate the above result:
+### 1. Bare-Minimum Example:
 
 ```python
 # import required libraries
@@ -67,119 +92,141 @@ stream.stop()
 ```
 &nbsp; 
 
-### 2. ScreenGear with flexible parameter control:
-ScreenGear contains certain [parameters](#parameters-and-attributes-wrench) which allow us to directly control/set the input dimensions of screen and monitor to grab screen from. Here's an example:
+### 2. ScreenGear with flexible parameters control:
+
+> ScreenGear provides [`**options`](#parameters-and-attributes-wrench) parameter, which provides us the flexibility to directly control/set the input dimensions of screen w.r.t selected `monitor` value.
+
+The suitable example is as follows:
+
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import ScreenGear
 import cv2
 
+# define dimensions of screen w.r.t to given monitor to be captured
+options = {'top': 40, 'left': 0, 'width': 100, 'height': 100}
 
-options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
-stream = ScreenGear(monitor=1, logging=True, **options).start() #Open Live Screencast on current monitor 
+# open video stream with defined parameters
+stream = ScreenGear(monitor=1, logging=True, **options).start()
 
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
+    # read frames from stream
+    frame = stream.read()
 
-	# {do something with frame here}
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
 
-cv2.destroyAllWindows()
+    # {do something with the frame here}
+
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.stop()
 # safely close video stream
+stream.stop()
 ``` 
 &nbsp; 
 
 ### 3. ScreenGear with WriteGear API:
-ScreenGear can be used with WriteGear API directly without any compatibility issues as follows:
+
+> ScreenGear can be used in conjunction with WriteGear API directly without any compatibility issues. 
+
+The suitable example is as follows:
+
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import ScreenGear
 from vidgear.gears import WriteGear
 import cv2
 
 
-options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
+# define dimensions of screen w.r.t to given monitor to be captured
+options = {'top': 40, 'left': 0, 'width': 100, 'height': 100}
 
-output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"} #define (Codec,CRF,preset) FFmpeg tweak parameters for writer
+# define suitable (Codec,CRF,preset) FFmpeg parameters for writer
+output_params = {"-vcodec":"libx264", "-crf": 0, "-preset": "fast"}
 
+# open video stream with defined parameters
+stream = ScreenGear(monitor=1, logging=True, **options).start()
 
-stream = ScreenGear(monitor=1, logging=True, **options).start() #Open Live Screencast on current monitor 
+# Define writer with defined parameters and suitable output filename for e.g. `Output.mp4`
+writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params)
 
-writer = WriteGear(output_filename = 'Output.mp4', compression_mode = True, logging = True, **output_params) #Define writer with output filename 'Output.mp4' 
-
-# infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
+    # read frames from stream
+    frame = stream.read()
 
-	# {do something with frame here}
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	# write a modified frame to writer
-        writer.write(gray) 
-       
-        # Show output window
-	cv2.imshow("Output Frame", frame)
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # {do something with the frame here}
+    # lets convert frame to gray for this example
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-cv2.destroyAllWindows()
+    # write gray frame to writer
+    writer.write(frame)
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.stop()
 # safely close video stream
-writer.close()
+stream.stop()
+
 # safely close writer
+writer.close()
 ``` 
 
 &nbsp; 
 
-## Parameters and Attributes: :wrench: 
-1. **`monitor`**(_int_): sets the index of the monitor where to grab a frame from. More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). Its default value is `1` (*means the current monitor will be used*).
+&nbsp; 
 
-   **:warning: `monitor` value cannot be negative, Otherwise, it will throw ValueError**
 
-2. **`colorspace`**(_string_): set the colorspace of the video stream. Its default value is `None`. **Check out its detailed Usage [here](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**
+## Parameters and Attributes: :wrench:
 
-3. **`**options`**(_dict_): can be used to pass tweaked parameters to ScreenGear API. This dictionary parameter provides us the flexibility to directly set the dimensions of the given monitor's region which are going to be cast (More information can be found [here](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors)) and also supports various special parameter to tweak internal properties of ScreenGear. All these parameters can be passed using `**option` attribute as follows*:
-   ```python
-   options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # define dimensions of screen w.r.t to given monitor to be captured
-   ```
-   * Currently supported valid parameters  for a given monitor(*default is 1*) are as follows: 
-     * **left:** the x-coordinate of the upper-left corner of the region
-     * **top:** the y-coordinate of the upper-left corner of the region
-     * **width:** the width of the region
-     * **height:** the height of the region
+* **`monitor`** (_int_) : sets the index of the monitor screen, where to grab live frames from. More information can be found [here ➶](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors). You set its value to `0` to fetch frames from all connected monitor screens. Its default value is `1` (*means the current monitor will be used*).
 
-4. **`logging`**(_boolean_): set this flag to `enable/disable` error logging essential for debugging. Its default value is `False`.
+  **:warning: `monitor` value cannot be negative, Otherwise, it will throw `ValueError`!**
+
+* **`colorspace`** (_string_) : set the colorspace of the source stream. Its default value is `None`. **Check out its detailed Usage [here ➶](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)**.
+
+* **`**options`** (_dict_) : provides us the flexibility to directly control/set the input dimensions of screen w.r.t selected `monitor` value. (More information can be found [here ➶](https://python-mss.readthedocs.io/api.html#mss.tools.mss.base.MSSMixin.monitors)). Currently supported valid parameters  for selected `monitor` _(default is `1`)_ are as follows: 
+  
+  * **left:** the x-coordinate of the upper-left corner of the region
+  * **top:** the y-coordinate of the upper-left corner of the region
+  * **width:** the width of the region
+  * **height:** the height of the region
+
+  These parameters can be passed using `**option` attribute as follows:
+
+  ```python
+  options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # defines dimensions of screen w.r.t given monitor to be captured
+  ```
+   * 
+
+* **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
+
+&nbsp; 
