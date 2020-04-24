@@ -29,7 +29,9 @@ _This is a continuation of the [WebGear API](https://github.com/abhiTronix/vidge
 
 ## A. Performance Tweaks: :racing_car: 
 
-_On running previous [bare-minimum example](https://github.com/abhiTronix/vidgear/wiki/WebGear#basic-usage-bare-minimum), you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ **To cope with this, WebGear provides certain performance enhancement [dictionary attributes](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) which are explained below:**
+_On running previous [bare-minimum example](https://github.com/abhiTronix/vidgear/wiki/WebGear#basic-usage-bare-minimum), you will notice a significant performance throttling, lag and frame drop in Output Stream on the browser._ 
+
+To cope with this performance throttling, WebGear provides certain performance enhancement [dictionary attributes](https://github.com/abhiTronix/vidgear/wiki/WebGear#attributes-and-parameters-wrench) which are explained below:
 
 * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction(in percentage) of the frame to be streamed on Server._ Its value has the most significant effect on WebGear performance: More its value, smaller will be frame size and faster will be live streaming. The value defaults to `20`, and must be no higher than `90` _(fastest, max compression, Barely Visible frame-size)_ and no lower than `0` _(slowest, no compression, Original frame-size)_. Its recommended value is between `40-60`. **Its usage is as follows:**
 
@@ -37,7 +39,8 @@ _On running previous [bare-minimum example](https://github.com/abhiTronix/vidgea
   options = {"frame_size_reduction": 50} #frame-size will be reduced by 50%
   ```
  
-* **JPEG Encoding Parameters:**  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) compression format, in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto a server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
+* #### JPEG Encoding Parameters:  
+  In WebGear, the input video frames are first encoded into [**Motion JPEG (M-JPEG or MJPEG**)](https://en.wikipedia.org/wiki/Motion_JPEG) compression format, in which each video frame or interlaced field of a digital video sequence is compressed separately as a JPEG image, before sending onto a server. Therefore, WebGear API provides various attributes to have full control over JPEG encoding performance and quality, which are as follows:
 
   *  **`frame_jpeg_quality`**: _(int)_ _It controls the JPEG encoder quality._ Its value varies from `0` to `100` (the higher is the better quality but performance will be lower). Its default value is `95`. **Its usage is as follows:**
 
