@@ -17,10 +17,11 @@ With ScreenGear, we can easily define an area on the computer screen or an open 
 
 &nbsp; 
 
+---
 ### Important :bulb:  
 
 * *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
-
+---
 
 &nbsp;
 
