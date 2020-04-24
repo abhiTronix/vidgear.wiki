@@ -42,9 +42,9 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 * [**Importing**](#importing)
 * [**Usage**](#usage-hammer)
-  * [Using VideoGear Class with stabilization activated](file:///C:/Users/abhiu/appdata/local/temp/19.html#1-using-videogear-class-with-stabilization-activated-recommended)
-  * [Using Stabilizer Class Directly with OpenCV](file:///C:/Users/abhiu/appdata/local/temp/19.html#2-using-stabilizer-class-directly-with-opencv)
-  * [Using Stabilizer Class with other Gears](file:///C:/Users/abhiu/appdata/local/temp/19.html#3-real-time-stabilization-with-other-gears)
+  * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated-recommended)
+  * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
+  * [Using Stabilizer Class with other Gears](#3-using-stabilizer-class-with-other-gears)
 
 &nbsp;
 
