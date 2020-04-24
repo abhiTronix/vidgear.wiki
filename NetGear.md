@@ -394,7 +394,7 @@ while True:
     break
 
 # safely close video stream
-stream.stop()
+stream.release()
 
 # safely close server
 server.close()
