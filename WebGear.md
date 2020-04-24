@@ -44,6 +44,7 @@ In simple words, WebGear can **acts as robust Live Video Streaming Server that t
     * [From Terminal command line](#b-from-terminal-command-line)
 * [**Advanced Usage**](#advanced-usage)
 * [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+  * [WebGear specific parameters](#webgear-specific-parameters)
 
 &nbsp; 
 
@@ -279,9 +280,10 @@ _Visit the following links:_
 ## Attributes and Parameters: :wrench: 
 
 
-**Attention:warning::** _WebGear provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently accessed._
+* ***WebGear provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api) and [its attributes](https://github.com/abhiTronix/vidgear/wiki/VideoGear#video-stabilizer-specific-flags), which itself provides internal access to all parameters available with [PiGear API](PiGear#attributes-and-parameters) and [CamGear API](CamGear#attributes) based on which API is currently accessed.***
 
 ### WebGear specific parameters:
+
 * ** **options:**(_dict_) can be used in addition, to pass *user-defined parameter* to WebGear API in the form of python dictionary. **Supported WebGear dictionary attributes are:**
 
   * **`custom_data_location`** _(str)_ Can be used to change/alter [*default location*](#default-location) path to somewhere else. **Its usage is as follows:**
