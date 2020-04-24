@@ -206,7 +206,7 @@ client.close()
 
 ### A. Client's End:
 
-Open a terminal on the System _(a Client, where you want to display the input frames received from the Server)_ and execute the following python code: 
+Open a terminal on the System _(a Client, where you want to display the frames received from the Server)_ and execute the following python code: 
 
 :bulb: _Remember to note the IP-address of this system(required at Server's end) by executing the command: `hostname -I` in your terminal and also replace it in the following code._
 
@@ -266,6 +266,9 @@ from vidgear.gears import NetGear
 # define tweak flags
 options = {'flag' : 0, 'copy' : False, 'track' : False}
 
+# Open live video stream on webcam at first index(i.e. 0) device
+stream = VideoGear(source=0).start()
+
 # Define Netgear server at given IP address and define parameters (!!! change following IP address '192.168.x.xxx' with client's IP address !!!)
 server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, receive_mode = False, logging = True, **options) #
 
@@ -274,7 +277,7 @@ while True:
 
   try: 
 
-     # read frames from stream
+    # read frames from stream
     frame = stream.read()
 
     # check for frame if Nonetype
@@ -303,7 +306,7 @@ server.close()
 
 ### A. Client's End:
 
-Open a terminal on the System _(a Client, where you want to display the input frames received from the Server)_ and execute the following python code: 
+Open a terminal on the System _(a Client, where you want to display the frames received from the Server)_ and execute the following python code: 
 
 :bulb: _Remember to note the IP-address of this system(required at Server's end) by executing the command: `hostname -I` in your terminal and also replace it in the following code._
 
@@ -330,7 +333,7 @@ while True:
         break
 
 
-    # {do something with the frame here}
+    # {do something with the received frame here}
 
 
     # Show output window
