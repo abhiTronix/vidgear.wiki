@@ -64,6 +64,8 @@ In addition to these primary modes, NetGear API offers advanced *Exclusive Modes
 
 * *Kindly go through each given [Usage Examples](#usage-hammer) thoroughly before using NetGear API. Incorrect settings/parameters may result in multiple errors or no output at all.*
 
+* _Remember, if you terminate Server end manually, the Client will automatically exit itself to save resources._
+
 * *Only either of two functions (i.e. `send()` and `recv()`) can be accessed at any given instance based on activated [primary mode](#primary-modes) during NetGear Initialization. If you trying to access any of the given functions in a non-valid mode (_for e.g using `send()` function in Receive Mode_), it will instantly result in `ValueError`!*
 
 * _Remember to check if settings/parameter at Server(s) end matches with settings at Client end(except `receive_mode` boolean parameter) and vice-versa._
