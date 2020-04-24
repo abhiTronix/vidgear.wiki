@@ -225,7 +225,6 @@ writer.close()
   ```python
   options = {'top': 40, 'left': 0, 'width': 100, 'height': 100} # defines dimensions of screen w.r.t given monitor to be captured
   ```
-   * 
 
 * **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
 
