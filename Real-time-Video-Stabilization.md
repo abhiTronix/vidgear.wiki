@@ -120,7 +120,7 @@ stream.release()
 ```
 &nbsp;
 
-### 3. Real-Time Stabilization with other Gears:
+### 3. Using Stabilizer Class with other Gears:
 
 > VideoGear's stabilizer can be used in conjunction with WriteGear API directly without any compatibility issues.
 
