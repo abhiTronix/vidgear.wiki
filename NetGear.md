@@ -62,6 +62,8 @@ In addition to these primary modes, NetGear API offers advanced *Exclusive Modes
 
   :warning: *If this is not available, pyzmq will try to build `libzmq` as a Python Extension, though this is not guaranteed to work.*
 
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
+
 * *Kindly go through each given [Usage Examples](#usage-hammer) thoroughly before using NetGear API. Incorrect settings/parameters may result in multiple errors or no output at all.*
 
 * _Remember, if you terminate Server end manually, the Client will automatically exit itself to save resources._
