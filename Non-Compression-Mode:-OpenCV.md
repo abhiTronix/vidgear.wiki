@@ -231,7 +231,7 @@ output_params = {"-fourcc":"MJPG", "-fps": 30}
 stream = cv2.VideoCapture(0) 
 
 # Define writer with defined parameters and suitable output filename for e.g. `Output.mp4`
-writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params)
+writer = WriteGear(output_filename = 'Output.mp4', compression_mode=False, logging = True, **output_params)
 
 # loop over
 while True:
