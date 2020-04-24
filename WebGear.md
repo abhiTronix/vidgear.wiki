@@ -6,7 +6,6 @@
 
 **WebGear is a powerful [ASGI](https://asgi.readthedocs.io/en/latest/) Video-streamer API**, _that is built upon [Starlette](https://www.starlette.io/) - a lightweight ASGI framework/toolkit, which is ideal for building high-performance asyncio services._ 
 
-
 WebGear API provides **a highly extensible asyncio wrapper around Starlette ASGI application and easy access to its various components independently.** Thereby implementing the ability to flexibly interact with the Starlette's ecosystem of shared middleware and mountable applications & seamless access to its various [Response classes](https://www.starlette.io/responses/), [Routing tables](https://www.starlette.io/routing/), [Static Files](https://www.starlette.io/staticfiles/), [Templating engine(with Jinja2)](https://www.starlette.io/templates/), etc. 
 
 In simple words, WebGear can **acts as robust Live Video Streaming Server that transfers live video frames to any web browser on a network in real-time.** It addition to this, WebGear **provides a special internal wrapper around [VideoGear API](https://github.com/abhiTronix/vidgear/wiki/VideoGear#videogear-api)**, which itself provides internal access to both [CamGear](CamGear) and [PiGear](PiGear) APIs thereby granting it exclusive power for streaming frames incoming from any device/source. On the plus side, this wrapper provides WebGear exclusive features like ***streaming [stabilization enabled live video frames](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#d2-using-webgear-api-with-real-time-video-stabilization-enabled) in real-time.***
@@ -17,13 +16,38 @@ In simple words, WebGear can **acts as robust Live Video Streaming Server that t
 
 ### Important :warning:
 
-* **WebGear API is available for Python 3.6 and above versions only.**  
-* **WebGear API as of now only available with the [Testing Branch](#requirements) only.**
+* *WebGear API is available for Python 3.6 and above versions only.*
+
+* *WebGear API as of now only available with the [Testing Branch](#requirements) only.*
+
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 ----
 
 &nbsp; 
 
 &nbsp;
+
+### Table of Contents:
+
+* [**Data-Files Auto-Generation WorkFlow**](#data-files-auto-generation-workflow)
+  * [Default Location](#default-location)
+  * [Auto-Generation process](#auto-generation-process)
+* [**Importing**](#importing)
+* [**Outputs**](#outputs)
+  * [Index.html](#indexhtml)
+  * [404.html](#404html)
+  * [500.html](#500html)
+* [**Usage**](#usage)
+  * [Requirements](#requirements)
+  * [Basic Usage](#basic-usage-bare-minimum)
+    * [Programmatically](#a-programmatically)
+    * [From Terminal command line](#b-from-terminal-command-line)
+* [**Advanced Usage**](#advanced-usage)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
+
+&nbsp; 
 
 ## Data-Files Auto-Generation WorkFlow:
 
@@ -271,7 +295,7 @@ _Visit the following links:_
     ```python
     options = {"overwrite_default_files": True} #force trigger the Auto-generation process
     ```
-    **:warning: Remember only [downloaded files](#auto-generation-process) will be overwritten in this process, and any other file/folder will NOT be affected/overwritten.**
+    :warning: *Remember only [downloaded files](#auto-generation-process) will be overwritten in this process, and any other file/folder will NOT be affected/overwritten.*
 
   * **`frame_size_reduction`**: _(int/float)_ _This attribute controls the size reduction _(in percentage)_ of the frame to be streamed on Server._ The value defaults to `20`, and must be no higher than `90` _(fastest, max compression, Barely Visible frame-size)_ and no lower than `0` _(slowest, no compression, Original frame-size)_. Its recommended value is between `40-60`. **Its usage is as follows:**
 
@@ -296,10 +320,10 @@ _Visit the following links:_
 
     * **`frame_jpeg_progressive`**: _(bool)_ It enables **Progressive** JPEG encoding instead of the **Baseline**.   Progressive Mode. Its default value is `False` means baseline mode. **Its usage is as follows:**
 
-       ```python
-       options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
-       ```
+      ```python
+      options = {"frame_jpeg_progressive": True} #Progressive JPEG encoding enabled.
+      ```
 
-  * **Usage:** The usage of these dictionary attribute can be seen in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks)
+    * **Usage:** The usage of these dictionary attribute can be seen in [this example](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage#a1-bare-minimum-example-with-performance-tweaks)
 
-* **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
+* **`logging`** (_boolean_) : set this flag to `enable/disable` logging, essential for debugging. Its default value is `False`.
