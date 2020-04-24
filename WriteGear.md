@@ -31,6 +31,8 @@ In addition to this, WriteGear also provides flexible access to [**OpenCV's Vide
 
 * ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
 
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
+
 * *In case WriteGear API fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), **it will automatically fallback to Non-Compression Mode.** :bulb: Follow this [WIKI Page ➶](FFmpeg-Installation) for FFmpeg installation.*
 
 * *Heavy resolution multimedia files take time to render which can last up to _~.1-to-2 secs_, Kindly wait till the function terminates itself and **DO NOT** try to kill the process instead.*
