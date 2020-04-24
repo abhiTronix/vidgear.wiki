@@ -446,7 +446,7 @@ writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_para
 while True:
 
     # read frames from stream
-    frame = stream.read()
+    (grabbed, frame) = stream.read()
 
     # check for frame if Nonetype
     if frame is None:
