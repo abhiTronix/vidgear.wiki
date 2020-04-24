@@ -12,26 +12,46 @@
 
 VidGear now provides real-time Video Stabilization with minimalistic latency and at the expense of little to no additional computational power requirement with [Stabilizer Class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class). The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. **This stabilization feature in VideoGear can be activated with [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag during initialization.**
 
+&nbsp;
+
 ### Features :
-- Real-time stabilization with low latency and no extra resources.
-- Works exceptionally well with low-frequency jitter.
-- Integrated with `VideoGear` API, therefore, can be applied to any incoming stream.
-- Also seamlessly works standalone.
+
+- _Real-time stabilization with low latency and no extra resources._
+
+- _Works exceptionally well with low-frequency jitter._
+
+- _Integrated with `VideoGear` API, therefore, can be applied to any incoming stream._
+
+- _Also seamlessly works standalone._
 
 &nbsp;
 
 ---
+### :warning: Important Information:
 
-### Important:
+* *The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!*
 
-* :warning: **The stabilizer may not perform well against High-frequency jitter in video. Use at your own risk!** :warning:
-
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 ---
-&nbsp;
-
-## Usage:
 
 &nbsp;
+
+&nbsp;
+
+### Table of Contents:
+
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Using VideoGear Class with stabilization activated](file:///C:/Users/abhiu/appdata/local/temp/19.html#1-using-videogear-class-with-stabilization-activated-recommended)
+  * [Using Stabilizer Class Directly with OpenCV](file:///C:/Users/abhiu/appdata/local/temp/19.html#2-using-stabilizer-class-directly-with-opencv)
+  * [Using Stabilizer Class with other Gears](file:///C:/Users/abhiu/appdata/local/temp/19.html#3-real-time-stabilization-with-other-gears)
+
+&nbsp;
+
+&nbsp;
+
+## Usage :hammer:
+
 
 ### 1. Using VideoGear Class with stabilization activated: (Recommended)
 
@@ -42,120 +62,128 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 ### 2. Using Stabilizer Class Directly with OpenCV:
 
-The VidGear's stabilizer class can also work standalone easily with any Computer Vision library such as OpenCV as follows:
+> The VidGear's stabilizer class can also work standalone easily with any Computer Vision library such as OpenCV itself.
 
----
+The suitable example is as follows:
 
-**Note: :bulb: [`Stabilizer Class`](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) Class provide access to the certain parameter which is as follows:**
+:bulb: _Stabilizer Class provides exclusive Attributes and Parameters which can be found [here ➶](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class#attributes-and-parameters-wrench)_.
 
-- **smoothing_radius:**(_int_) to alter averaging window size. It handles the quality of stabilization at the expense of latency and sudden panning. Larger its value, less will be panning, more will be latency and vice-versa. Its default value is `25`.
-
-- **border_size:** (_int_) o change extended border size that compensates for stabilized output video frames motions. Its default value is `0`(no borders).
-
-- **crop_n_zoom:** (_bool_) enables the feature where it crops and zooms frames(to original size) to reduce the black borders from stabilization being too noticeable _(similar to the feature available in Adobe AfterEffects)_. It works in conjunction with the `border_size` parameter, i.e. when this parameter is enabled  `border_size` will be used for cropping border instead of making them. Its default value is `False.`
-
-- **border_type:**(_string_) to change the extended border style. Valid border types are `'black'`, `'reflect'`, `'reflect_101'`, `'replicate'` and `'wrap'`. Its default value is `'black'`
-
-  ***:warning: Altering `border_type` parameter is disabled while `crop_n_zoom` is enable!***
-
-- **logging:**(_boolean_) set this flag to enable/disable error logging essential for debugging. Its default value is `False`.
-
----
 
 ```python
+# import required libraries
 from vidgear.gears.stabilizer import Stabilizer
 import cv2
 
-stream = cv2.VideoCapture(0) #Open any video stream such as live webcam video stream on first index(i.e. 0) device
+# Open suitable video stream, such as webcam on first index(i.e. 0)
+stream = cv2.VideoCapture(0) 
 
-stab = Stabilizer() #initiate stabilizer object with default parameters
+#initiate stabilizer object with default parameters
+stab = Stabilizer()
 
-# infinite loop
+# loop over
 while True:
-	
-	# read frames
-	(grabbed, frame) = stream.read()
 
-	# check if frame empty
-	if not grabbed:
-		#if True break the infinite loop
-		break
-		
-	#send current frame to stabilizer for processing
-	stabilized_frame = stab.stabilize(frame)
-		
-	#hack for stabilizer which is still initializing
-	if stabilized_frame is None:
-		#wait till initialization is not completed
-		continue 
+    # read frames from stream
+    (grabbed, frame) = stream.read()
 
-	#do something with stabilized frame here
-	   
-	# Show output window
-	cv2.imshow("Stabilized Frame", frame)
+    # check for frame if not grabbed
+    if not grabbed:
+      break
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # send current frame to stabilizer for processing
+    stabilized_frame = stab.stabilize(frame)
+    
+    # wait for stabilizer which still be initializing
+    if stabilized_frame is None:
+      continue 
 
-cv2.destroyAllWindows()
+
+    # {do something with the frame here}
+     
+
+    # Show output window
+    cv2.imshow("Stabilized Frame", stabilized_frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+      break
+
 # close output window
+cv2.destroyAllWindows()
+
 #clear stabilizer resources
 stab.clean()
+
 # safely close video stream
 stream.release()
-
 ```
 &nbsp;
 
 ### 3. Real-Time Stabilization with other Gears:
-You can easily use the real-time Video Stabilization with Vidgear's various Gears without any extra effort as follows: 
+
+> VideoGear's stabilizer can be used in conjunction with WriteGear API directly without any compatibility issues.
+
+The suitable example is as follows:
 
 ```python
-# import libraries
-from vidgear.gears import VideoGear
+# import required libraries
+from vidgear.gears.stabilizer import Stabilizer
 from vidgear.gears import WriteGear
 import cv2
 
-stream = VideoGear(source=0, stabilize = True).start() # To open any valid video stream(for e.g device at 0 index)
-writer = WriteGear(output_filename = 'Output.mp4') #Define writer
+# Open suitable video stream
+stream = cv2.VideoCapture("unstabilized_stream.mp4") 
 
-# infinite loop
+#initiate stabilizer object with default parameters
+stab = Stabilizer()
+
+# Define writer with default parameters and suitable output filename for e.g. `Output.mp4`
+writer = WriteGear(output_filename = 'Output.mp4') 
+
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read stabilized frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with stabilized frame here
+    # read frames from stream
+    (grabbed, frame) = stream.read()
 
-        # write stabilized frame to writer
-        writer.write(stabilized_frame)
-	
-	cv2.imshow("Stabilized Frame", frame)
-	# Show output window
+    # check for frame if not grabbed
+    if not grabbed:
+      break
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # send current frame to stabilizer for processing
+    stabilized_frame = stab.stabilize(frame)
+    
+    # wait for stabilizer which still be initializing
+    if stabilized_frame is None:
+      continue 
 
-cv2.destroyAllWindows()
+
+    # {do something with the frame here}
+
+
+    # write stabilized frame to writer
+    writer.write(stabilized_frame)
+     
+    # Show output window
+    cv2.imshow("Stabilized Frame", stabilized_frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+      break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.stop()
+#clear stabilizer resources
+stab.clean()
+
 # safely close video stream
-writer.close()
+stream.release()
+
 # safely close writer
+writer.close()
 ```
 
-
-
-
+&nbsp; 
