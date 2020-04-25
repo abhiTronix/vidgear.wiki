@@ -4,6 +4,8 @@
 
 # Installing FFmpeg binaries for VidGear:
 
+&nbsp;
+
 ### Table of content:
 
 * [Linux System FFmpeg Installation](#linux-ffmpeg-installation)
