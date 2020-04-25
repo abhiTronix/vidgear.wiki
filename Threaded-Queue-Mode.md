@@ -56,8 +56,6 @@ VidGear's videocapture APIs in layman's words employs python [**Multi-threading 
 * ***Disabling Threaded Queue Mode may result in undesired behaviors and bugs such as Non-Blocking frame handling, frame-skipping, etc.** More Insight can be found [here ➶](https://github.com/abhiTronix/vidgear/issues/20#issue-452339596)*.
 ---
 
-&nbsp;
-
 **`THREADED_QUEUE_MODE`** attribute can be used to override this mode to `False`(_disable_) or `True`(_enable_), by passing it to `**options` dictionary parameter of the given API as follows:
 
 ```python
