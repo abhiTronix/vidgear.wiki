@@ -19,7 +19,7 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 ### Table of Contents:
 
-* [**Features**](#features)
+* [**Features**](#features-)
 * [**Important Information**](#warning-important-information)
 * [**Importing**](#importing)
 * [**Usage**](#usage-hammer)
