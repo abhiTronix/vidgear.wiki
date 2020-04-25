@@ -8,6 +8,22 @@
 
 To interface with these modules correctly, PiGear provides a flexible multi-threaded wrapper around complete [****_picamera_****](https://github.com/waveform80/picamera) python library and provides us the ability to exploit its various important parameters like [`brightness, saturation, sensor_mode, iso, exposure, etc.`](https://picamera.readthedocs.io/en/release-1.13/api_camera.html) effortlessly and also supports multiple camera modules such as in case of Raspberry Pi 3/3+ compute modules.
 
+
+&nbsp;
+
+&nbsp;
+
+### Table of Contents:
+
+* [**Important Information**](https://github.com/abhiTronix/vidgear/wiki/PiGear/_edit#important-information-warning)
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Bare-Minimum Example](#1-bare-minimum-example)
+  * [PiGear API with Variable Properties](#2-pigear-api-with-variable-properties)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
+
 &nbsp; 
 
 ---
@@ -19,18 +35,6 @@ To interface with these modules correctly, PiGear provides a flexible multi-thre
 
 * _Because of its exception error-handling, If you pulled Camera cable out accidentally when running PiGear API in your script, it will terminate safely with `SystemError` to save resources, without going into a possible Kernel panic._
 ---
-
-&nbsp;
-
-&nbsp;
-
-### Table of Contents:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage-hammer)
-  * [Bare-Minimum Example](#1-bare-minimum-example)
-  * [PiGear API with Variable Properties](#2-pigear-api-with-variable-properties)
-* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
 
 &nbsp; 
 
