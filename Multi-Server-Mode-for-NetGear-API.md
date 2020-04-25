@@ -28,6 +28,8 @@ This mode can be easily activated through `multiserver_mode` boolean attribute i
 
 &nbsp;
 
+&nbsp;
+
 ---
 
 ### Important Information :warning:
@@ -61,7 +63,6 @@ This mode can be easily activated through `multiserver_mode` boolean attribute i
 &nbsp;
 
 ## Attributes and Parameters:
-
 
 ### Attributes:
 
