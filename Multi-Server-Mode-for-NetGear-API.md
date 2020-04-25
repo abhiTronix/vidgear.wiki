@@ -10,6 +10,24 @@ This mode can be easily activated through `multiserver_mode` boolean attribute i
 
 &nbsp;
 
+&nbsp;
+
+### Table of Contents
+
+* [**Key Features**](#key-features)
+* [**Important Information**](#important-information-warning)
+* [**Attributes and Parameters**](#attributes-and-parameters)
+  * [Attributes](#attributes)
+  * [Parameters](#parameters)
+* [**Usage**](#usage-hammer)
+  * [Multi-Server Mode using OpenCV with NetGear](#multi-server-mode-using-opencv-with-netgear)
+  * [Multi-Server Mode with Custom Message Transfer](#multi-server-mode-with-custom-message-transfer)
+  * [Multi-Server Mode with Custom Filter](#multi-server-mode-with-custom-filter)
+
+&nbsp;
+
+&nbsp;
+
 ### Key Features
 
 * _Enables Multiple Server messaging support with a single client._
@@ -43,20 +61,6 @@ This mode can be easily activated through `multiserver_mode` boolean attribute i
 * _In Multi-Server Mode, If all the connected servers on the network get disconnected, the Client itself automatically exits to save resources._
 
 ---
-
-&nbsp;
-
-&nbsp;
-
-### Table of Contents
-
-* [**Attributes and Parameters**](#attributes-and-parameters)
-  * [Attributes](#attributes)
-  * [Parameters](#parameters)
-* [**Usage**](#usage-hammer)
-  * [Multi-Server Mode using OpenCV with NetGear](#multi-server-mode-using-opencv-with-netgear)
-  * [Multi-Server Mode with Custom Message Transfer](#multi-server-mode-with-custom-message-transfer)
-  * [Multi-Server Mode with Custom Filter](#multi-server-mode-with-custom-filter)
 
 &nbsp;
 
