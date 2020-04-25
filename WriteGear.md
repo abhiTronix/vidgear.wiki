@@ -12,6 +12,23 @@ In addition to this, WriteGear also provides flexible access to [**OpenCV's Vide
 
 &nbsp;  
 
+&nbsp; 
+
+### Table of Contents:
+
+* [**Modes of Operation**](#modes-of-operation)
+* [**Important Information**](#important-information-warning)
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [WriteGear API(Compression Mode: FFmpeg):](#1-writegear-apicompression-mode-ffmpeg)
+  * [WriteGear API(Non-Compression Mode: OpenCV](#2-writegear-apinon-compression-mode-opencv)
+  * [Bonus: Custom FFmpeg Commands in WriteGear API](#bonus-custom-ffmpeg-commands-in-writegear-api)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
+
+&nbsp;
+
 ## Modes of Operation:
 
 **WriteGear primarily operates in the following two modes:**
@@ -27,7 +44,7 @@ In addition to this, WriteGear also provides flexible access to [**OpenCV's Vide
 
 ----
 
-### Important: :warning: 
+### Important Information: :warning: 
 
 * ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
 
@@ -43,20 +60,6 @@ In addition to this, WriteGear also provides flexible access to [**OpenCV's Vide
 &nbsp; 
 
 &nbsp; 
-
-
-### Table of Contents:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage-hammer)
-  * [WriteGear API(Compression Mode: FFmpeg):](#1-writegear-apicompression-mode-ffmpeg)
-  * [WriteGear API(Non-Compression Mode: OpenCV](#2-writegear-apinon-compression-mode-opencv)
-  * [Bonus: Custom FFmpeg Commands in WriteGear API](#bonus-custom-ffmpeg-commands-in-writegear-api)
-* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
-
-&nbsp; 
-
-&nbsp;
 
 
 ## Importing:
