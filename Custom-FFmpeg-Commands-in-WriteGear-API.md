@@ -93,22 +93,22 @@ This opens endless possibilities of exploiting every FFmpeg params within WriteG
 In this example, we will extract and save audio from a URL stream:
 
 ```python
+# import required libraries
 from vidgear.gears import WriteGear
 
 #define a valid url
 url_to_stream = 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
 
-#Define writer
+# Define writer with default parameters
 writer = WriteGear(output_filename = 'Output.mp4', logging = True)  
 
 #format command to convert stream audio as 'output_audio.aac' as list
-ffmpeg_command_to_save_audio = ['-y', '-i', url_to_stream, 'output_audio.aac']
-# `-y` parameter is to overwrite outputfile if exists
+ffmpeg_command_to_save_audio = ['-y', '-i', url_to_stream, 'output_audio.aac'] # `-y` parameter is to overwrite outputfile if exists
 
 #execute FFmpeg command
 writer.execute_ffmpeg_cmd(ffmpeg_command_to_save_audio)
 
-#clean resources
+# safely close writer
 writer.close()
 ```
 
@@ -132,6 +132,7 @@ In this example, we will merge audio with video:
 ---
 
 ```python
+# import required libraries
 from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
@@ -143,55 +144,53 @@ stream = VideoGear(source='input-video.mp4').start()
 #set input audio stream path 
 input_audio = "input-audio.aac"
 
-
-#ready your parameters
+#define your parameters
 output_params = {"-input_framerate":stream.framerate} #output framerate must match source framerate
 
-#define writer
-writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params) #Define writer 
+# Define writer with defined parameters and suitable output filename for e.g. `Output.mp4`
+writer = WriteGear(output_filename = 'Output.mp4', **output_params)
 
-# infinite loop
+# loop over
 while True:
-  
-  frame = stream.read()
-  # read frames
 
-  # check if frame is None
-  if frame is None:
-    #if True break the infinite loop
-    break
-  
-  # do something with frame here
+    # read frames from stream
+    frame = stream.read()
 
-  # write frame to writer
-  writer.write(frame) 
-     
-  # Show output window
-  cv2.imshow("Output Frame", frame)
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-  key = cv2.waitKey(1) & 0xFF
-  # check for 'q' key-press
-  if key == ord("q"):
-    #if 'q' key-pressed break out
-    break
 
-cv2.destroyAllWindows()
+    # {do something with the frame here}
+
+
+    # write frame to writer
+    writer.write(frame)
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
 # safely close video stream
 stream.stop()
 
-#close writer
+# safely close writer
 writer.close()
 
 
-#sleep 1sec as the above video might still be rendering
+#sleep 1 sec as the above video might still be rendering
 time.sleep(1)
 
 
 #format FFmpeg command to generate `Output_with_audio.mp4` by merging input_audio in above rendered `Output.mp4` 
-ffmpeg_command = ['-y', '-i', 'Output.mp4', '-i', input_audio, '-c:v', 'copy', '-c:a', 'copy', '-map', '0:v:0', '-map', '1:a:0', '-shortest', 'Output_with_audio.mp4']
-# `-y` parameter is to overwrite outputfile if exists
+ffmpeg_command = ['-y', '-i', 'Output.mp4', '-i', input_audio, '-c:v', 'copy', '-c:a', 'copy', '-map', '0:v:0', '-map', '1:a:0', '-shortest', 'Output_with_audio.mp4'] # `-y` parameter is to overwrite outputfile if exists
 
 #execute FFmpeg command
 writer.execute_ffmpeg_cmd(ffmpeg_command)
