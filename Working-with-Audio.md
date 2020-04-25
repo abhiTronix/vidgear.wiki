@@ -31,14 +31,14 @@ _**:hand::warning: This Wiki page is limited to WriteGear API's Frame Writer pip
 
 &nbsp;
 
-### Step-1 -  Locate your Sound Card: 
+## Step-1 -  Locate your Sound Card: 
 
 * Note down the Sound Card value using `arecord -L` command on the your Linux terminal. 
 * It may be similar to this  `plughw:CARD=CAMERA,DEV=0`
 
 &nbsp;
 
-### Step-2 - Usage Example:
+## Step-2 - Usage Example:
 
 &nbsp;
 
@@ -57,51 +57,53 @@ _**:hand::warning: This Wiki page is limited to WriteGear API's Frame Writer pip
 In this example code, we will merge the audio from the source device(for e.g Webcam inbuilt mic) to the output of a Video Source(for e.g external webcam) in real time and save it into a valid video output file format(for e.g `.mp4`).
 
 ```python
+# import required libraries
 from vidgear.gears import VideoGear
 from vidgear.gears import WriteGear
 import cv2
 
-# #Open live webcam video stream on first index(i.e. 0) device
-stream = VideoGear(source=0).start() 
+# Open live video stream on webcam at first index(i.e. 0) device
+stream = VideoGear(source=0).start()
 
-# change with your webcam soundcard, plus add additional settings according to your requirements
+# change with your webcam soundcard, plus add additional required FFmpeg parameters for your writer
 output_params = {'-thread_queue_size': '512', '-f': 'alsa', '-ac': '1', '-ar': '48000', '-i': 'plughw:CARD=CAMERA,DEV=0'}  
 
-# create WriteGear  API instance
-writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params) #Define writer 
+# Define writer with defined parameters and suitable output filename for e.g. `Output.mp4
+writer = WriteGear(output_filename = 'Output.mp4', logging = True, **output_params)
 
-# start infinite loop
+# loop over
 while True:
-	
-	frame = stream.read()
-	# read frames
 
-	# check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
-	
-	# do something with frame here
+    # read frames from stream
+    frame = stream.read()
 
-	# write frame to writer
-	writer.write(frame) 
-	   
-	# Show output window
-	cv2.imshow("Output Frame", frame)
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
 
-cv2.destroyAllWindows()
+    # {do something with the frame here}
+
+
+    # write frame to writer
+    writer.write(frame)
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
 # close output window
+cv2.destroyAllWindows()
 
-stream.stop()
 # safely close video stream
-writer.close()
+stream.stop()
+
 # safely close writer
+writer.close()
 ```
 
-
+&nbsp;
