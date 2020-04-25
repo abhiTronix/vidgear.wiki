@@ -10,11 +10,26 @@ This Mode is enabled by default for any input video stream - including Network S
 
 &nbsp;
 
-### What's the importance of Threaded Queue Mode ?
+&nbsp;
+
+### Table of Contents
+
+* [What's the importance of Threaded Queue Mode?](#whats-the-importance-of-threaded-queue-mode)
+* [Features](#features)
+* [Important Information](#warning-important-information)
+* [Manually Disabling/Enabling of Threaded Queue Mode](#manually-disablingenabling-of-threaded-queue-mode)
+
+&nbsp; 
+
+&nbsp; 
+
+### What's the importance of Threaded Queue Mode?
 
 VidGear's videocapture APIs in layman's words employs python [**Multi-threading ➶**](https://docs.python.org/3/library/threading.html) to separate various tasks(such as encoding, decoding) to multiple independent threads. These threads executes different video processing operations at the same time in the background([daemon ➶](https://en.wikipedia.org/wiki/Daemon_(computing))) by overlapping the waiting times. In this way, VidGear APIs keeps on processing frames faster in background regardless of how sluggish is the main python thread in our python application is. But, this approach may have a downside too and may result in undesired effects like frame-skipping, race-condition, etc., _Therefore to prevent these problems, we introduced exclusive **Thread-Queue-Mode** for VidGear, which utilizes thread-safe, memory efficient fixed-size [**deques ➶**](https://docs.python.org/3.8/library/collections.html#collections.deque) with approximately the same O(1) performance in either direction. This monitored `deque` always maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions._
 
 &nbsp;
+
+&nbsp; 
 
 ### Features:
 
@@ -27,6 +42,8 @@ VidGear's videocapture APIs in layman's words employs python [**Multi-threading 
 * _Requires less RAM at due to buffered frames in the `deque`._
 
 &nbsp;
+
+&nbsp; 
 
 ---
 ### :warning: Important Information: 
