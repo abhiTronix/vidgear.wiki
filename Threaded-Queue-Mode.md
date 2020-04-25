@@ -34,12 +34,6 @@ VidGear's videocapture APIs in layman's words employs python [**Multi-threading 
 *  *[**Direct Colorspace conversion**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#there-are-two-ways-to-alter-colorspace) may result in delayed results, only when this mode is activated*
 
 *  *This mode **CANNOT** be applied to Live Hardware Camera Feed/Devices.*
-
-* *This flag is **NOT** supported by ScreenGear & NetGear API as Threaded Queue Mode is essential for their core operations.*
-
-* *This flag DOES **NOT** work with Live Hardware Camera Feed/Devices*
-
-* ***Disabling Threaded Queue Mode may result in undesired behaviors and bugs such as Non-Blocking frame handling, frame-skipping, etc.** More Insight can be found [here ➶](https://github.com/abhiTronix/vidgear/issues/20#issue-452339596)*.
 ---
 
 &nbsp;
@@ -50,7 +44,21 @@ VidGear's videocapture APIs in layman's words employs python [**Multi-threading 
 
 > _To manually alter Threaded Queue Mode mode, VidGear provides **`THREADED_QUEUE_MODE`** attribute for its videocapture APIs._ 
 
-Thereby, **`THREADED_QUEUE_MODE`** attribute can be used to override this mode to `False`(_disable_) or `True`(_enable_), by passing it to `**options` dictionary parameter of the given API as follows:
+&nbsp;
+
+---
+⚠️ Warnings:
+
+* *This **`THREADED_QUEUE_MODE`** attribute DOES **NOT** work with Live Hardware Camera Feed/Devices*
+
+* *This **`THREADED_QUEUE_MODE`** attribute is **NOT** supported by ScreenGear & NetGear API as Threaded Queue Mode is essential for their core operations.*
+
+* ***Disabling Threaded Queue Mode may result in undesired behaviors and bugs such as Non-Blocking frame handling, frame-skipping, etc.** More Insight can be found [here ➶](https://github.com/abhiTronix/vidgear/issues/20#issue-452339596)*.
+---
+
+&nbsp;
+
+**`THREADED_QUEUE_MODE`** attribute can be used to override this mode to `False`(_disable_) or `True`(_enable_), by passing it to `**options` dictionary parameter of the given API as follows:
 
 ```python
 options = {'THREADED_QUEUE_MODE': False} #to disable Threaded Queue Mode. 
