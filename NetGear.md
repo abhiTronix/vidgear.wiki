@@ -18,11 +18,32 @@ NetGear as of now seamlessly supports three ZeroMQ messaging patterns:
 
 _whereas the supported protocol are: `tcp` and `ipc`_.
 
+&nbsp;
+
+&nbsp;
+
+
+### Table of Contents:
+
+* [**Modes of Operation**](#modes-of-operation)
+  * [Primary Modes](#primary-modes)
+  * [Exclusive Modes](#exclusive-modes)
+* [**Important Information**](#important-information-bulb)
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Bare-Minimum Example](#1-bare-minimum-example)
+* [**Advanced Usage**](#advanced-usage)
+  * [Usage with other VidGear Gears](#usage-with-other-vidgear-gears)
+  * [Usage with OpenCV Library](#usage-with-opencv-library)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
 &nbsp; 
+
+&nbsp;
 
 ## Modes of Operation:
 
-### PRIMARY MODES: 
+### Primary Modes: 
 
 NetGear API primarily has two modes of operations:
 
@@ -32,7 +53,7 @@ NetGear API primarily has two modes of operations:
   
 * **Receive Mode:** _which employs `recv()` function to receive frames, sent over the network with *Send Mode* in real-time. The mode sends back confirmation when the frame is received successfully in few patterns. **Activate this mode by setting parameter `receive_mode = True`.**_
 
-### EXCLUSIVE MODES: 
+### Exclusive Modes: 
 
 In addition to these primary modes, NetGear API offers advanced *Exclusive Modes*, each for specific application:
 
@@ -72,21 +93,6 @@ In addition to these primary modes, NetGear API offers advanced *Exclusive Modes
 
 * _Remember to check if settings/parameter at Server(s) end matches with settings at Client end(except `receive_mode` boolean parameter) and vice-versa._
 ---
-
-&nbsp;
-
-&nbsp;
-
-
-### Table of Contents:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage-hammer)
-  * [Bare-Minimum Example](#1-bare-minimum-example)
-* [**Advanced Usage**](#advanced-usage)
-  * [Usage with other VidGear Gears](#usage-with-other-vidgear-gears)
-  * [Usage with OpenCV Library](#usage-with-opencv-library)
-* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
 
 &nbsp; 
 
