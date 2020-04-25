@@ -6,9 +6,27 @@
 
 > This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational requirement. 
 
-The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for error-free, ultrafast frame handling.
+The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for error-free, ultra-fast frame handling.
 
 &nbsp; 
+
+&nbsp; 
+
+### Table of Contents:
+
+* [**Features**](#features)
+* [**Important Information**](#important-information-warning)
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated)
+  * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
+  * [Using Stabilizer Class with other Gears](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization/_edit#3-using-stabilizer-class-with-other-gears)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
+&nbsp; 
+
+&nbsp; 
+
 
 ### Features :
 
@@ -22,6 +40,8 @@ The basic idea behind it is to tracks and save the salient feature array for the
 
 &nbsp; 
 
+&nbsp; 
+
 ---
 ### Important Information: :warning:  
 
@@ -30,19 +50,6 @@ The basic idea behind it is to tracks and save the salient feature array for the
 * *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 
 ---
-
-&nbsp; 
-
-&nbsp; 
-
-### Table of Contents:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage-hammer)
-  * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated)
-  * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
-  * [Using Stabilizer Class with other Gears](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization/_edit#3-using-stabilizer-class-with-other-gears)
-* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
 
 &nbsp; 
 
