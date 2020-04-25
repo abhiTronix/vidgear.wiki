@@ -72,10 +72,10 @@ This feature can be easily activated in NetGear through `'bidirectional_mode'` b
 
 To enable Bi-directional Mode, NetGear API provide following attribute for its [`**option`](netgear#parameters-and-attributes-wrench) dictionary parameter:
 
-* **`bidectional_mode`** (_bool_): This attribute enables Bi-directional Mode for bi-directional data transmission. Its usage is as follows:
+* **`bidirectional_mode`** (_bool_): This attribute enables Bi-directional Mode for bi-directional data transmission. Its usage is as follows:
   
   ```python
-  options = {'bidectional_mode':True} #activates Bi-directional Mode
+  options = {'bidirectional_mode':True} #activates Bi-directional Mode
   ```
 
 
