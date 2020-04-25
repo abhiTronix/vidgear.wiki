@@ -31,12 +31,17 @@
 
 &nbsp; 
 
+&nbsp; 
+
+
 ---
 ### Important :warning:
 
 * *NetGear_Async API is available for Python 3.6 and above versions only.*
 
 * *NetGear_Async API as of now only available with the [Testing Branch](#requirements) only.*
+
+* *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 
 * *It is advised to comprehend [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear) before using this API.*
 ---- 
