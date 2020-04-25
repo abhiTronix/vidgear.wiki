@@ -278,7 +278,7 @@ options = {'flag' : 0, 'copy' : False, 'track' : False}
 stream = VideoGear(source=0).start()
 
 # Define Netgear server at given IP address and define parameters (!!! change following IP address '192.168.x.xxx' with client's IP address !!!)
-server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, logging = True, **options) #
+server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, logging = True, **options)
 
 # loop over until KeyBoard Interrupted
 while True:
