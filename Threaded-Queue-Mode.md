@@ -4,14 +4,29 @@
 
 # Threaded Queue Mode 
 
-Threaded Queue Mode is designed exclusively for some VidGear APIs(_i.e CamGear, ScreenGear, VideoGear, and NetGear(Client's end) too_) for high performance, synchronized and error-free frame handling. This Mode is enabled by default for any input video stream - including Network Streams (_except any realtime Camera Feed/devices_).
+Threaded Queue Mode is designed exclusively for VidGear for its Videocapture and Network APIs(_i.e CamGear, ScreenGear, VideoGear, and NetGear(Client's end)_) for high-performance, synchronized and error-free frame handling with Multi-Threading. 
+
+This Mode is enabled by default for any input video stream - including Network Streams except any real-time Camera Feed/devices.
+
+&nbsp;
+
+### What's the importance of Threaded Queue Mode ?
+
+VidGear APIs in layman's words employs python [**Multi-threading ➶**](https://docs.python.org/3/library/threading.html) to separate various tasks(such as encoding, decoding) to multiple independent threads. These threads executes different video processing operations at the same time in the background([daemon ➶](https://en.wikipedia.org/wiki/Daemon_(computing))) by overlapping the waiting times. In this way, VidGear APIs keeps on processing frames faster in background regardless of how sluggish is the main python thread in our python application is. But, this approach may have a downside too and may result in undesired effects like frame-skipping, race-condition, etc., Therefore to prevent this, _we introduced exclusive **Thread-Queue-Mode** which utilizes thread-safe, memory efficient fixed-size [**deques ➶**](https://docs.python.org/3.8/library/collections.html#collections.deque) with approximately the same O(1) performance in either direction. A monitored `deque` always maintains a fixed-length frame buffer in the memory and blocks the thread if the queue is full, or otherwise pops out the frames synchronously and efficiently without any obstructions._
+
+&nbsp;
 
 ### Features:
 
-* Enables Blocking, Sequential and Threaded LIFO Frame Handling.
-* It Sequentially adds and releases frames to/from deque and handles the overflow of this queue.
-* It utilizes deques that support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same O(1) performance in either direction.
-* Requires less RAM at due to buffered frames in the deque.
+* _Enables Blocking, Sequential and Threaded LIFO Frame Handling._
+
+* _It Sequentially adds and releases frames to/from `deque` and handles the overflow of this queue._
+
+* _It utilizes `deques` that support thread-safe, memory efficient appends and pops from either side with approximately the same O(1) performance in either direction._
+
+* _Requires less RAM at due to buffered frames in the `deque`._
+
+&nbsp;
 
 &nbsp;
 
