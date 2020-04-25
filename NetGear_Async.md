@@ -10,6 +10,26 @@
 
 &nbsp;
 
+&nbsp;
+
+## Table of content:
+* [**Features**](#features)
+* [**Important Information**](#important-information-warning)
+* [**Importing**](#importing)
+* [**Usage**](#usage)
+  * [Requirements](#requirements)
+  * [Basic Usage: (Bare-Minimum)](#basic-usage-bare-minimum)
+  * [Advanced Usage](#advanced-usage)
+    * [1. Using NetGear_Async with flexible parameter control](#1-use-netgear_async-with-flexible-parameter-control)
+    * [2. Use NetGear_Async with custom Server Source (using OpenCV)](#2-use-netgear_async-with-custom-server-source-using-opencv)
+    * [3. Using NetGear_Async with Other gears](#3-use-netgear_async-with-other-gears)
+* [**Attributes and Parameters**](#attributes-and-parameters-wrench)
+  * [NetGear_Async specific parameters](#netgear_async-specific-parameters)
+
+&nbsp;
+
+&nbsp;
+
 ### Features:
 
 * _Uninterrupted network streaming  with excellent system-resources handling and insignificant latency._
@@ -34,7 +54,7 @@
 
 
 ---
-### Important :warning:
+### Important Information :warning:
 
 * *NetGear_Async API is available for Python 3.6 and above versions only.*
 
@@ -44,23 +64,6 @@
 
 * *It is advised to comprehend [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear) before using this API.*
 ---- 
-
-&nbsp;
-
-&nbsp;
-
-## Table of content:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage)
-  * [Requirements](#requirements)
-  * [Basic Usage: (Bare-Minimum)](#basic-usage-bare-minimum)
-  * [Advanced Usage](#advanced-usage)
-    * [1. Using NetGear_Async with flexible parameter control](#1-use-netgear_async-with-flexible-parameter-control)
-    * [2. Use NetGear_Async with custom Server Source (using OpenCV)](#2-use-netgear_async-with-custom-server-source-using-opencv)
-    * [3. Using NetGear_Async with Other gears](#3-use-netgear_async-with-other-gears)
-* [**Attributes and Parameters**](#attributes-and-parameters-wrench)
-  * [NetGear_Async specific parameters](#netgear_async-specific-parameters)
 
 &nbsp;
 
