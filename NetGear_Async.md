@@ -4,8 +4,7 @@
 
 # NetGear_Async API 
 
-> **NetGear_Async is [NetGear  API](https://github.com/abhiTronix/vidgear/wiki/NetGear) on steroids. :fire:**
-> _Upto 1.5~2x times performance boost as compared to [NetGear API]((https://github.com/abhiTronix/vidgear/wiki/NetGear)) at about 1/3rd of memory consumption only._
+> _NetGear_Async can performance boost upto 1.2~2x times as compared to NetGear API at about 1/3 of memory consumption but only at the expense of limited modes and features.._
 
 **NetGear_Async** _is an asynchronous videoframe messaging framework built on [**AsyncIO ZmQ**](https://pyzmq.readthedocs.io/en/latest/api/zmq.asyncio.html) and powered by high-performance asyncio event loop called [**`uvloop`**](https://github.com/MagicStack/uvloop) to achieve unmatchable high-speed and lag-free video streaming over the network with minimal resource constraint. Basically, this API is able to transfer thousands of frames in just a few seconds without causing any significant load on your system._
 
