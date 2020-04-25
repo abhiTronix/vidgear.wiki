@@ -65,6 +65,8 @@ In addition to these primary modes, NetGear API offers advanced *Exclusive Modes
 
 &nbsp; 
 
+&nbsp; 
+
 ---
 ### Important Information: :bulb:  
 
