@@ -6,16 +6,24 @@
 
 The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined values to Camgear class and manually sets all parameters supported by [OpenCV's VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. **The supported dictionary Attributes are as follows:**
 
-:bulb: Special parameter such as [**`THREADED_QUEUE_MODE`**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#2-manually-disablingenabling-of-threaded-queue-mode) is also supported.
 
+&nbsp; 
 
-### Important Note: 
-_Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works. ***To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values or otherwise refer its datasheet(_if available_).***_
+---
+### Important Information: :bulb: 
 
+* _Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#manually-disablingenabling-of-threaded-queue-mode) is also supported._
+
+* _Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works._ 
+
+* _To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values or otherwise refer its datasheet(if available)._
+---
+
+&nbsp; 
 
 
 |Values|Description|
-|--------------------------------------	|--------------------------------------------------------------------------------------------------------------------	|
+|:--------------------------------------:	|:--------------------------------------------------------------------------------------------------------------------	|
 | CAP_PROP_POS_MSEC 	| Current position of the video file in milliseconds. 	|
 | CAP_PROP_POS_FRAMES 	| 0-based index of the frame to be decoded/captured next. 	|
 | CAP_PROP_POS_AVI_RATIO 	| Relative position of the video file: 0=start of the film, 1=end of the film. 	|
@@ -61,3 +69,5 @@ _Remember, Not all parameters are supported by all cameras which is one of the m
 | CAP_PROP_CHANNEL 	| Video input or Channel Number (only for those cameras that support) 	|
 | CAP_PROP_AUTO_WB 	| enable/ disable auto white-balance 	|
 | CAP_PROP_WB_TEMPERATURE 	| white-balance color temperature 	|
+
+&nbsp; 
