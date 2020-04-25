@@ -10,24 +10,11 @@ This class supports tweaking all available parameters/properties supported by Op
 
 &nbsp; 
 
-&nbsp; 
-
-----
-
-### Important: :warning: 
-
-* ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
-
-* *In case WriteGear API fails to detect valid FFmpeg executables on your system, it will automatically switches to this(Non-Compression) Mode.*
-
-----
-
-&nbsp; 
-
 &nbsp;
 
 ### Table of Contents:
 
+* [**Important Information**](#important-information-warning)
 * [**Output Parameters**](#output-parameters)
   * [Supported FOURCC Codecs](#supported-fourcc-codecs)
   * [Supported Parameters](#supported-parameters)
@@ -36,6 +23,22 @@ This class supports tweaking all available parameters/properties supported by Op
 * [**Advanced Usage (Non-Compression Mode)**](#advanced-usage-non-compression-mode)
   * [WriteGear API(Non-Compression Mode) with Variable Output Parameters](#1-writegear-apinon-compression-mode-with-variable-output-parameters)
   * [WriteGear API (Non-Compression Mode) with OpenCV directly](#2-writegear-api-non-compression-mode-with-opencv-directly)
+
+
+
+&nbsp; 
+
+&nbsp; 
+
+----
+
+### Important Information: :warning: 
+
+* ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
+
+* *In case WriteGear API fails to detect valid FFmpeg executables on your system, it will automatically switches to this(Non-Compression) Mode.*
+
+----
 
 &nbsp; 
 
