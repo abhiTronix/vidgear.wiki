@@ -10,7 +10,7 @@ This feature aid us to achieve better control over the compression of the frame 
 
 To enable this feature, NetGear API utilizes **OpenCV's [imencode](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga26a67788faa58ade337f8d28ba0eb19e) & [imdecode](https://docs.opencv.org/3.4/d4/da8/group__imgcodecs.html#ga26a67788faa58ade337f8d28ba0eb19e) methods** in conjunction with its flexible APIs at the Server end and Client end respectively. 
 
-This feature can be easily activated on NetGear API through [`compression_format`](#attributes) _(string)_ and [`compression_format`](#attributes) _(int & list/tuple)_ attributes of its `**option` dictionary parameter at the Server and Client end, during its initialization.
+This feature can be easily activated in NetGear API through [`compression_format`](#attributes) _(string)_ and [`compression_format`](#attributes) _(int & list/tuple)_ attributes of its `**option` dictionary parameter at the Server and Client end, during its initialization.
 
 
 &nbsp;
