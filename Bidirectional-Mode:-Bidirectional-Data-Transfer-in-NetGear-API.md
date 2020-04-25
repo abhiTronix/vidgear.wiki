@@ -2,304 +2,344 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-# Bi-directional Mode: Bidirectional Data Transfer in NetGear API
+# Bi-directional Mode: Bi-directional Data Transfer in NetGear API
 
-**Bi-directional Mode** _provides seamless support for bidirectional data transmission between receiver(client) and sender(server) through bi-directional synchronous messaging patterns such as `zmq.PAIR` (ZMQ Pair Pattern) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply Pattern) along with Video frames. Using this mode the User can now send data(of any datatype) from  `send()` function at Server's end through its **`message`** parameter to Client and `recv()` function's **`return_data`** parameter at Client's end to return data back to Server easily. **This mode can be easily activated through `'bidirectional_mode'` boolean attribute in [**option](netgear#parameters-and-attributes-wrench) dictionary parameter of the Netgear API during its initialization.**_
+> _Bi-directional Mode provides seamless support for bidirectional data transmission between receiver(client) and sender(server) along with Video frames, through various synchronous messaging patterns such as `zmq.PAIR` (ZMQ Pair Pattern) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply Pattern)._
 
-&nbsp;
+### Bi-directional Data Transfer
 
-### Key Features:
-* enables seamless bi-directional data transmission 
-* Support for `zmq.PAIR` & `zmq.REQ/zmq.REP` messaging patterns only.
-* Support for sending data of any datatype.
-* Minimum hassle and extremely easy to enable and use.
-
-&nbsp;
-
-
----
-
-### Important :warning:
-
-* **In Bi-directional Mode:**
-  * _`zmq.PAIR` (ZMQ Pair) & `zmq.REQ/zmq.REP` (ZMQ Request/Reply) are only supported messaging patterns. Accessing this mode with any other messaging pattern will result in **ValueError**._
-  * _**[_Multi-Server mode_](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) is NOT supported with this mode due to incompatibility. :warning: If both modes enabled at the same time then Bi-directional Mode will be DISABLED automatically.**_
-
-*  **Bi-directional Mode will lead to additional LATENCY depending upon the size/amount of the data being transfer bidirectionally. User discretion is advised.**
-
----
-&nbsp;
-
-## Attributes & Parameters:
-
-### Attributes:
-**To enable this exclusive Bi-directional Mode, NetGear API currently provide following attribute of the [**option](netgear#parameters-and-attributes-wrench) dictionary parameters:**
-
-* **`bidectional_mode`** (_bool_): This attribute enables Bi-directional Mode for bi-directional data transmission. Its usage is as follows:
-    ```python
-    options = {'bidectional_mode':True} #activates Bi-directional Mode
-    ```
-    **:bulb: See its usage example [below](#usage)**
-
-### Parameters:
-**To send data bidirectionally, NetGear API provides following two exclusive parameters:**
-
-* **`message`:** **[For Server-end only]** enables us to send data(_of any datatype_) directly to `recv()` function at Client's end through `send()` function. **See its usage example [below](#usage)**
-
-* **`return_data`:** **[For Client-end only]** enables us to send data(_of any datatype_) directly to `send()` function at Server's through `recv()` function. **See its usage example [below](#usage)**
-
-&nbsp;
-
-# Usage:
-
-
-&nbsp;
-
-## Bidirectional Data Transfer
-
-_In these examples, we will be bi-directionally transferring data in NetGear API by implementing real-time forward and reverse communication between Server's and Client's end. This can be visualized as follows:_
+In Bi-directional Mode, the data is transferred bi-directionally data by implementing real-time forward and reverse communication between Server's and Client's end in NetGear API. This can be visualized as follows:
 
 <h3 align="center">
   <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/bidir.png" alt="Bi-directional Mode" width="80%"/>
 </h3>
 
-_Also, we will be utilizing `send()` function at Server's end for sending data through its `message` parameter to Client and `recv()` function's `return_data` parameter at Client's end to return data back to Server, all using `zmq.REQ/zmq.REP` messaging pattern._
+In this mode, We will utilize `send()` function at Server's end for sending data through its `message` parameter to Client and `recv()` function's `return_data` parameter at Client's end to return data back to Server, all while transferring frames in real-time.
+
+This feature can be easily activated in NetGear through `'bidirectional_mode'` boolean attribute of its [`**option`](netgear#parameters-and-attributes-wrench) dictionary parameter, during its initialization.
+
+&nbsp;
+
+&nbsp;
+
+### Table of Contents
+
+* [**Key Features**](#key-features)
+* [**Important Information**](#important-information-warning)
+* [**Attributes and Parameters**](#attributes-and-parameters)
+  * [Attributes](#attributes)
+  * [Parameters](#parameters)
+* [**Usage**](#usage-hammer)
+  * [Bare-Minimum example](#bare-minimum-example)
+  * [Bi-Directional Mode with Custom IP Address](#bi-directional-mode-with-custom-ip-address)
+
+&nbsp;
+
+&nbsp;
+
+### Key Features:
+
+* _enables seamless bi-directional data transmission._
+
+* _Support for `zmq.PAIR` & `zmq.REQ/zmq.REP` messaging patterns only._
+
+* _Support for sending data of any datatype._
+
+* _Minimum hassle and extremely easy to enable and use._
+
+
+&nbsp;
+
+&nbsp;
+
+---
+### Important Information :warning:
+
+* _In Bi-directional Mode, `zmq.PAIR`(ZMQ Pair) & `zmq.REQ/zmq.REP`(ZMQ Request/Reply) are only supported messaging patterns. Accessing this mode with any other messaging pattern will instantly result in `ValueError`._
+
+* _[Multi-Server mode](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API) is NOT supported due to incompatibility. If both modes enabled at the same time then this Mode will be DISABLED automatically._
+
+* _Bi-directional Mode may lead to additional LATENCY depending upon the size/amount of the data being transfer bidirectionally. User discretion is advised._
+---
+
+&nbsp;
+
+&nbsp;
+
+## Attributes & Parameters:
+
+### Attributes:
+
+To enable Bi-directional Mode, NetGear API provide following attribute for its [`**option`](netgear#parameters-and-attributes-wrench) dictionary parameter:
+
+* **`bidectional_mode`** (_bool_): This attribute enables Bi-directional Mode for bi-directional data transmission. Its usage is as follows:
+  
+  ```python
+  options = {'bidectional_mode':True} #activates Bi-directional Mode
+  ```
+
+
+### Parameters:
+
+To send data bidirectionally, NetGear API provides two exclusive parameters as follows:
+
+* `message`: **[For Server-end only]** enables us to send data(_of any datatype_) directly through `send()` function at Server's end. 
+
+* `return_data`: **[For Client-end only]** enables us to send data(_of any datatype_) back directly through `recv()` function at Client's end.
+
+:bulb: _Remember you can send any type of data of any datatype for example, `dict, list, tuple, string, int etc` in this mode!_
+
+
+
+&nbsp;
+
+&nbsp;
+
+# Usage:
 
 &nbsp;
 
 ## Bare-Minimum example
 
-**Note :writing_hand::** For the sake of simplicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. **But remember that we can send any data of any valid datatypes(_such as list, dict etc._) using this mode !**
+:bulb: _For the sake of simplicity, we will be utilizing a simple text(_string_) as data in this bare minimum example. **But remember that we can send any data of any valid datatypes(_such as list, dict etc._) bidirectionally using Bi-directional mode !**_
 
 
-### A. Server End:(Bare-Minimum example)
+### A. Server End:(Bare-Minimum Example)
 
 Open your favorite terminal and execute the following python code:
 
-**Note::bulb:** _You can end streaming anytime on both server and client-side by pressing [Ctrl+C] on your keyboard!_ 
+**Tip :bulb: :** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
 
-options = {'bidirectional_mode': True} #activate bidirectional mode
+# open any valid video stream(for e.g `test.mp4` file)
+stream = VideoGear(source='test.mp4').start()
 
-stream = VideoGear(source='test.mp4').start() #Open any video stream
-server = NetGear(pattern = 1, logging = True, **options) #Define netgear server and `zmq.REQ/zmq.REP` messaging pattern
+# activate bidirectional mode
+options = {'bidirectional_mode': True} 
 
-# infinite loop until [Ctrl+C] is pressed
+#Define Netgear Server with defined parameters
+server = NetGear(pattern = 1, logging = True, **options) 
+
+# loop over until KeyBoard Interrupted
 while True:
-	try: 
-		frame = stream.read()
-		# read frames
 
-		# check if frame is None
-		if frame is None:
-			#if True break the infinite loop
-			break
+  try: 
 
-		# do something with frame here
+     # read frames from stream
+    frame = stream.read()
 
-		#prepare data to be sent
-		target_data = 'Hello, I am a Server.'
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-		# send frame & data and also recieve data from client
-		recv_data = server.send(frame, message = target_data)
+    # {do something with the frame here}
 
-		#print data just recieved from client
-		if not(recv_data is None): print(recv_data)
-	
-	except KeyboardInterrupt:
-		#break the infinite loop
-		break
+    # prepare data to be sent(a simple text in our case)
+    target_data = 'Hello, I am a Server.'
+
+    # send frame & data and also receive data from Client
+    recv_data = server.send(frame, message = target_data)
+
+    # print data just received from Client
+    if not(recv_data is None): 
+      print(recv_data)
+  
+  except KeyboardInterrupt:
+    break
 
 # safely close video stream
 stream.stop()
+
 # safely close server
 server.close()
 ```
+
 ### B. Client End:(Bare-Minimum example)
 
 Then open another terminal on the same system and execute the following python code and see the output:
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import NetGear
 import cv2
 
-options = {'bidirectional_mode': True} #activate bidirectional mode
+# activate bidirectional mode
+options = {'bidirectional_mode': True} 
 
-#define netgear client with `receive_mode = True` and same parameters as server
-client = NetGear(pattern = 1, receive_mode = True, logging = True, **options)
+#define Netgear Client with `receive_mode = True` and defined parameter
+client = NetGear(receive_mode = True, pattern = 1, logging = True, **options)
 
-# infinite loop
+# loop over
 while True:
-	#prepare data to be sent
-	target_data = "Hi, I am a Client here."
 
-	# receive data from server and also send our data
-	data = client.recv(return_data = target_data)
+    #prepare data to be sent
+    target_data = "Hi, I am a Client here."
 
-	# check if data is None
-	if data is None:
-		#if True break the infinite loop
-		break
+    # receive data from server and also send our data
+    data = client.recv(return_data = target_data)
 
-	#extract server_data & frame from data
-	server_data, frame = data
+    # check for data if None
+    if data is None:
+        break
 
-	# also check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
+    # extract server_data & frame from data
+    server_data, frame = data
 
-	# print recieved server data
-	if not(server_data is None): print(server_data)
+    # again check for frame if None
+    if frame is None:
+        break
 
+    # {do something with the extracted frame and data here}
 
+    # lets print extracted server data
+    if not(server_data is None): 
+        print(server_data)
 
-	# do something with frame here
+    # Show output window
+    cv2.imshow("Output Frame", frame)
 
-
-
-	# Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
 
 # close output window
 cv2.destroyAllWindows()
+
 # safely close client
 client.close()
 ```
 
 &nbsp; 
 
-## 2. Advanced Bi-Directional Mode implementation with Custom IP Address:
-
-**Tip:bulb:: Remember you can send any type of data of any datatype for example, `dict, list, tuple,string, int etc` in this mode!**
+&nbsp; 
 
 
-_In this example, we will be sending data bi-directionally using NetGear API along with frames from Server-end to Client-end. The **Client will be a common PC/Laptop System(to visualize frames received)**  whereas **Raspberry Pi with a Camera Module attached for capturing frames will act as our Server**. Both these devices/systems are interconnected on the same network._
+## Bi-Directional Mode with Custom IP Address:
+
+
+In this example, we will be sending data bi-directionally along with frames between Server-end and Client-end using Bi-Directional mode in NetGear API. The *Client will be a common PC/Laptop System(to visualize frames received)*  whereas _Raspberry Pi with a Camera Module attached for capturing frames will act as our **Server**_. Both these devices/systems are interconnected on the same network and identified with different IP addresses.
 
 
 ### A. Client's End:
 
-**Open a terminal on the System(a Client, where you want to display the input frames received from the Server) and execute the following python code:** _Also, Remember the IP-address of this system(required at Server's end) by executing the command: `hostname -I` and also replace it in the following code._
+Open a terminal on the System _(a Client, where you want to display the frames received from the Server)_ and execute the following python code: 
+
+:bulb: _Remember to note the IP-address of this system(required at Server's end) by executing the command: `hostname -I` in your terminal and also replace it in the following code._
 
 ```python
-# import libraries
+# import required libraries
 from vidgear.gears import NetGear
 import cv2
 
-#enable bidirectional mode
-options = {'bidirectional_mode': True}
+# activate bidirectional mode
+options = {'bidirectional_mode': True} 
 
-#change following IP address '192.168.x.xxx' with yours
-client = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, receive_mode = True, logging = True, **options) #Define netgear client at Server IP address.
+# Define Netgear Client at given IP address and define parameters (!!! change following IP address '192.168.x.xxx' with yours !!!)
+client = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, receive_mode = True, logging = True, **options)
 
-# infinite loop
+# loop over
 while True:
 
-	#prepare data to be sent
-	target_data = "Hi, I am a Client here."
+    #prepare data to be sent
+    target_data = "Hi, I am a Client here."
 
-	# receive frames & data from server and also send our data
-	data = client.recv(return_data = target_data)
+    # receive data from server and also send our data
+    data = client.recv(return_data = target_data)
 
-	# check if data is None
-	if data is None:
-		#if True break the infinite loop
-		break
+    # check for data if None
+    if data is None:
+        break
 
-	#extract server_data & frame from data
-	server_data, frame = data
+    # extract server_data & frame from data
+    server_data, frame = data
 
-	# also check if frame is None
-	if frame is None:
-		#if True break the infinite loop
-		break
+    # again check for frame if None
+    if frame is None:
+        break
 
-	# print recieved server data
-	if not(server_data is None): print(server_data)
+    # {do something with the extracted frame and data here}
 
+    # lets print recieved server data
+    if not(server_data is None): 
+        print(server_data)
 
+    # Show output window
+    cv2.imshow("Output Frame", frame)
 
-	# do something with frame here
-
-
-
-	# Show output window
-	cv2.imshow("Output Frame", frame)
-
-	key = cv2.waitKey(1) & 0xFF
-	# check for 'q' key-press
-	if key == ord("q"):
-		#if 'q' key-pressed break out
-		break
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
 
 # close output window
 cv2.destroyAllWindows()
+
 # safely close client
 client.close()
 ```
 
 ### B. Server End:
-**Now, Open the terminal on another System _(In this example, a Raspberry Pi with Camera Module)_ and execute the following python code:** _Also, remember to replace the IP address in the following code with Client's IP address copied earlier_
 
-**Tip::bulb:** _You can end streaming anytime on both Server and Client by pressing [Ctrl+C] on your keyboard at Server's end!_ 
+Now, Open the terminal on another System _(a Server, a Raspberry Pi with Camera Module)_ and execute the following python code:
+
+:warning: _Remember to replace the IP address in the following code with Client's IP address copied earlier_
+
+**Tip :bulb: :** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_  
 
 ```python
-# import libraries
-from vidgear.gears import NetGear
+# import required libraries
+from vidgear.gears import VideoGear
 from vidgear.gears import PiGear
-import cv2
 
-# Define PiGear parameters
-options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0} # define tweak parameters
+# add various Picamera tweak parameters to dictionary
+options = {"hflip": True, "exposure_mode": "auto", "iso": 800, "exposure_compensation": 15, "awb_mode": "horizon", "sensor_mode": 0}
 
-# open PiGear stream
-stream = PiGear(resolution=(320, 240), framerate=60, time_delay=1,  logging = True, **options).start() # define various attributes and start the stream
+# open pi video stream with defined parameters
+stream = PiGear(resolution=(640, 480), framerate=60, logging=True, **options).start() 
 
-#enable bidirectional mode
-options = {'bidirectional_mode': True}
+# activate bidirectional mode
+options = {'bidirectional_mode': True} 
 
-#change following IP address '192.168.x.xxx' with yours
-server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, receive_mode = False, logging = True, **options) #Define netgear server at your system IP address.
+# Define Netgear server at given IP address and define parameters (!!! change following IP address '192.168.x.xxx' with client's IP address !!!)
+server = NetGear(address = '192.168.x.xxx', port = '5454', protocol = 'tcp',  pattern = 1, logging = True, **options) #
 
-# infinite loop until [Ctrl+C] is pressed
+# loop over until KeyBoard Interrupted
 while True:
-	try: 
-		frame = stream.read()
-		# read frames
 
-		# check if frame is None
-		if frame is None:
-			#if True break the infinite loop
-			break
+  try: 
 
-		# do something with frame here
+     # read frames from stream
+    frame = stream.read()
 
-		#prepare data to be sent
-		target_data = 'Hello, I am a Server.'
+    # check for frame if Nonetype
+    if frame is None:
+        break
 
-		# send frame & data and also recieve data from client
-		recv_data = server.send(frame, message = target_data)
+    # {do something with the frame here}
 
-		#print data just recieved from client
-		if not(recv_data is None): print(recv_data)
-	
-	except KeyboardInterrupt:
-		#break the infinite loop
-		break
+    # prepare data to be sent(a simple text in our case)
+    target_data = 'Hello, I am a Server.'
+
+    # send frame & data and also receive data from Client
+    recv_data = server.send(frame, message = target_data)
+
+    # print data just received from Client
+    if not(recv_data is None): 
+      print(recv_data)
+  
+  except KeyboardInterrupt:
+    break
 
 # safely close video stream
 stream.stop()
+
 # safely close server
 server.close()
 ```
+
+&nbsp; 
