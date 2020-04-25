@@ -47,7 +47,7 @@ VidGear's videocapture APIs in layman's words employs python [**Multi-threading 
 &nbsp;
 
 ---
-⚠️ Warnings:
+### ⚠️ Warnings:
 
 * *This **`THREADED_QUEUE_MODE`** attribute DOES **NOT** work with Live Hardware Camera Feed/Devices*
 
