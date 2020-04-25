@@ -13,7 +13,7 @@
 &nbsp;
 
 ## Table of content:
-* [**Features**](#features)
+* [**Features**](#features-)
 * [**Important Information**](#important-information-warning)
 * [**Importing**](#importing)
 * [**Usage**](#usage)
