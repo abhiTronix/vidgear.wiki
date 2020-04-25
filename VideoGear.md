@@ -10,10 +10,11 @@ Furthermore, VideoGear API can provide internal access to both [CamGear](CamGear
 
 &nbsp;
 
+---
 ### Tip: :bulb:  
 
 * *It is advised to turn logging parameter ON (i.e `logging = True`) on the first run, to easily identify runtime errors!*
-
+---
 
 &nbsp; 
 
