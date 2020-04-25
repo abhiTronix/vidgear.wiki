@@ -371,7 +371,7 @@ Also finally, be sure videoconvert outputs into BGR format. For example as follo
 
 ### How to play YouTube Live Stream and Video in CamGear API?
 
-**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/CamGear#2-camgear-api-with-live-youtube-piplineing-using-video-url).
+**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/CamGear#2-camgear-api-with-live-youtube-pipelining-using-video-url).
 
 &nbsp;
 
@@ -468,8 +468,8 @@ Also finally, be sure videoconvert outputs into BGR format. For example as follo
 
 **Answer:** 
 
-In Compression Mode: See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegear-apicompression-mode-with-opencv-directly).
-In Non-Compression Mode: See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-writegear-classnon-compression-mode-with-opencv-directly).
+In Compression Mode: See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#3-writegear-api-compression-mode-with-opencv-directly).
+In Non-Compression Mode: See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#2-writegear-api-non-compression-mode-with-opencv-directly).
 
 
 &nbsp;
@@ -478,7 +478,7 @@ In Non-Compression Mode: See [this example ➶](https://github.com/abhiTronix/vi
 
 ### What FFmpeg encoders, features and parameters are supported by WriteGear in compression mode?
 
-**Answer:** See [Output Parameters ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only).
+**Answer:** See [Output Parameters ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameters).
 
 &nbsp;
 
@@ -486,7 +486,7 @@ In Non-Compression Mode: See [this example ➶](https://github.com/abhiTronix/vi
 
 ### What OpenCV FOURCC, features and parameters are supported by WriteGear in non-compression mode?
 
-**Answer:** See [Output Parameters ➶](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#output-parametersnon-compression-mode-only).
+**Answer:** See [Output Parameters ➶](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV#output-parameters).
 
 &nbsp;
 
@@ -540,7 +540,7 @@ writer = WriteGear(output_filename="out.mp4", compression_mode = True, logging =
 
 ### How to use specific hardware encoder in WriteGear?
 
-**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-use-hardware-encoders-with-writegear-apicompression-mode).
+**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#1-using-hardware-encoders-with-writegear-api-compression-mode).
 
 &nbsp;
 
@@ -558,7 +558,7 @@ writer = WriteGear(output_filename="out.mp4", compression_mode = True, logging =
 
 ### How to separate and merge audio from/to video?
 
-**Answer:** See [these examples ➶](https://github.com/abhiTronix/vidgear/wiki/Custom-FFmpeg-Commands-in-WriteGear-API#a-basic-example-separating-audio-from-a-video).
+**Answer:** See [these examples ➶](https://github.com/abhiTronix/vidgear/wiki/Custom-FFmpeg-Commands-in-WriteGear-API#usage).
 
 &nbsp;
 
@@ -576,11 +576,11 @@ writer = WriteGear(output_filename="out.mp4", compression_mode = True, logging =
 
 ### What FFmpeg encoders, features and parameters are supported by WriteGear in compression mode?
 
-**Answer:** WriteGear allows us to exploit almost all available parameters(`framerate, bitrate, codecs, format, and size, etc.`) supported by FFmpeg, effortlessly and flexibly. To provide this functionality, WriteGear contains `**output_param` dictionary parameter, [see its usage here ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameterscompression-mode-only)
+**Answer:** WriteGear allows us to exploit almost all available parameters(`framerate, bitrate, codecs, format, and size, etc.`) supported by FFmpeg, effortlessly and flexibly. To provide this functionality, WriteGear contains `**output_param` dictionary parameter, [see its usage here ➶](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#output-parameters)
 
 Best of all, WriteGear grants the freedom to play with any FFmpeg parameter with its exclusive custom Command function(see this [example wiki ➶](https://github.com/abhiTronix/vidgear/wiki/Custom-FFmpeg-Commands-in-WriteGear-API#custom-ffmpeg-commands-in-writegear-api)), while handling all errors robustly.
 
-If an FFmpeg feature/parameter doesn't work for you then [report an issue ➶](https://github.com/abhiTronix/vidgear/wiki/Reporting-Issue#report-the-issue).
+If an FFmpeg feature/parameter doesn't work for you then [report an issue ➶](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#reporting-an-issue).
 
 &nbsp;
 
@@ -618,7 +618,7 @@ whereas the **supported protocol are:** _**`tcp` and `ipc`**_.
 
 ### What are different modes of operations in NetGear API?
 
-**Answer:** See [Modes of Operation ➶](https://github.com/abhiTronix/vidgear/wiki/netgear#modes-of-operation).
+**Answer:** See [Modes of Operation ➶](https://github.com/abhiTronix/vidgear/wiki/NetGear#modes-of-operation).
 
 &nbsp;
 
@@ -637,7 +637,7 @@ whereas the **supported protocol are:** _**`tcp` and `ipc`**_.
 
 ### How to send data along with frames in Multi-Server Mode?
 
-**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#2-advanced-multi-server-mode-implementation-with-custom-message-transfer-and-filter-support).
+**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API#multi-server-mode-with-custom-message-transfer).
 
 &nbsp;
 
@@ -880,7 +880,7 @@ If still it doesn't work for you then [report an issue ➶](https://github.com/a
 
 ### How to define area on screen with ScreenGear?
 
-**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/ScreenGear#2-screengear-with-flexible-parameter-control).
+**Answer:** See [this example ➶](https://github.com/abhiTronix/vidgear/wiki/ScreenGear#2-screengear-with-flexible-parameters-control).
 
 &nbsp;
 
