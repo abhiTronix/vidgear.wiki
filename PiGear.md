@@ -15,7 +15,7 @@ To interface with these modules correctly, PiGear provides a flexible multi-thre
 
 ### Table of Contents:
 
-* [**Important Information**](https://github.com/abhiTronix/vidgear/wiki/PiGear/_edit#important-information-warning)
+* [**Important Information**](#important-information-warning)
 * [**Importing**](#importing)
 * [**Usage**](#usage-hammer)
   * [Bare-Minimum Example](#1-bare-minimum-example)
