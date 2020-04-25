@@ -38,6 +38,8 @@ All VideoCapture Gears namely CamGear, PiGear, ScreenGear, and VideoGear support
 
 &nbsp; 
 
+&nbsp; 
+
 ---
 ### :warning: Important Information:
 
