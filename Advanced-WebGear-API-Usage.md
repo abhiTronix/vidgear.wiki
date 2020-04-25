@@ -11,15 +11,15 @@ _This is a continuation of the [WebGear API](https://github.com/abhiTronix/vidge
 
 ### Table of content:
 
-* [A. Performance Tweaks](#a-performance-tweaks-racing_car)
+* [**A. Performance Tweaks**](#a-performance-tweaks-racing_car)
   * [A.1 Bare Minimum example with performance tweaks](#a1-bare-minimum-example-with-performance-tweaks) 
-* [B. Routing Tables Customizations](#b-routing-tables-customizations-pen)
+* [**B. Routing Tables Customizations**](#b-routing-tables-customizations-pen)
   * [B.1 Using WebGear with Custom Mounting Points](#b1-using-webgear-with-custom-mounting-points)
   * [B.2 Using WebGear with Custom Webpages Routes](#b2-using-webgear-with-custom-webpages-routes)
-* [C. Altering Data-Files](#c-altering-data-files-scissors)
+* [**C. Altering Data-Files**](#c-altering-data-files-scissors)
   * [C.1 Rules for Altering Data Files](#c1-page_with_curl-rules-for-altering-data-files)
   * [C.2 Rules for Altering Data Folders](#c2-page_with_curl-rules-for-altering-data-folders)
-* [D. Bonus](#d-bonus)
+* [**D. Bonus**](#d-bonus)
   * [D.1 Using WebGear API with the Raspberry Pi camera module](#d1-using-webgear-api-with-the-raspberry-pi-camera-module)
   * [D.2 Using WebGear API with real-time Video Stabilization enabled](#d2-using-webgear-api-with-real-time-video-stabilization-enabled)
 
