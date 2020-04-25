@@ -12,6 +12,23 @@
 
 VidGear now provides real-time Video Stabilization with minimalistic latency and at the expense of little to no additional computational power requirement with [Stabilizer Class](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class). The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. **This stabilization feature in VideoGear can be activated with [`stabilize`](https://github.com/abhiTronix/vidgear/wiki/VideoGear-Class#attributes-and-parameters-wrench) boolean flag during initialization.**
 
+
+&nbsp;
+
+&nbsp;
+
+### Table of Contents:
+
+* [**Features**](#features)
+* [**Important Information**](#warning-important-information)
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated-recommended)
+  * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
+  * [Using Stabilizer Class with other Gears](#3-using-stabilizer-class-with-other-gears)
+
+&nbsp;
+
 &nbsp;
 
 ### Features :
@@ -26,6 +43,8 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 &nbsp;
 
+&nbsp;
+
 ---
 ### :warning: Important Information:
 
@@ -33,18 +52,6 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 * *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 ---
-
-&nbsp;
-
-&nbsp;
-
-### Table of Contents:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage-hammer)
-  * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated-recommended)
-  * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
-  * [Using Stabilizer Class with other Gears](#3-using-stabilizer-class-with-other-gears)
 
 &nbsp;
 
