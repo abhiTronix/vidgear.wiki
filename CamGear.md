@@ -10,10 +10,27 @@ To implement these tasks, CamGear API provides a flexible, high-level multi-thre
 
 Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Queue-Mode) for ultra-fast, error-free and synchronized frame handling.
 
+&nbsp;
+
+&nbsp;  
+
+### Table of Contents:
+
+* [**Important Information**](#important-information-bulb)
+* [**Importing**](#importing)
+* [**Usage**](#usage-hammer)
+  * [Bare-Minimum Example](#1-bare-minimum-example)
+  * [Camgear API with Live Youtube Pipelining using Video URL](#2-camgear-api-with-live-youtube-pipelining-using-video-url)
+  * [CamGear API with Variable Properties](#3-camgear-api-with-variable-properties)
+  * [Camgear API with Colorspace Manipulation for Video Source](#4-camgear-api-with-colorspace-manipulation-for-video-source)
+* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
+
 &nbsp; 
 
+&nbsp;
+
 ---
-### Important :bulb:  
+### Important Information: :bulb:  
 
 * :warning: ***CamGear API will throw `RuntimeError` if source provided is invalid!***
 
@@ -24,21 +41,6 @@ Furthermore, CamGear relies exclusively on [**Threaded Queue mode**](Threaded-Qu
 
 
 &nbsp;
-
-&nbsp;
-
-
-### Table of Contents:
-
-* [**Importing**](#importing)
-* [**Usage**](#usage-hammer)
-  * [Bare-Minimum Example](#1-bare-minimum-example)
-  * [Camgear API with Live Youtube Pipelining using Video URL](#2-camgear-api-with-live-youtube-pipelining-using-video-url)
-  * [CamGear API with Variable Properties](#3-camgear-api-with-variable-properties)
-  * [Camgear API with Colorspace Manipulation for Video Source](#4-camgear-api-with-colorspace-manipulation-for-video-source)
-* [**Parameters and Attributes**](#parameters-and-attributes-wrench)
-
-&nbsp; 
 
 &nbsp;
 
