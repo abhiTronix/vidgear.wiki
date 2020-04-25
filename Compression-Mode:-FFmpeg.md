@@ -14,28 +14,9 @@ Best of all, WriteGear grants the freedom to play with any FFmpeg parameter with
 
 &nbsp; 
 
-----
-
-### Important: :warning: 
-
-
-* *WriteGear **MUST** requires FFmpeg executables for its Compression capabilities.* ***Follow this [WIKI Page ➶](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for its installation.***
-
-* *In case WriteGear API fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), **it will automatically fallback to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).***
-
-* ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
-
-* *Heavy resolution multimedia files take time to render which can last up to _~.1-to-2 secs_, Kindly wait till the function terminates itself and **DO NOT** try to kill the process instead.*
-
-----
-
-
-&nbsp; 
-
-&nbsp;
-
 ### Table of Contents:
 
+* [**Important Information**](#important-information-warning)
 * [**Output Parameters**](#output-parameters)
   * [Supported Parameters](#supported-parameters)
   * [Supported Encoders](#supported-encoders)
@@ -47,6 +28,25 @@ Best of all, WriteGear grants the freedom to play with any FFmpeg parameter with
   * [Using hardware encoders with WriteGear API (Compression Mode)](#1-using-hardware-encoders-with-writegear-api-compression-mode)
   * [WriteGear API (Compression Mode) with other Gears](#2-writegear-api-compression-mode-with-other-gears)
   * [WriteGear API (Compression Mode) with OpenCV directly](#3-writegear-api-compression-mode-with-opencv-directly)
+
+&nbsp; 
+
+&nbsp;
+
+----
+
+### Important Information: :warning: 
+
+* *WriteGear **MUST** requires FFmpeg executables for its Compression capabilities.* ***Follow this [WIKI Page ➶](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for its installation.***
+
+* *In case WriteGear API fails to detect valid FFmpeg executables on your system(even if Compression Mode is enabled), **it will automatically fallback to [Non-Compression Mode](https://github.com/abhiTronix/vidgear/wiki/Non-Compression-Mode:-OpenCV).***
+
+* ***DO NOT** feed frames to WriteGear with different dimensions or channels!, otherwise WriteGear will exit with `ValueError`.*
+
+* *Heavy resolution multimedia files take time to render which can last up to _~.1-to-2 secs_, Kindly wait till the function terminates itself and **DO NOT** try to kill the process instead.*
+
+----
+
 
 &nbsp; 
 
