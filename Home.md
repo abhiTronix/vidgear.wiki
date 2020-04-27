@@ -42,7 +42,7 @@ Each of these APIs is exclusively designed to handle/control different device-sp
 
   * [**NetGear:**](netgear) _Targets flexible video-frames and data transfer between interconnecting systems over the network._
   
-  * **Asynchronous Network Gears:**
+  * **Asynchronous I/O Network Gears:**
 
     * [**WebGear:**](webgear) _ASGI Video Server that transfers live video frames to any web browser on the network._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
     * [**NetGear_Async**](NetGear_Async) _Fast, Memory-Efficient Asyncio video-frame messaging framework._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
