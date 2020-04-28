@@ -42,16 +42,16 @@ Each of these APIs is exclusively designed to handle/control different device-sp
 
   * [**NetGear:**](netgear) _Targets flexible video-frames and data transfer between interconnecting systems over the network._
   
-  * **Asynchronous I/O Network Gears:**
+  * **Asynchronous I/O Network Gears:**<img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
-    * [**WebGear:**](webgear) _ASGI Video Server that transfers live video frames to any web browser on the network._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
-    * [**NetGear_Async**](NetGear_Async) _Fast, Memory-Efficient Asyncio video-frame messaging framework._ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+    * [**WebGear:**](webgear) _ASGI Video Server that transfers live video frames to any web browser on the network._
+    * [**NetGear_Async**](NetGear_Async) _Fast, Memory-Efficient Asyncio video-frame messaging framework._ 
 
 &nbsp;
 
 ## Need Help?
 
-* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting) _(Recommended)_ <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* [**FAQ & Troubleshooting**](https://github.com/abhiTronix/vidgear/wiki/FAQ-&-Troubleshooting) _(Recommended)_ 
 * [**Contribution Guidelines**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#contributing-guidlines)
 * [**Gitter Community channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 * [**Reporting an Issue**](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md#reporting-an-issue)
