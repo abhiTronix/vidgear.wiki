@@ -53,31 +53,6 @@ from vidgear.gears import PiGear
 
 ## Usage: :hammer:
 
-&nbsp; 
-
----
-
-### Warning :warning: 
-
-Due to a recently discovered [**logic bug**](https://github.com/abhiTronix/vidgear/issues/113) in the `PiGear` color conversion, that makes PiGear try to perform said operation even though no colorspace was defined and thereby resulting in following [**Error**](https://github.com/abhiTronix/vidgear/issues/113#issue-577321725):
-```sh
-PiGear :: ERROR :: an integer is required (got type NoneType)
-```
-
-**Solution:** Luckily, This bug is already patched in [**`testing`**](https://github.com/abhiTronix/vidgear/tree/development#option-3-clone-the-repository) branch which can be cloned and thereby can installed easily as follows:
-
-```sh
-git clone https://github.com/abhiTronix/vidgear.git
-cd vidgear
-git checkout testing
-sudo pip install .
-cd
-```
-
----
-
-&nbsp; 
-
 ### 1. Bare-Minimum Example:
 
 ```python
