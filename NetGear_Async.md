@@ -58,8 +58,6 @@ NetGear_Async is an asyncio videoframe messaging framework built on [`zmq.asynci
 
 * *NetGear_Async API is available for Python 3.6 and above versions only.*
 
-* *NetGear_Async API as of now only available with the [Testing Branch](#requirements) only.*
-
 * *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 
 * *It is advised to comprehend [NetGear API](https://github.com/abhiTronix/vidgear/wiki/NetGear) before using this API.*
@@ -88,15 +86,9 @@ from vidgear.gears.asyncio import NetGear_Async
 
 ### Requirements
 
-* ***Python 3.6+ already installed.***
-
-* **Clone and install the testing branch as follows:**
+* **Install VidGear with asyncio support:**
   ```sh
-  git clone https://github.com/abhiTronix/vidgear.git
-  cd vidgear
-  git checkout testing
-  sudo pip3 install .[asyncio] #install all necessary asyncio requirements
-  cd
+  $ pip install vidgear[asyncio]
   ```
 
 &nbsp;
