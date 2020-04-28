@@ -18,8 +18,6 @@ In simple words, WebGear can **acts as robust Live Video Streaming Server that t
 
 * *WebGear API is available for Python 3.6 and above versions only.*
 
-* *WebGear API as of now only available with the [Testing Branch](#requirements) only.*
-
 * *It is advised to enable logging (`logging = True`) on the first run, to easily identify any runtime errors.*
 ----
 
@@ -146,15 +144,9 @@ _The WebGear API by default uses simple & elegant **Bootstrap's [Cover template]
 
 ## Requirements
 
-* **Python 3.6+ already installed.**
-
-* **Clone and install the testing branch as follows:**
+* **Install VidGear with asyncio support:**
   ```sh
-  git clone https://github.com/abhiTronix/vidgear.git
-  cd vidgear
-  git checkout testing
-  sudo pip3 install .[asyncio] #install all necessary asyncio requirements
-  cd
+  $ pip install vidgear[asyncio]
   ```
 
 * **ASGI Server:** You'll also need to install an ASGI Server to run following WebGear usage examples, and by default WebGear ships the state-of-the-art [**`uvicorn`**](http://www.uvicorn.org/) Server. ***But you can also use other ASGI server such as [`daphne`](https://github.com/django/daphne/), or [`hypercorn`](https://pgjones.gitlab.io/hypercorn/) with it.***
