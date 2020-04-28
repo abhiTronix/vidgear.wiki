@@ -30,7 +30,7 @@
 
 **WebGear Topics:**
 
-* [**Advanced WebGear API Usage**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage) <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+* [**Advanced WebGear API Usage**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage)
 
 **NetGear Topics:**
 * [**Multi-Server Mode for NetGear API**](https://github.com/abhiTronix/vidgear/wiki/Multi-Server-Mode-for-NetGear-API)
