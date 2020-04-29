@@ -28,7 +28,7 @@
 **Stabilization Topics:**
 * [**Real time Video Stabilization**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#real-time-video-stabilization-with-vidgear)
 
-**WebGear Topics:**
+**WebGear Topics:** <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
 
 * [**Advanced WebGear API Usage**](https://github.com/abhiTronix/vidgear/wiki/Advanced-WebGear-API-Usage)
 
