@@ -12,7 +12,7 @@
 
 ### Become Stargazer :star:
 
-***If you think VidGear library is helpful and would like to help in return - then you can be a :star2:[STARGAZER](https://github.com/abhiTronix/vidgear/stargazers):star2:. By starring this project, you're making it easier for others to find & trust this library. Thank you.***
+***If you think VidGear library is helpful and would like to help in return - then you can be a :star2:[stargazer](https://github.com/abhiTronix/vidgear/stargazers):star2:. By starring this project, you're making it easier for others to find & trust this library. Thank you.***
 
 ### Donate ❤️  
 
