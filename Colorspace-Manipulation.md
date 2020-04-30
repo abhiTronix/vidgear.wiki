@@ -62,7 +62,7 @@ The following table exhibits conversion-values for a default `BGR` colorspace so
 
 :bulb: _You can directly substitute these conversion values in **`colorspace`**(string) parameter of the respective videocapture API._
 
-| Supported Conversions Values | Description |
+| Supported Conversion Values | Description |
 |:----:|:----| 
 | COLOR_BGR2BGRA     | BGR to BGRA |
 | COLOR_BGR2RGBA     | BGR to RGBA |
