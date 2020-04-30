@@ -169,7 +169,7 @@ stream.stop()
 
     > A new Internal Threaded Timer is introduced in PiGear API to handle any hardware failures/frozen threads robustly. 
 
-    This Timer will keep active track of the frozen threads and will exit safely if any failure occurs at a particular timeout value. The given timeout value for this Timer can be controlled manually using following exclusive dictionary attribute:
+    This Timer will keep active track of the frozen-threads/failures and will exit safely at a particular timeout value, only if any I/O failure occurs. The given timeout value for this Timer can be controlled directly using following exclusive dictionary attribute:
 
     * **`HWFAILURE_TIMEOUT`**: can be used to control the maximum waiting time _(in seconds)_ before the Internal Threaded Timer exits with a `SystemError` to save resources. Its value can only be between `1.0` _(min)_ and `10.0` _(max)_ and its default value is `2.0`. It usage is as follows: 
 
