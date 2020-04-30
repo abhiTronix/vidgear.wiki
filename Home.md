@@ -32,7 +32,7 @@ Each of these APIs is exclusively designed to handle/control different device-sp
   * [**CamGear:**](camgear) _Targets various IP-USB-Cameras/Network-Streams/YouTube-Video-URL._
   * [**PiGear:**](pigear) _Targets various Raspberry Pi Camera Modules._
   * [**ScreenGear:**](screengear) _Enables ultra-fast Screen Casting._    
-  * [**VideoGear:**](videogear) _A common API with Video Stabilizer wrapper._  
+  * [**VideoGear:**](videogear) _A common API with [Video Stabilizer](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class) wrapper._  
 
 **B. VideoWriter Gear:**
 
