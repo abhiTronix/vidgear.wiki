@@ -126,9 +126,9 @@ In this example, we will merge audio with video:
 
 * You already have a separate video(i.e `'input-video.mp4'`) and audio(i.e `'input-audio.aac'`) files.
 
-* Both these Audio and Video files are of equal durations.
+* Both these Audio and Video files are of equal duration.
 
-* Compression Mode is enabled [`compression_mode = True`](https://github.com/abhiTronix/vidgear/wiki/Compression-Mode:-FFmpeg#compression-mode-built-upon-ffmpeg).
+* **FFmpeg installed:** Follow this [WIKI](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation) for FFmpeg installation on your machine.
 ---
 
 ```python
