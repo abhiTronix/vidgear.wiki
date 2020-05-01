@@ -109,7 +109,7 @@ Just provide the YouTube Video's URL as a string to its `source` parameter and e
 
 ---
 
-_:warning: Due to a [bug](https://github.com/skvark/opencv-python/issues/204), If you're using PyPi installed [`opencv-python`](https://pypi.org/project/opencv-python/), instead of [official OpenCV Binaries](https://github.com/opencv/opencv), then **you must need to install the latest `opencv-python` or `opencv-contrib-python` binaries ([v4.1.1.26 or above](https://github.com/skvark/opencv-python/releases/latest)) on your machine to run this code without any errors as follows:**_
+_:warning: Due to a [bug](https://github.com/skvark/opencv-python/issues/204), If you're using PyPi installed [`opencv-python`](https://pypi.org/project/opencv-python/), instead of [**official OpenCV Binaries**](https://github.com/opencv/opencv), then **you must need to install the latest `opencv-python` or `opencv-contrib-python` binaries ([v4.1.1.26 or above](https://github.com/skvark/opencv-python/releases/latest)) on your machine to run this code without any errors as follows:**_
 
 ```sh
 sudo pip3 install -U opencv-python       #or install opencv-contrib-python similarly
@@ -160,19 +160,13 @@ stream.stop()
 
 ### 3. CamGear API with Variable Properties:
 
-> CamGear API supports various [*source tweak parameters*](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters#supported-camgear-input-parameters-values) available within OpenCV's [VideoCapture API properties](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). 
+> CamGear API supports various [*source tweak parameters*](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Source-Attribute-Values#supported-camgear-source-attribute-values) available within OpenCV's [VideoCapture API properties](https://docs.opencv.org/master/d4/d15/group__videoio__flags__base.html#gaeb8dd9c89c10a5c63c139bf7c4f5704d). 
 
 These source tweak parameters can be applied to stream when it's being initiated through its `**option` dictionary parameter. The complete example is as follows:
 
 ---
 
-#### Important Note: :warning: 
-
-* _Remember, not all of the OpenCV parameters are supported by all cameras. Each camera type, from android cameras to USB cameras to professional ones offers a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and therefore works._
-
-* _Therefore, To check parameter values supported by your webcam, you can hook your camera to a Linux machine and use command *`v4l2-ctl -d 0 --list-formats-ext` (where 0 is the index of the given camera)* to list the supported video parameters and their values **OR** directly refer to the device corresponding **datasheet**, if available._
-
-* ***:bulb: All the supported parameters can be found in [this Wiki](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters).***
+***:bulb: All the supported parameters can be found in [this Wiki](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Source-Attribute-Values#supported-camgear-source-attribute-values).***
 
 ---
 
