@@ -27,8 +27,6 @@ The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGea
 
 * _To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values or otherwise refer its datasheet(if available)._
 
-* _Also, Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#manually-disablingenabling-of-threaded-queue-mode) is also supported._
-
 ---
 
 
