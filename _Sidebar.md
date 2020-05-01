@@ -44,7 +44,7 @@
 * [**FFmpeg Installation**](https://github.com/abhiTronix/vidgear/wiki/FFmpeg-Installation)
 
 **CamGear Topics:**
-* [**Supported CamGear API Input Parameters**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Input-Parameters)
+* [**Supported CamGear Source Attribute Values**](https://github.com/abhiTronix/vidgear/wiki/Supported-CamGear-Source-Attribute-Values#supported-camgear-source-attribute-values)
 
 **Bonus Topics:**
 * [**Colorspace Manipulation**](https://github.com/abhiTronix/vidgear/wiki/Colorspace-Manipulation#colorspace-manipulation)
