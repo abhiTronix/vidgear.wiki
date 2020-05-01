@@ -12,7 +12,7 @@ The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGea
 
 ### Table of Contents:
 
-* [**Important Information**](#important-information-bulb)
+* [**Important Information**](#important-information-warning)
 * [**Supported Attributes**](#supported-attributes)
 * [**Usage Example**](#usage-example)
 
@@ -21,13 +21,14 @@ The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGea
 &nbsp; 
 
 ---
-### Important Information: :bulb: 
-
-* _Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#manually-disablingenabling-of-threaded-queue-mode) is also supported._
+### Important Information: :warning: 
 
 * _Remember, Not all parameters are supported by all cameras which is one of the most troublesome parts of the OpenCV library. Each camera type, from android cameras to USB cameras to professional ones offer a different interface to modify its parameters. Therefore there are many branches in OpenCV code to support as many of them, but of course, not all possible devices are covered and thereby works._ 
 
 * _To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values or otherwise refer its datasheet(if available)._
+
+* _Also, Special parameter such as [`THREADED_QUEUE_MODE`](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode#manually-disablingenabling-of-threaded-queue-mode) is also supported._
+
 ---
 
 
