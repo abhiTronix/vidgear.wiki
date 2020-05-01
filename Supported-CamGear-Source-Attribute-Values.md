@@ -2,10 +2,21 @@
   <img src="https://abhitronix.github.io/img/vidgear/vidgear logo.svg" alt="VidGear Logo" width="50%"/>
 </h1>
 
-# Supported CamGear Input Parameters Values
+# Supported CamGear Source Attribute Values
 
-The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined values to Camgear class and manually sets all parameters supported by [OpenCV's VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) to the input video stream. This attribute provides us the flexibility to manipulate input webcam video stream directly without any hassle. **The supported dictionary Attributes are as follows:**
+The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGear#parameters-and-attributes-wrench) dictionary parameter that helps us to pass user-defined attributes supported by [OpenCV's VideoCapture API](https://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html#a57c0e81e83e60f36c83027dc2a188e80) to the input source stream. This attribute provides us the flexibility to manipulate Source properties directly without any hassle. 
 
+&nbsp; 
+
+&nbsp; 
+
+### Table of Contents:
+
+* [**Important Information**](#important-information-bulb)
+* [**Supported Attributes**](#supported-attributes)
+* [**Usage Example**](#usage-example)
+
+&nbsp; 
 
 &nbsp; 
 
@@ -19,8 +30,14 @@ The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGea
 * _To check parameter values supported by your webcam, you can hook your camera to your Linux machine and use the command `v4l2-ctl -d 0 --list-formats-ext` (where 0 is an index of the given camera) to list the supported video parameters and their values or otherwise refer its datasheet(if available)._
 ---
 
+
 &nbsp; 
 
+&nbsp; 
+
+## Supported Attributes
+
+**The supported dictionary Attributes values are as follows:**
 
 |Values|Description|
 |:--------------------------------------:	|:--------------------------------------------------------------------------------------------------------------------	|
@@ -69,5 +86,13 @@ The CamGear API's [`**option`](https://github.com/abhiTronix/vidgear/wiki/CamGea
 | CAP_PROP_CHANNEL 	| Video input or Channel Number (only for those cameras that support) 	|
 | CAP_PROP_AUTO_WB 	| enable/ disable auto white-balance 	|
 | CAP_PROP_WB_TEMPERATURE 	| white-balance color temperature 	|
+
+&nbsp; 
+
+&nbsp; 
+
+## Usage Example:
+
+* [**CamGear API with Variable Properties**](https://github.com/abhiTronix/vidgear/wiki/CamGear#3-camgear-api-with-variable-properties)
 
 &nbsp; 
