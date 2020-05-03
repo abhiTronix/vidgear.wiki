@@ -288,7 +288,7 @@ writer.close()
 
 &nbsp;
 
-:warning: _This example is just conveying the idea on how to use FFmpeg's hardware encoders with WriteGear API in Compression mode, which **MAY NOT** suits your system. Kindly use suitable parameters based your supported system and FFmpeg configurations only._
+:warning: _This example is just conveying the idea on how to use FFmpeg's hardware encoders with WriteGear API in Compression mode, which **MAY/MAY NOT** suits your system. Kindly use suitable parameters based your supported system and FFmpeg configurations only._
 
 &nbsp;
 
