@@ -198,7 +198,7 @@ while True:
     writer.write(gray)
 
     # Show output window
-    cv2.imshow("Output Frame", frame)
+    cv2.imshow("Output Gray Frame", gray)
 
     # check for 'q' key if pressed
     key = cv2.waitKey(1) & 0xFF
@@ -254,7 +254,7 @@ while True:
     writer.write(gray)
 
     # Show output window
-    cv2.imshow("Output Frame", frame)
+    cv2.imshow("Output Gray Frame", gray)
 
     # check for 'q' key if pressed
     key = cv2.waitKey(1) & 0xFF
