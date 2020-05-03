@@ -401,7 +401,7 @@ while True:
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
     # write gray frame to writer
-    writer.write(frame)
+    writer.write(gray)
 
     # Show output window
     cv2.imshow("Output Frame", frame)
@@ -457,7 +457,7 @@ while True:
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
     # write gray frame to writer
-    writer.write(frame)
+    writer.write(gray)
 
     # Show output window
     cv2.imshow("Output Frame", frame)
