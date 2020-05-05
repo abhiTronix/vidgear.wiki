@@ -181,10 +181,10 @@ while True:
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
     # write gray frame to writer
-    writer.write(frame)
+    writer.write(gray)
 
     # Show output window
-    cv2.imshow("Output Frame", frame)
+    cv2.imshow("Output Gray Frame", gray)
 
     # check for 'q' key if pressed
     key = cv2.waitKey(1) & 0xFF
