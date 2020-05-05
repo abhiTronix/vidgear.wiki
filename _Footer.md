@@ -10,7 +10,7 @@
 
 * ***Always be sure to read our [Contribution Guidelines](https://github.com/abhiTronix/vidgear/blob/testing/contributing.md)  before opening an Pull-Request to VidGear.***
 
-### Become Stargazer :star:
+### Become Stargazer :star2: 
 
 ***If you think VidGear library is helpful and would like to help in return - then you can be a :star2:[stargazer](https://github.com/abhiTronix/vidgear/stargazers):star2:. By starring this project, you're making it easier for others to find & trust this library. Thank you.***
 
