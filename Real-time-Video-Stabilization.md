@@ -21,7 +21,6 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 * [**Features**](#features-)
 * [**Important Information**](#warning-important-information)
-* [**Importing**](#importing)
 * [**Usage**](#usage-hammer)
   * [Using VideoGear Class with stabilization activated](#1-using-videogear-class-with-stabilization-activated-recommended)
   * [Using Stabilizer Class Directly with OpenCV](#2-using-stabilizer-class-directly-with-opencv)
