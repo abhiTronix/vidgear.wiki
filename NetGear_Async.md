@@ -274,7 +274,7 @@ import cv2, asyncio
 server = NetGear_Async(logging = True)
 
 #Create a async frame generator as custom source
-async def my_frame_generator(self):
+async def my_frame_generator():
 
         #Open any video stream such as live webcam video stream on first index(i.e. 0) device
         stream = cv2.VideoCapture(0) 
