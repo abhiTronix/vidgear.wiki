@@ -68,8 +68,8 @@ from vidgear.stabilizer import Stabilizer
 
 ## Usage: :hammer: 
 
-### 1. Using VideoGear Class with stabilization activated
-[**See here for details and complete example ➶**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer-)
+### 1. Using VideoGear Class with stabilization activated _(Recommended)_
+[**See here for details and complete example ➶**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer)
 ### 2. Using Stabilizer Class Directly with OpenCV
 [**See here for details and complete example ➶**](https://github.com/abhiTronix/vidgear/wiki/Real-time-Video-Stabilization#2-using-stabilizer-class-directly-with-opencv)
 ### 3. Using Stabilizer Class with other Gears
