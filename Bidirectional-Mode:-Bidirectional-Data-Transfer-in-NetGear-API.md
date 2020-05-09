@@ -31,9 +31,9 @@ This feature can be easily activated in NetGear through `'bidirectional_mode'` b
   * [Parameters](#parameters)
 * [**Usage**](#usage-hammer)
   * [Bare-Minimum example](#bare-minimum-example)
-* [**Advanced Usage**]()
+* [**Advanced Usage**](#advanced-usage)
   * [Bi-Directional Mode with Custom IP Address](#bi-directional-mode-with-custom-ip-address)
-  * [Bi-directional Mode - Bidirectional frames transfer]()
+  * [Bi-directional Mode - Bidirectional frames transfer](#bi-directional-mode---bidirectional-frames-transfer)
 
 &nbsp;
 
