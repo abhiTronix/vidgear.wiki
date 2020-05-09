@@ -31,7 +31,9 @@ This feature can be easily activated in NetGear through `'bidirectional_mode'` b
   * [Parameters](#parameters)
 * [**Usage**](#usage-hammer)
   * [Bare-Minimum example](#bare-minimum-example)
+* [**Advanced Usage**]()
   * [Bi-Directional Mode with Custom IP Address](#bi-directional-mode-with-custom-ip-address)
+  * [Bi-directional Mode - Bidirectional frames transfer]()
 
 &nbsp;
 
@@ -218,8 +220,11 @@ client.close()
 
 &nbsp; 
 
+# Advanced Usage
 
-## Bi-Directional Mode with Custom IP Address:
+&nbsp; 
+
+## Bi-Directional Mode with Custom IP Address
 
 
 In this example, we will be sending data bi-directionally along with frames between Server-end and Client-end using Bi-Directional mode in NetGear API. The *Client will be a common PC/Laptop System(to visualize frames received)*  whereas _Raspberry Pi with a Camera Module attached for capturing frames will act as our **Server**_. Both these devices/systems are interconnected on the same network and identified with different IP addresses.
@@ -340,6 +345,156 @@ stream.stop()
 
 # safely close server
 server.close()
+```
+
+&nbsp; 
+
+&nbsp; 
+
+## Bi-directional Mode - Bidirectional frames transfer
+
+---
+
+### Warning :warning:
+This feature is only available in development branch. Kindly clone and thereby install it as follows:
+
+```sh
+  $ git clone https://github.com/abhiTronix/vidgear.git
+  $ cd vidgear
+  $ git checkout development
+  $ pip install .[asyncio]           # installs all required dependencies including asyncio 
+```
+---
+
+In this example we will be sending Video frames _(3D numpy arrays)_ of same video bidirectionally, for testing its real-time performance. This feature is ideal for applications like real-time video chatting with NetGear. 
+
+
+### A. Server End:(Bare-Minimum Example)
+
+Open your favourite terminal and execute the following python code:
+
+**Tip :bulb: :** _You can end streaming anytime by pressing **`[Ctrl+C]`/`[⌘+C]`** on your keyboard!_ 
+
+```python
+# import required libraries
+from vidgear.gears import VideoGear
+from vidgear.gears import NetGear
+import numpy as np
+import cv2
+
+# open any valid video stream(for e.g `test.mp4` file)
+stream = VideoGear(source='test.mp4').start()
+
+# activate bidirectional mode
+options = {'bidirectional_mode': True} 
+
+#Define Netgear Server with defined parameters
+server = NetGear(pattern = 1, logging = True, **options) 
+
+# loop over until KeyBoard Interrupted
+while True:
+
+  try: 
+
+     # read frames from stream
+    frame = stream.read()
+
+    # check for frame if Nonetype
+    if frame is None:
+        break
+
+    # {do something with the frame here}
+
+    # prepare data to be sent(a simple text in our case)
+    target_data = 'Hello, I am a Server.'
+
+    # send frame & data and also receive data from Client
+    recv_data = server.send(frame, message = target_data)
+
+    # check data just received from Client is of numpy datatype
+    if not(recv_data is None) and isinstance(recv_data, np.ndarray): 
+
+      # {do something with received numpy array here}
+
+      # Let's show it on output window
+      cv2.imshow("Output Frame", recv_data)
+      key = cv2.waitKey(1) & 0xFF
+  
+  except KeyboardInterrupt:
+    break
+
+# safely close video stream
+stream.stop()
+
+# safely close server
+server.close()
+```
+
+### B. Client End:(Bare-Minimum example)
+
+Then open another terminal on the same system and execute the following python code and see the output:
+
+```python
+# import required libraries
+from vidgear.gears import NetGear
+from vidgear.gears import VideoGear
+import cv2
+
+# activate bidirectional mode
+options = {'bidirectional_mode': True} 
+
+# again open the same video stream
+stream = VideoGear(source='test.mp4').start()
+
+#define Netgear Client with `receive_mode = True` and defined parameter
+client = NetGear(receive_mode = True, pattern = 1, logging = True, **options)
+
+# loop over
+while True:
+
+     # read frames from stream
+    frame = stream.read()
+
+    # check for frame if Nonetype
+    if frame is None:
+        break
+
+    # receive data from server and also send our data
+    data = client.recv(return_data = frame)
+
+    # check for data if None
+    if data is None:
+        break
+
+    # extract server_data & frame from data
+    server_data, frame = data
+
+    # again check for frame if None
+    if frame is None:
+        break
+
+    # {do something with the extracted frame and data here}
+
+    # lets print extracted server data
+    if not(server_data is None): 
+        print(server_data)
+
+    # Show output window
+    cv2.imshow("Output Frame", frame)
+
+    # check for 'q' key if pressed
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
+
+# close output window
+cv2.destroyAllWindows()
+
+# safely close video stream
+stream.stop()
+
+# safely close client
+client.close()
 ```
 
 &nbsp; 
