@@ -144,8 +144,8 @@ options = {"frame_size_reduction": 40, "frame_jpeg_quality": 80, "frame_jpeg_opt
 #initialize WebGear app  
 web = WebGear(source = "foo.mp4", logging = True, **options) #enable source i.e. `test.mp4` and enable `logging` for debugging 
 
-#append new route
-web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) #mount another folder called `test` located at `/home/foo/.vidgear/test`
+#append new route i.e. mount another folder called `test` located at `/home/foo/.vidgear/test` directory
+web.routes.append(Mount('/test', app=StaticFiles(directory='/home/foo/.vidgear/test'), name="test")) 
 
 #run this app on Uvicorn server at address http://0.0.0.0:8000/
 uvicorn.run(web(), host='0.0.0.0', port=8000)
