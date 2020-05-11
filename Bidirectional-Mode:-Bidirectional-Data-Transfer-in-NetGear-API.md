@@ -417,7 +417,7 @@ while True:
       # {do something with received numpy array here}
 
       # Let's show it on output window
-      cv2.imshow("Output Frame", recv_data)
+      cv2.imshow("Received Frame", recv_data)
       key = cv2.waitKey(1) & 0xFF
   
   except KeyboardInterrupt:
