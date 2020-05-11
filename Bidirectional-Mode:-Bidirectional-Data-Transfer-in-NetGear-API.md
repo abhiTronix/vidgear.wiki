@@ -366,7 +366,7 @@ This feature is only available in development branch. Kindly clone and thereby i
 ```
 ---
 
-In this example we will be sending Video frames _(3D numpy arrays)_ of same video bidirectionally, for testing its real-time performance. This feature is ideal for applications like real-time video chatting with NetGear. 
+In this example we will be sending Video frames _(3D numpy arrays)_ of the **same videostream** bidirectionally, for testing its real-time performance. This feature is ideal for applications like real-time video chatting with NetGear. 
 
 
 ### A. Server End:(Bare-Minimum Example)
