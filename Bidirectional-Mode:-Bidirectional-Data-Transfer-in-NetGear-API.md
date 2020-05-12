@@ -379,6 +379,7 @@ Open your favourite terminal and execute the following python code:
 # import required libraries
 from vidgear.gears import VideoGear
 from vidgear.gears import NetGear
+from vidgear.gears.helper import reducer
 import numpy as np
 import cv2
 
@@ -402,6 +403,9 @@ while True:
     # check for frame if Nonetype
     if frame is None:
         break
+
+    #reducer frames size if you want more performance otherwise comment this line
+    frame = reducer(frame, percentage = 40) #reduce frame by 40%
 
     # {do something with the frame here}
 
@@ -438,6 +442,7 @@ Then open another terminal on the same system and execute the following python c
 # import required libraries
 from vidgear.gears import NetGear
 from vidgear.gears import VideoGear
+from vidgear.gears.helper import reducer
 import cv2
 
 # activate bidirectional mode
@@ -458,6 +463,9 @@ while True:
     # check for frame if Nonetype
     if frame is None:
         break
+
+    #reducer frames size if you want more performance otherwise comment this line
+    frame = reducer(frame, percentage = 40) #reduce frame by 40%
 
     # receive data from server and also send our data
     data = client.recv(return_data = frame)
