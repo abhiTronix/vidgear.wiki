@@ -356,12 +356,12 @@ server.close()
 ---
 
 ### Warning :warning:
-This feature is only available in development branch. Kindly clone and thereby install it as follows:
+This feature is only available in our testing branch. Kindly clone and thereby install it as follows:
 
 ```sh
   $ git clone https://github.com/abhiTronix/vidgear.git
   $ cd vidgear
-  $ git checkout development
+  $ git checkout testing
   $ pip install .[asyncio]           # installs all required dependencies including asyncio 
 ```
 ---
