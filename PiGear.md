@@ -4,7 +4,7 @@
 
 # PiGear API
 
-> This is just a placeholder. PiGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/pigear
+> This is just a placeholder. PiGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/pigear/overview/
 
 &nbsp; 
 
