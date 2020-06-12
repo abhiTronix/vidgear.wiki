@@ -4,7 +4,7 @@
 
 # WriteGear API
 
-> This is just a placeholder. WriteGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/overview/
+> This is just a placeholder. WriteGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/introduction/
 
 &nbsp; 
 
