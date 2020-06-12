@@ -8,36 +8,36 @@
 
 &nbsp;
 
-# Usage
+## Usage
  
-## Basic Usage: (Bare-Minimum)
+### Basic Usage: (Bare-Minimum)
 
 > This is just a placeholder. NetGear_Async Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear_async/usage/
 
 &nbsp;
 
 
-# Advanced Usage
+## Advanced Usage
 
-## 1. Use NetGear_Async with flexible parameter control
-
-> This is just a placeholder. NetGear_Async Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear_async/usage/
-
-&nbsp; 
-
-## 2. Use NetGear_Async with custom Server Source _(using OpenCV)_
+### 1. Use NetGear_Async with flexible parameter control
 
 > This is just a placeholder. NetGear_Async Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear_async/usage/
 
 &nbsp; 
 
-## 3. Use NetGear_Async with Other gears
+### 2. Use NetGear_Async with custom Server Source _(using OpenCV)_
 
 > This is just a placeholder. NetGear_Async Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear_async/usage/
 
 &nbsp; 
 
-# Attributes and Parameters: :wrench: 
+### 3. Use NetGear_Async with Other gears
+
+> This is just a placeholder. NetGear_Async Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear_async/usage/
+
+&nbsp; 
+
+## Attributes and Parameters: :wrench: 
 
 > This is just a placeholder. NetGear_Async Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear_async/params/
 
