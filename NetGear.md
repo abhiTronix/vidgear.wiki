@@ -12,7 +12,7 @@
 
 ## Bare-Minimum Example:
 
-> This is just a placeholder. NetGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear/usage/
+> This is just a placeholder. It has been moved to https://abhitronix.github.io/vidgear/gears/netgear/usage/
 
 &nbsp; 
 
@@ -20,16 +20,16 @@
 
 ## Usage with other VidGear Gears:
 
-> This is just a placeholder. NetGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear/usage/
+> This is just a placeholder. It has been moved to https://abhitronix.github.io/vidgear/gears/netgear/usage/
 
 &nbsp; 
 
 ## Usage with OpenCV Library:
 
-> This is just a placeholder. NetGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear/usage/
+> This is just a placeholder. It has been moved to https://abhitronix.github.io/vidgear/gears/netgear/usage/
 
 &nbsp; 
 
 ## Parameters and Attributes: :wrench: 
 
-> This is just a placeholder. NetGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/netgear/params/
+> This is just a placeholder. It has been moved to https://abhitronix.github.io/vidgear/gears/netgear/params/
