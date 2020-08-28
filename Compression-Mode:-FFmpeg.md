@@ -56,7 +56,6 @@
 ### 2. WriteGear API (Compression Mode) with other Gears: 
 
 > This is just a placeholder. It has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/usage
-
 &nbsp; 
 
 ### 3. WriteGear API (Compression Mode) with OpenCV directly: 
