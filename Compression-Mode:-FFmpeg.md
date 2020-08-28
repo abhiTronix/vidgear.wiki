@@ -4,8 +4,7 @@
 
 # Compression Mode: Built upon FFmpeg
 
-> This is just a placeholder. WriteGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression
-
+> This is just a placeholder. WriteGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/overview/
 &nbsp;
 
 
