@@ -17,7 +17,7 @@
 ### Auxiliary Classes:
 * [**Stabilizer Class**](https://abhitronix.github.io/vidgear/gears/stabilizer/overview/)
 
-### Help <img src="https://raw.githubusercontent.com/abhiTronix/Imbakup/master/Images/new.gif" />
+### Help
 * [**FAQ & Troubleshooting**](https://abhitronix.github.io/vidgear/help/get_help/#frequently-asked-questions)
 * [**Contribution Guidelines**](https://abhitronix.github.io/vidgear/contribution/)
 * [**Gitter channel**](https://gitter.im/vidgear/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) 
