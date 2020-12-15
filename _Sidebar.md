@@ -1,4 +1,6 @@
-## [VidGear Docs](https://abhitronix.github.io/vidgear)
+## VidGear Docs (Migrated)
+
+![](https://i.imgur.com/vzfudju.gif)
 
 ### [Gears:](https://abhitronix.github.io/vidgear/gears/)
 
