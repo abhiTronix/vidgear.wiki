@@ -61,135 +61,19 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 ### 1. Using VideoGear Class with stabilization activated: (Recommended)
 
-* [**See Complete Usage Example Here ➶**](https://github.com/abhiTronix/vidgear/wiki/VideoGear#2-using-real-time-video-stabilizer-)
+* [**See Complete Usage Example Here ➶**](https://abhitronix.github.io/vidgear/latest/gears/stabilizer/usage/#using-videogear-with-stabilizer-backend)
 
 
 &nbsp;
 
 ### 2. Using Stabilizer Class Directly with OpenCV:
 
-> The VidGear's stabilizer class can also work standalone easily with any Computer Vision library such as OpenCV itself.
+* [**See Complete Usage Example Here ➶**](https://abhitronix.github.io/vidgear/latest/gears/stabilizer/usage/#bare-minimum-usage-with-opencv)
 
-The suitable example is as follows:
-
-:bulb: _Stabilizer Class provides exclusive Attributes and Parameters which can be found [here ➶](https://github.com/abhiTronix/vidgear/wiki/Stabilizer-Class#attributes-and-parameters-wrench)_.
-
-
-```python
-# import required libraries
-from vidgear.gears.stabilizer import Stabilizer
-import cv2
-
-# Open suitable video stream, such as webcam on first index(i.e. 0)
-stream = cv2.VideoCapture(0) 
-
-#initiate stabilizer object with default parameters
-stab = Stabilizer()
-
-# loop over
-while True:
-
-    # read frames from stream
-    (grabbed, frame) = stream.read()
-
-    # check for frame if not grabbed
-    if not grabbed:
-      break
-
-    # send current frame to stabilizer for processing
-    stabilized_frame = stab.stabilize(frame)
-    
-    # wait for stabilizer which still be initializing
-    if stabilized_frame is None:
-      continue 
-
-
-    # {do something with the frame here}
-     
-
-    # Show output window
-    cv2.imshow("Stabilized Frame", stabilized_frame)
-
-    # check for 'q' key if pressed
-    key = cv2.waitKey(1) & 0xFF
-    if key == ord("q"):
-      break
-
-# close output window
-cv2.destroyAllWindows()
-
-#clear stabilizer resources
-stab.clean()
-
-# safely close video stream
-stream.release()
-```
 &nbsp;
 
 ### 3. Using Stabilizer Class with other Gears:
 
-> VideoGear's stabilizer can be used in conjunction with WriteGear API directly without any compatibility issues.
-
-The suitable example is as follows:
-
-```python
-# import required libraries
-from vidgear.gears.stabilizer import Stabilizer
-from vidgear.gears import WriteGear
-import cv2
-
-# Open suitable video stream
-stream = cv2.VideoCapture("unstabilized_stream.mp4") 
-
-#initiate stabilizer object with default parameters
-stab = Stabilizer()
-
-# Define writer with default parameters and suitable output filename for e.g. `Output.mp4`
-writer = WriteGear(output_filename = 'Output.mp4') 
-
-# loop over
-while True:
-
-    # read frames from stream
-    (grabbed, frame) = stream.read()
-
-    # check for frame if not grabbed
-    if not grabbed:
-      break
-
-    # send current frame to stabilizer for processing
-    stabilized_frame = stab.stabilize(frame)
-    
-    # wait for stabilizer which still be initializing
-    if stabilized_frame is None:
-      continue 
-
-
-    # {do something with the frame here}
-
-
-    # write stabilized frame to writer
-    writer.write(stabilized_frame)
-     
-    # Show output window
-    cv2.imshow("Stabilized Frame", stabilized_frame)
-
-    # check for 'q' key if pressed
-    key = cv2.waitKey(1) & 0xFF
-    if key == ord("q"):
-      break
-
-# close output window
-cv2.destroyAllWindows()
-
-#clear stabilizer resources
-stab.clean()
-
-# safely close video stream
-stream.release()
-
-# safely close writer
-writer.close()
-```
+* [**See Complete Usage Example Here ➶**](https://abhitronix.github.io/vidgear/latest/gears/stabilizer/usage/#bare-minimum-usage-with-videocapture-gears)
 
 &nbsp; 
