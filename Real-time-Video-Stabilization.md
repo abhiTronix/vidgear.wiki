@@ -61,7 +61,7 @@ VidGear now provides real-time Video Stabilization with minimalistic latency and
 
 ### 1. Using VideoGear Class with stabilization activated: (Recommended)
 
-* [**See Complete Usage Example Here ➶**](https://abhitronix.github.io/vidgear/latest/gears/stabilizer/usage/#using-videogear-with-stabilizer-backend)
+* [**See Complete Usage Example Here ➶**](https://abhitronix.github.io/vidgear/latest/gears/videogear/usage/#using-videogear-with-video-stabilizer-backend)
 
 
 &nbsp;
