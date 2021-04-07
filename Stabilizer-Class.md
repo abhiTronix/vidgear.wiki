@@ -6,7 +6,7 @@
 
 > This is an auxiliary class that enables Real-time Video Stabilization for `vidgear` with minimalistic latency and at the expense of little to no additional computational requirement. 
 
-The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://github.com/abhiTronix/vidgear/wiki/Threaded-Queue-Mode) for error-free, ultra-fast frame handling.
+The basic idea behind it is to tracks and save the salient feature array for the given number of frames and then uses these anchor point to cancel out all perturbations relative to it for the incoming frames in the queue. This class relies heavily on [**Threaded Queue mode**](https://abhitronix.github.io/vidgear/latest/bonus/TQM/#threaded-queue-mode) for error-free, ultra-fast frame handling.
 
 &nbsp; 
 
