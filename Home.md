@@ -8,8 +8,8 @@
 
 ## Gears, What are these?
 
-> This is just a placeholder. VidGear Docs has been moved to https://abhitronix.github.io/vidgear/gears
+> This is just a placeholder. VidGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears
 
 ## Need Help?
 
-> This is just a placeholder. VidGear Docs has been moved to https://abhitronix.github.io/vidgear/help/get_help/
+> This is just a placeholder. VidGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/help/get_help/
