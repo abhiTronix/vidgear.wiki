@@ -4,7 +4,7 @@
 
 # CamGear API 
 
-> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/camgear/overview/
+> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/camgear/overview/
 
 &nbsp;
 
@@ -12,31 +12,31 @@
 
 ### 1. Bare-Minimum Example:
 
-> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/camgear/usage/
+> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/camgear/usage/
 
 &nbsp; 
 
 ### 2. Camgear API with Live Youtube Pipelining using Video URL:
 
-> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/camgear/usage/
+> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/camgear/usage/
 
 &nbsp; 
 
 ### 3. CamGear API with Variable Properties:
 
-> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/camgear/usage/
+> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/camgear/usage/
 
 &nbsp; 
 
 ### 4. Camgear API with Colorspace Manipulation for Video Source:
 
-> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/camgear/usage/
+> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/camgear/usage/
 
 &nbsp; 
 
 
 ## Parameters and Attributes: :wrench: 
 
-> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/camgear/params/
+> This is just a placeholder. CamGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/camgear/params/
 
 &nbsp; 
