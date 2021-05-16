@@ -1,4 +1,4 @@
-## VidGear Docs: Migrated
+## VidGear Docs: [Migrated 🚀](https://abhitronix.github.io/vidgear/latest) 
 
 https://abhitronix.github.io/vidgear
 
