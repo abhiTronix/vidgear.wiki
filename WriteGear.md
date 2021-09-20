@@ -4,7 +4,7 @@
 
 # WriteGear API
 
-> This is just a placeholder. WriteGear Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/introduction/
+> This is just a placeholder. WriteGear Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/introduction/
 
 &nbsp; 
 
@@ -12,16 +12,16 @@
 
 ### 1. WriteGear API(Compression Mode: FFmpeg):
 
-> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/overview/
+> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/compression/overview/
 
 ### 2. WriteGear API(Non-Compression Mode: OpenCV):
 
-> This is just a placeholder. WriteGear's Non-Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/non_compression/overview/
+> This is just a placeholder. WriteGear's Non-Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/non_compression/overview/
 
 
 ### Bonus: Custom FFmpeg Commands in WriteGear API
 
-> This is just a placeholder. Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/advanced/cciw/
+> This is just a placeholder. Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/compression/advanced/cciw/
 
 &nbsp; 
 
@@ -30,11 +30,11 @@
 
 ### Compression Mode:
 
-> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/params/
+> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/latest/writegear/compression/params/
 
 ### Non-Compression Mode:
 
-> This is just a placeholder. WriteGear's Non-Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/non_compression/params/
+> This is just a placeholder. WriteGear's Non-Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/latest/writegear/non_compression/params/
 
 
 &nbsp; 
