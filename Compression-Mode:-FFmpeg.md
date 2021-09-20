@@ -4,7 +4,7 @@
 
 # WriteGear API
 
-> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/overview/
+> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/compression/overview/
 
 &nbsp; 
 
@@ -12,11 +12,11 @@
 
 ### WriteGear(Compression Mode: FFmpeg):
 
-> This is just a placeholder. WriteGear's Compression Mode Usage Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/usage/
+> This is just a placeholder. WriteGear's Compression Mode Usage Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/compression/usage/
 
 ### Bonus: Custom FFmpeg Commands in WriteGear API
 
-> This is just a placeholder. Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/advanced/cciw/
+> This is just a placeholder. Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/compression/advanced/cciw/
 
 &nbsp; 
 
@@ -25,7 +25,7 @@
 
 ### Compression Mode:
 
-> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/gears/writegear/compression/params/
+> This is just a placeholder. WriteGear's Compression Mode Docs has been moved to https://abhitronix.github.io/vidgear/latest/gears/writegear/compression/params/
 
 
 &nbsp; 
